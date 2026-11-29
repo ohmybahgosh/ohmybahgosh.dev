@@ -33,7 +33,7 @@
       "repo": "ohmybahgosh/WEBOS-USB-AUDIO",
       "manifest": "org.ohmybahgosh.usbaudio.manifest.json",
       "prerelease": false,
-      "shortDescription": "Turn on LG's hidden USB sound output: USB headsets, speakers and DACs from LG's own Sound Out menu",
+      "shortDescription": "LG's own USB sound output, switched on (not a copy of the sound): USB headsets, speakers and DACs in LG's Sound Out menu",
       "fullDescriptionUrl": "https://ohmybahgosh.dev/homebrew/usb-audio.html"
     },
     {
