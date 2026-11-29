@@ -16,6 +16,7 @@ REPOS = {
     "WEBOS-ENTWARE-INSTALLER": "webos-entware-installer.sh",
     "LG-WEBOS-SSH-DOCTOR": "ssh-doctor.sh",
     "WEBOS-FW-BLOCK": "fw-block.sh",
+    "WEBOS-USB-AUDIO": "usb-audio.sh",
     "pipseek": None,
     "WEBOS-LUNA-SEND-ATLAS": None,
 }

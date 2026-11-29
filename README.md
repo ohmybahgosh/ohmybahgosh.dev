@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://ohmybahgosh.dev"><img src="docs/banner.svg" width="100%" alt="ohmybahgosh.dev: open-source things I build and share, now focused on LG webOS homebrew: TiviBro, LG-USB-2-ETH0, Entware, SSH Doctor, FW Block, Luna Atlas and pipseek"></a>
+<a href="https://ohmybahgosh.dev"><img src="docs/banner.svg" width="100%" alt="ohmybahgosh.dev: open-source things I build and share, now focused on LG webOS homebrew: TiviBro, LG-USB-2-ETH0, Entware, SSH Doctor, FW Block, USB Audio, Luna Atlas and pipseek"></a>
 
 <br>
 
@@ -25,7 +25,7 @@
 
 ## Projects
 
-Five apps for LG webOS TVs.  Each one installs from the Homebrew Channel and runs with the remote, works over SSH too, is tried on a real TV before release, and removes cleanly.  Each has its own page with its banner, a recording of the TV app, install steps, an FAQ and live release notes.
+Six apps for LG webOS TVs.  Each one installs from the Homebrew Channel and runs with the remote, works over SSH too, is tried on a real TV before release, and removes cleanly.  Each has its own page with its banner, a recording of the TV app, install steps, an FAQ and live release notes.
 
 <table>
 <tr>
@@ -103,6 +103,22 @@ Blocks LG firmware updates on a rooted TV, so root stays: webOS's update check, 
 </td>
 <td width="33%" valign="top">
 
+### <img src="assets/img/usb-audio-icon.webp" width="28" align="top" alt=""> [USB Audio](https://ohmybahgosh.dev/usb-audio/)
+
+<a href="https://ohmybahgosh.dev/usb-audio/"><img src="docs/page-usb-audio.webp" width="100%" alt="The USB Audio page: its icon and the headline USB headsets and speakers.  Through LG's own output., beside the TV app"></a>
+
+Turns on the USB headset and speaker output webOS already has, which LG turns on only for the OLED Flex: USB headsets, speakers and DACs from LG's own Sound Out menu, with LG's automatic switching, volume buttons and lip sync.  Puts your soundbar back after an unplug, shares the switch with TiviBro, and leaves a stock TV when turned off.
+
+[![Stars](https://img.shields.io/github/stars/ohmybahgosh/WEBOS-USB-AUDIO?style=flat-square&color=a78bfa&labelColor=0a0e1a)](https://github.com/ohmybahgosh/WEBOS-USB-AUDIO)
+[![Release](https://img.shields.io/github/v/release/ohmybahgosh/WEBOS-USB-AUDIO?style=flat-square&color=a78bfa&labelColor=0a0e1a&label=release)](https://github.com/ohmybahgosh/WEBOS-USB-AUDIO/releases)
+
+[Page](https://ohmybahgosh.dev/usb-audio/) · [Repo](https://github.com/ohmybahgosh/WEBOS-USB-AUDIO)
+
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+
 Also on the site, and not TV apps so not in the Homebrew Channel repository:
 
 - **[Luna Atlas](https://ohmybahgosh.dev/luna-atlas/)**, a searchable catalog of every LG webOS `luna-send` command (8,125 methods across 501 services)
@@ -120,7 +136,7 @@ On a rooted LG TV, open the Homebrew Channel, select the gear icon, go to **Repo
 https://ohmybahgosh.dev/repo
 ```
 
-All five apps then show up in the Homebrew Channel's app list, and new releases appear there as updates.
+All six apps then show up in the Homebrew Channel's app list, and new releases appear there as updates.
 
 | App | What the repository offers |
 |:--|:--|
@@ -129,8 +145,9 @@ All five apps then show up in the Homebrew Channel's app list, and new releases 
 | **Entware** | The latest release. |
 | **SSH Doctor** | The latest release. |
 | **FW Block** | The latest release. |
+| **USB Audio** | The latest release.  Needs webOS 22 or newer. |
 
-Each entry uses the manifest attached to that project's GitHub release, so the download and its SHA-256 match the release exactly.  On the TV, each app's info page shows a full description with screenshots: [LG-USB-2-ETH0](homebrew/lg-usb-2-eth0.html), [Entware](homebrew/webos-entware.html), [SSH Doctor](homebrew/ssh-doctor.html), [FW Block](homebrew/fw-block.html), and TiviBro's own from tivibro.app.
+Each entry uses the manifest attached to that project's GitHub release, so the download and its SHA-256 match the release exactly.  On the TV, each app's info page shows a full description with screenshots: [LG-USB-2-ETH0](homebrew/lg-usb-2-eth0.html), [Entware](homebrew/webos-entware.html), [SSH Doctor](homebrew/ssh-doctor.html), [FW Block](homebrew/fw-block.html), [USB Audio](homebrew/usb-audio.html), and TiviBro's own from tivibro.app.
 
 `/repo` has no file extension, which is what the Homebrew Channel expects, so a browser downloads it instead of showing it.  To read it in a browser, open [ohmybahgosh.dev/repo.json](https://ohmybahgosh.dev/repo.json), an identical copy.
 
@@ -161,7 +178,7 @@ Plain HTML, CSS and JavaScript, with no framework.  A dark terminal look with a 
 .
 ├── index.html                          home page
 ├── tivibro/  lg-usb-2-eth0/  webos-entware-installer/  ssh-doctor/
-│   fw-block/  luna-atlas/  pipseek/              one folder per project page
+│   fw-block/  usb-audio/  luna-atlas/  pipseek/  one folder per project page
 ├── about/  contact/  404.html
 ├── assets/
 │   ├── css/site.css                    every style, design tokens at the top

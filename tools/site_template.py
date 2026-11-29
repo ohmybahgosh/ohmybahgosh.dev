@@ -3,8 +3,8 @@ Matches the hand-written pages: same head, header, menu and footer."""
 import html, json
 
 SITE = "https://ohmybahgosh.dev"
-CSS_V = "r2621b"
-JS_V = "r2621b"
+CSS_V = "r2628a"
+JS_V = "r2628a"
 
 def esc(s): return html.escape(s, quote=True)
 
@@ -26,6 +26,7 @@ def menu(current=""):
           {a("/webos-entware-installer/", "entware-icon.webp", "Entware", "Linux packages and add-ons")}
           {a("/ssh-doctor/", "ssh-doctor-icon.webp", "SSH Doctor", "Check and fix SSH from the TV")}
           {a("/fw-block/", "fw-block-icon.webp", "FW Block", "Block LG firmware updates")}
+          {a("/usb-audio/", "usb-audio-icon.webp", "USB Audio", "USB headsets and speakers")}
         </div>
         <div class="mgrp"><span>reference and tools</span>
           {a("/luna-atlas/", "luna-atlas-icon.webp", "Luna Atlas", "Every luna-send command")}
@@ -59,6 +60,7 @@ FOOTER = f"""<footer>
       <a href="/webos-entware-installer/">entware</a>
       <a href="/ssh-doctor/">ssh-doctor</a>
       <a href="/fw-block/">fw-block</a>
+      <a href="/usb-audio/">usb-audio</a>
       <a href="/luna-atlas/">luna-atlas</a>
       <a href="/pipseek/">pipseek</a>
       <a href="/install/">install</a>

@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en" data-root="/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>USB Audio FAQ: USB headsets and speakers on rooted LG TVs</title>
+<meta name="description" content="Answers about USB Audio: LG&#x27;s own USB sound output, which headsets and TVs work, Sound Mode, Dolby, TiviBro, firmware updates and turning it off.">
+<meta name="theme-color" content="#05070d">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://ohmybahgosh.dev/usb-audio/faq/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<script>try{var t=localStorage.getItem("omb-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=r2628a">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ohmybahgosh.dev">
+<meta property="og:title" content="USB Audio FAQ: USB headsets and speakers on rooted LG TVs">
+<meta property="og:description" content="Answers about USB Audio: LG&#x27;s own USB sound output, which headsets and TVs work, Sound Mode, Dolby, TiviBro, firmware updates and turning it off.">
+<meta property="og:url" content="https://ohmybahgosh.dev/usb-audio/faq/">
+<meta property="og:image" content="https://ohmybahgosh.dev/assets/og/usb-audio.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ohmybahgosh.dev: open-source apps for rooted LG webOS TVs">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="USB Audio FAQ: USB headsets and speakers on rooted LG TVs">
+<meta name="twitter:description" content="Answers about USB Audio: LG&#x27;s own USB sound output, which headsets and TVs work, Sound Mode, Dolby, TiviBro, firmware updates and turning it off.">
+<meta name="twitter:image" content="https://ohmybahgosh.dev/assets/og/usb-audio.png">
+<meta name="author" content="OhMyBahGosh">
+<meta property="article:modified_time" content="2026-11-28">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://ohmybahgosh.dev/#website",
+   "name": "ohmybahgosh.dev",
+   "url": "https://ohmybahgosh.dev/"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://ohmybahgosh.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "USB Audio",
+     "item": "https://ohmybahgosh.dev/usb-audio/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "FAQ",
+     "item": "https://ohmybahgosh.dev/usb-audio/faq/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is this LG's own feature?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The output, its menu entry (Settings, Sound, Sound Out, Use Wired Speaker, USB Device), its help text, the automatic switching and the lip sync are all LG's, in every LG firmware read from webOS 22 on. LG turns it on only for the 42\" OLED Flex. USB Audio turns it on the same way for other TVs."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Will my USB headset work?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "If it works on a computer without installing a driver, it very likely does. Gaming headsets with a USB dongle, USB speakers, USB sound cards and USB DACs are all USB Audio Class devices. Try it with Test sound in the app."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which TVs does it work on?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "LG TVs from 2022 on, webOS 22 to 26: every firmware read has the output. It runs on a real 2022 C2 with webOS 25. 2018 to 2021 TVs don't have the output, and the app says so and changes nothing."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why does Sound Mode say \"Not Supported\"?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "That's LG's: this output has no sound modes or equalizer, the same as on the OLED Flex. Use the device's own settings instead."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "The headset is greyed out in LG's menu.",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It was plugged in before USB sound was on. Unplug it and plug it in again, or press Use the USB device now in the app."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it pass Dolby Atmos or Dolby Digital through?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No, USB carries plain PCM. The TV decodes everything first, so you hear every app and input, but not as a bitstream."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What happens when I unplug the headset?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The sound goes back to what you had before. LG sometimes picks plain TV Speaker there, so USB Audio puts back the output you had, soundbar included."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "I also use TiviBro.",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "TiviBro is getting the same switch. It's one switch on the TV, so the two share it: neither turns it off while the other still uses it, and the app shows who turned it on."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it survive a firmware update?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "USB Audio keeps nothing in LG's saved settings, so a firmware update starts clean. If root and the Homebrew Channel survive, the startup hook turns it on again. It checks first, so if a firmware ever drops the output, it says so and changes nothing."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I turn it off or remove it?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Turn USB sound off in the app: the sound goes back to your previous output, then the TV is stock again, without a restart. Removing the app does the same at the next start."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Was USB Audio written by AI?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Partly, and openly. It's written with AI coding agents (Claude), directed, reviewed and tested by OhMyBahGosh. Nothing ships until it runs on a real TV, 60 tests run on every push, and releases are signed. How these are built."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- Google Analytics (GA4); ads features stay off -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('config','G-7J8VQ3FKKM');</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7J8VQ3FKKM"></script>
+</head>
+<body class="p-doc">
+<div class="bgfx" aria-hidden="true"></div>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="ohmybahgosh.dev home"><span class="px">&gt;_</span><span>ohmybahgosh<em>.dev</em></span></a>
+    <nav class="nav" aria-label="Main">
+      <div class="menu" data-menu>
+        <button class="mbtn" type="button" aria-expanded="false" aria-controls="pmenu">projects <span class="chev" aria-hidden="true">▾</span></button>
+        <div class="mpanel" id="pmenu">
+        <div class="mgrp"><span>TV apps</span>
+          <a href="/tivibro/"><img src="/assets/img/tivibro-icon.webp" alt="" width="40" height="40" loading="lazy"><b>TiviBro</b><small>IPTV player with a real guide</small></a>
+          <a href="/lg-usb-2-eth0/"><img src="/assets/img/eth0-icon.webp" alt="" width="40" height="40" loading="lazy"><b>LG-USB-2-ETH0</b><small>USB Ethernet as the TV's eth0</small></a>
+          <a href="/webos-entware-installer/"><img src="/assets/img/entware-icon.webp" alt="" width="40" height="40" loading="lazy"><b>Entware</b><small>Linux packages and add-ons</small></a>
+          <a href="/ssh-doctor/"><img src="/assets/img/ssh-doctor-icon.webp" alt="" width="40" height="40" loading="lazy"><b>SSH Doctor</b><small>Check and fix SSH from the TV</small></a>
+          <a href="/fw-block/"><img src="/assets/img/fw-block-icon.webp" alt="" width="40" height="40" loading="lazy"><b>FW Block</b><small>Block LG firmware updates</small></a>
+          <a href="/usb-audio/"><img src="/assets/img/usb-audio-icon.webp" alt="" width="40" height="40" loading="lazy"><b>USB Audio</b><small>USB headsets and speakers</small></a>
+        </div>
+        <div class="mgrp"><span>reference and tools</span>
+          <a href="/luna-atlas/"><img src="/assets/img/luna-atlas-icon.webp" alt="" width="40" height="40" loading="lazy"><b>Luna Atlas</b><small>Every luna-send command</small></a>
+          <a href="/pipseek/"><img src="/assets/img/pipseek-icon.webp" alt="" width="40" height="40" loading="lazy"><b>pipseek</b><small>Search PyPI from your terminal</small></a>
+        </div>
+        <a class="mall" href="/install/">$ install guide: root, Homebrew Channel, repo</a>
+        </div>
+      </div>
+      <a href="/install/" class="hide-s">install</a>
+      <a href="/guides/" class="hide-s">guides</a>
+      <a href="/about/" class="hide-s">about</a>
+      <a href="/contact/" class="hide-s">contact</a>
+      <a href="https://github.com/ohmybahgosh" class="hide-s" target="_blank" rel="noopener">github ↗</a>
+      <button class="kbtn theme" type="button" data-theme-toggle aria-label="Toggle light and dark theme" title="Light / dark"><span class="moon">☾</span><span class="sun">☀</span></button>
+      <button class="kbtn" type="button" data-pal-open aria-label="search: open the command palette"><span class="ic-s" aria-hidden="true">⌕</span><span>search</span><kbd>⌘K</kbd></button>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<div class="crumb"><a href="/">~</a><span>/</span><a href="/usb-audio/">usb-audio</a><span>/</span><span class="c-gr">faq</span></div>
+<section class="doc-hero" style="--accent:#a78bfa">
+  <div class="eyebrow">$ man usb</div>
+  <h1 class="h2" style="margin-top:12px">USB Audio FAQ.</h1>
+  <p class="lead">USB headsets, speakers and DACs on a rooted LG TV, answered.</p>
+</section><article class="doc" style="--accent:#a78bfa">
+<details class="faq"><summary>Is this LG's own feature?</summary><div>Yes.  The output, its menu entry (Settings, Sound, Sound Out, Use Wired Speaker, USB Device), its help text, the automatic switching and the lip sync are all LG's, in every LG firmware read from webOS 22 on.  LG turns it on only for the 42" OLED Flex.  USB Audio turns it on the same way for other TVs.</div></details>
+<details class="faq"><summary>Will my USB headset work?</summary><div>If it works on a computer without installing a driver, it very likely does.  Gaming headsets with a USB dongle, USB speakers, USB sound cards and USB DACs are all USB Audio Class devices.  Try it with <b>Test sound</b> in the app.</div></details>
+<details class="faq"><summary>Which TVs does it work on?</summary><div>LG TVs from 2022 on, webOS 22 to 26: every firmware read has the output.  It runs on a real 2022 C2 with webOS 25.  2018 to 2021 TVs don't have the output, and the app says so and changes nothing.</div></details>
+<details class="faq"><summary>Why does Sound Mode say "Not Supported"?</summary><div>That's LG's: this output has no sound modes or equalizer, the same as on the OLED Flex.  Use the device's own settings instead.</div></details>
+<details class="faq"><summary>The headset is greyed out in LG's menu.</summary><div>It was plugged in before USB sound was on.  Unplug it and plug it in again, or press <b>Use the USB device now</b> in the app.</div></details>
+<details class="faq"><summary>Does it pass Dolby Atmos or Dolby Digital through?</summary><div>No, USB carries plain PCM.  The TV decodes everything first, so you hear every app and input, but not as a bitstream.</div></details>
+<details class="faq"><summary>What happens when I unplug the headset?</summary><div>The sound goes back to what you had before.  LG sometimes picks plain TV Speaker there, so USB Audio puts back the output you had, soundbar included.</div></details>
+<details class="faq"><summary>I also use TiviBro.</summary><div>TiviBro is getting the same switch.  It's one switch on the TV, so the two share it: neither turns it off while the other still uses it, and the app shows who turned it on.</div></details>
+<details class="faq"><summary>Does it survive a firmware update?</summary><div>USB Audio keeps nothing in LG's saved settings, so a firmware update starts clean.  If root and the Homebrew Channel survive, the startup hook turns it on again.  It checks first, so if a firmware ever drops the output, it says so and changes nothing.</div></details>
+<details class="faq"><summary>How do I turn it off or remove it?</summary><div>Turn <b>USB sound</b> off in the app: the sound goes back to your previous output, then the TV is stock again, without a restart.  Removing the app does the same at the next start.</div></details>
+<details class="faq"><summary>Was USB Audio written by AI?</summary><div>Partly, and openly.  It's written with AI coding agents (Claude), directed, reviewed and tested by OhMyBahGosh.  Nothing ships until it runs on a real TV, 60 tests run on every push, and releases are signed.  <a href="/#built">How these are built</a>.</div></details><h2>Related</h2><div class="gcards"><a class="card gcard" href="/usb-audio/"><b>USB Audio</b><span>The project page</span></a><a class="card gcard" href="/install/"><b>Install guide</b><span>Root, Homebrew Channel, repo</span></a><a class="card gcard" href="/guides/"><b>Guides</b><span>How-tos for rooted LG TVs</span></a></div>
+</article>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div><span class="c-gr">root@ohmybahgosh</span>:<span class="c-cy">~</span># echo "made by OhMyBahGosh"</div>
+      <div style="margin-top:6px">© <span data-year>2026</span> OhMyBahGosh · open-source projects · not affiliated with LG Electronics</div>
+      <div style="margin-top:6px"><a data-mail="text" href="/contact/">hello at ohmybahgosh dot dev</a></div>
+    </div>
+    <nav aria-label="Footer">
+      <a href="/">~/</a>
+      <a href="/tivibro/">tivibro</a>
+      <a href="/lg-usb-2-eth0/">lg-usb-2-eth0</a>
+      <a href="/webos-entware-installer/">entware</a>
+      <a href="/ssh-doctor/">ssh-doctor</a>
+      <a href="/fw-block/">fw-block</a>
+      <a href="/usb-audio/">usb-audio</a>
+      <a href="/luna-atlas/">luna-atlas</a>
+      <a href="/pipseek/">pipseek</a>
+      <a href="/install/">install</a>
+      <a href="/guides/">guides</a>
+      <a href="/about/">about</a>
+      <a href="/contact/">contact</a>
+      <a href="https://github.com/ohmybahgosh" target="_blank" rel="noopener">github ↗</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/js/site.js?v=r2628a" defer></script>
+<script data-goatcounter="https://ohmybahgosh.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

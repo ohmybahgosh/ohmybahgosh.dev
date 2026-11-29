@@ -16,6 +16,7 @@ BADGES = {
     'WEBOS-ENTWARE-INSTALLER': ('entware', 'ff3ea5', 'ff3ea5'),
     'LG-WEBOS-SSH-DOCTOR': ('ssh-doctor', '2dd4bf', '2dd4bf'),
     'WEBOS-FW-BLOCK': ('fw-block', 'ff2d55', 'ff2d55'),
+    'WEBOS-USB-AUDIO': ('usb-audio', 'a78bfa', 'a78bfa'),
     'WEBOS-LUNA-SEND-ATLAS': ('luna-atlas', '3ddc97', '33e1ff'),
     'pipseek': ('pipseek', '4c9eff', '4c9eff'),
 }

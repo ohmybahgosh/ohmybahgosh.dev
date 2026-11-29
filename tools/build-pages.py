@@ -46,7 +46,7 @@ def add(path, **kw): PAGES.append((path, kw))
 # =====================================================================================  install hub
 INSTALL_FAQ = [
     ("Do I need a rooted TV?",
-     "For LG-USB-2-ETH0, Entware, SSH Doctor and FW Block, yes: they change things only root can.  TiviBro also runs in LG's Developer Mode without root, and Luna Atlas's catalog is a web page anyone can browse.  Running <code>luna-send</code> commands needs root or Developer Mode."),
+     "For LG-USB-2-ETH0, Entware, SSH Doctor, FW Block and USB Audio, yes: they change things only root can.  TiviBro also runs in LG's Developer Mode without root, and Luna Atlas's catalog is a web page anyone can browse.  Running <code>luna-send</code> commands needs root or Developer Mode."),
     ("Can my TV still be rooted?",
      "It depends on the exact firmware, not just the model.  Check it at <a href=\"https://cani.rootmy.tv/\" target=\"_blank\" rel=\"noopener\">cani.rootmy.tv</a>.  As of November 2026, webOS 26 firmware released after October 10, 2026 can't be rooted, and a TV on patched firmware can't be rooted again, so keep firmware updates off on a rooted TV."),
     ("What is the Homebrew Channel?",
@@ -69,7 +69,7 @@ add("/install/",
 <nav class="toc" aria-label="On this page"><a href="#root">1. Root</a><a href="#hbc">2. Homebrew Channel</a><a href="#repo">3. Add the repo</a><a href="#compat">4. Compatibility</a><a href="#no-root">No root?</a><a href="#faq">FAQ</a></nav>
 
 <h2 id="root">1. Check whether your TV can be rooted</h2>
-<p>Four of the five TV apps need root, because they change things a normal app can't: which network port the TV uses, Linux packages on its storage, its SSH server, and its firmware updates.  Whether a TV can be rooted depends on its exact firmware version, so look it up first at <a href="https://cani.rootmy.tv/" target="_blank" rel="noopener">cani.rootmy.tv</a>.</p>
+<p>Five of the six TV apps need root, because they change things a normal app can't: which network port the TV uses, Linux packages on its storage, its SSH server, its firmware updates and its sound outputs.  Whether a TV can be rooted depends on its exact firmware version, so look it up first at <a href="https://cani.rootmy.tv/" target="_blank" rel="noopener">cani.rootmy.tv</a>.</p>
 {callout("<b>webOS 26 and current firmware.</b>  LG has been patching the holes rooting tools use.  Per the <a href=\"https://tv.slada.sk/guides/rooting-guide\" target=\"_blank\" rel=\"noopener\">EPK archive's rooting guide</a>, webOS 26 firmware released after October 10, 2026 can't be rooted, and once a TV is on patched firmware it can't be rooted again.  On a rooted TV, keep updates off: the Homebrew Channel's <b>Block system updates</b>, plus <a href=\"/fw-block/\">FW Block</a> or LG-USB-2-ETH0's <a href=\"/lg-usb-2-eth0/#updates\">Block updates harder</a> for what that misses.", "#ff3ea5")}
 <p>The common rooting tools are <a href="https://rootmy.tv" target="_blank" rel="noopener">RootMyTV</a>, <a href="https://github.com/throwaway96/faultmanager-autoroot" target="_blank" rel="noopener">faultmanager-autoroot</a> (webOS 4.0 to 4.5 and others), crashd and DejaVuln.  The <a href="https://www.webosbrew.org/pages/rooting/" target="_blank" rel="noopener">webosbrew rooting page</a> lists which one fits which firmware.</p>
 
@@ -77,11 +77,11 @@ add("/install/",
 <p>Every rooting tool above installs the <a href="https://github.com/webosbrew/webos-homebrew-channel" target="_blank" rel="noopener">webOS Homebrew Channel</a>, the open-source app store for rooted LG TVs.  It runs apps as root, turns SSH and telnet on, blocks system updates, and installs apps from repositories.  If it's on your home screen, you're ready for step 3.</p>
 
 <h2 id="repo">3. Add the ohmybahgosh.dev repository</h2>
-<p>One repository gives you all five TV apps, and each new release shows up as an update.</p>
+<p>One repository gives you all six TV apps, and each new release shows up as an update.</p>
 <div class="code"><pre>{REPO}</pre></div>
 {steps([("Open the Homebrew Channel's settings", "Open the Homebrew Channel and select the gear icon at the top right."),
         ("Add the repository", "Scroll to <b class=\"c-wh\">Repositories</b>, choose <b class=\"c-wh\">Add repository</b>, enter <code>https://ohmybahgosh.dev/repo</code> and confirm."),
-        ("Install the apps", "Go back to the app list.  TiviBro, LG-USB-2-ETH0, Entware, SSH Doctor and FW Block are there: install the ones you want.")])}
+        ("Install the apps", "Go back to the app list.  TiviBro, LG-USB-2-ETH0, Entware, SSH Doctor, FW Block and USB Audio are there: install the ones you want.")])}
 <p>More detail, and how to remove a repository, in <a href="/guides/homebrew-channel-repository/">How to add a repository to the Homebrew Channel</a>.</p>
 
 <h2 id="compat">4. Which app works on which TV</h2>
@@ -91,6 +91,7 @@ add("/install/",
     ['<a href="/webos-entware-installer/">Entware</a>', "root + Homebrew Channel", "23 to 25 tested, 4 and up", "64-bit (aarch64) and 32-bit (armv7) kernels.  About 50 MB free."],
     ['<a href="/ssh-doctor/">SSH Doctor</a>', "root + Homebrew Channel", "every rooted webOS", "Runs through the Homebrew Channel, so it works when SSH doesn't."],
     ['<a href="/fw-block/">FW Block</a>', "root + Homebrew Channel", "4 to 26", "Run on a 2022 C2 with webOS 25.  The update path is the same in every firmware checked, 2018 to webOS 26."],
+    ['<a href="/usb-audio/">USB Audio</a>', "root + Homebrew Channel", "22 to 26", "Run on a 2022 C2 with webOS 25.  The output is in every firmware checked from webOS 22 on, and in none before."],
     ['<a href="/luna-atlas/">Luna Atlas</a>', "nothing to browse", "any", "The catalog is a web page.  Running commands needs root or Developer Mode."],
 ])}
 
@@ -309,7 +310,7 @@ REPO_FAQ = [
     ("Is it safe to add a repository?",
      "Apps from it run as root, so only add ones you trust.  Every app in <code>ohmybahgosh.dev/repo</code> is open source, built from its GitHub releases, and checked by SHA-256 when it downloads."),
     ("Which apps does ohmybahgosh.dev/repo add?",
-     "TiviBro, LG-USB-2-ETH0, Entware, SSH Doctor and FW Block."),
+     "TiviBro, LG-USB-2-ETH0, Entware, SSH Doctor, FW Block and USB Audio."),
     ("How do I remove a repository?",
      "In the Homebrew Channel's settings, under Repositories, select it and remove it.  Apps you already installed stay installed."),
 ]
@@ -321,7 +322,7 @@ guide("homebrew-channel-repository",
       h1="Add a repository to the Homebrew Channel.",
       lead="Repositories are how apps that aren't in the default list get onto a rooted LG TV, and how they update from the TV.",
       faq=REPO_FAQ, body=f"""
-{callout("<b>Short answer.</b>  Open the Homebrew Channel, select the gear icon, add the repository's address, and its apps show up in the list.  For TiviBro, LG-USB-2-ETH0, Entware, SSH Doctor and FW Block, the address is <code>https://ohmybahgosh.dev/repo</code>.", "#33e1ff")}
+{callout("<b>Short answer.</b>  Open the Homebrew Channel, select the gear icon, add the repository's address, and its apps show up in the list.  For TiviBro, LG-USB-2-ETH0, Entware, SSH Doctor, FW Block and USB Audio, the address is <code>https://ohmybahgosh.dev/repo</code>.", "#33e1ff")}
 
 <h2 id="install-hbc">Installing the Homebrew Channel</h2>
 <p>The Homebrew Channel isn't in LG's store.  The rooting tool installs it: <a href="https://rootmy.tv" target="_blank" rel="noopener">RootMyTV</a>, faultmanager-autoroot, crashd or DejaVuln, depending on your firmware.  Check yours at <a href="https://cani.rootmy.tv/" target="_blank" rel="noopener">cani.rootmy.tv</a>, and see <a href="/guides/root-lg-tv-2026/">rooting an LG TV in 2026</a>.</p>
@@ -334,7 +335,7 @@ guide("homebrew-channel-repository",
 
 <h2>Repositories worth adding</h2>
 {table(["address", "what's in it"], [
-    ["<code>https://ohmybahgosh.dev/repo</code>", "TiviBro, LG-USB-2-ETH0, Entware, SSH Doctor and FW Block"],
+    ["<code>https://ohmybahgosh.dev/repo</code>", "TiviBro, LG-USB-2-ETH0, Entware, SSH Doctor, FW Block and USB Audio"],
     ["<code>https://tivibro.app/repo</code>", "TiviBro on its own"],
     ["<code>https://tivibro.app/testing</code>", "Every TiviBro test build as soon as it's out"],
 ])}
@@ -1546,6 +1547,22 @@ app_faq("fw-block", "FW Block", "FW Block FAQ: block LG firmware updates on root
     ("What happens if I uninstall it?", "It notices within about 30 seconds and undoes everything it added, then removes its startup hook and folder."),
     ("Was FW Block written by AI?", "Partly, and openly.  It's written with AI coding agents (Claude), directed, reviewed and tested by OhMyBahGosh.  Nothing ships until it runs on a real TV, 58 tests run on every push, and releases are signed.  <a href=\"/#built\">How these are built</a>."),
 ], "#ff2d55", "/assets/og/fw-block.png")
+
+app_faq("usb-audio", "USB Audio", "USB Audio FAQ: USB headsets and speakers on rooted LG TVs",
+        "Answers about USB Audio: LG's own USB sound output, which headsets and TVs work, Sound Mode, Dolby, TiviBro, firmware updates and turning it off.",
+        "USB headsets, speakers and DACs on a rooted LG TV, answered.", [
+    ("Is this LG's own feature?", "Yes.  The output, its menu entry (Settings, Sound, Sound Out, Use Wired Speaker, USB Device), its help text, the automatic switching and the lip sync are all LG's, in every LG firmware read from webOS 22 on.  LG turns it on only for the 42\" OLED Flex.  USB Audio turns it on the same way for other TVs."),
+    ("Will my USB headset work?", "If it works on a computer without installing a driver, it very likely does.  Gaming headsets with a USB dongle, USB speakers, USB sound cards and USB DACs are all USB Audio Class devices.  Try it with <b>Test sound</b> in the app."),
+    ("Which TVs does it work on?", "LG TVs from 2022 on, webOS 22 to 26: every firmware read has the output.  It runs on a real 2022 C2 with webOS 25.  2018 to 2021 TVs don't have the output, and the app says so and changes nothing."),
+    ("Why does Sound Mode say \"Not Supported\"?", "That's LG's: this output has no sound modes or equalizer, the same as on the OLED Flex.  Use the device's own settings instead."),
+    ("The headset is greyed out in LG's menu.", "It was plugged in before USB sound was on.  Unplug it and plug it in again, or press <b>Use the USB device now</b> in the app."),
+    ("Does it pass Dolby Atmos or Dolby Digital through?", "No, USB carries plain PCM.  The TV decodes everything first, so you hear every app and input, but not as a bitstream."),
+    ("What happens when I unplug the headset?", "The sound goes back to what you had before.  LG sometimes picks plain TV Speaker there, so USB Audio puts back the output you had, soundbar included."),
+    ("I also use TiviBro.", "TiviBro is getting the same switch.  It's one switch on the TV, so the two share it: neither turns it off while the other still uses it, and the app shows who turned it on."),
+    ("Does it survive a firmware update?", "USB Audio keeps nothing in LG's saved settings, so a firmware update starts clean.  If root and the Homebrew Channel survive, the startup hook turns it on again.  It checks first, so if a firmware ever drops the output, it says so and changes nothing."),
+    ("How do I turn it off or remove it?", "Turn <b>USB sound</b> off in the app: the sound goes back to your previous output, then the TV is stock again, without a restart.  Removing the app does the same at the next start."),
+    ("Was USB Audio written by AI?", "Partly, and openly.  It's written with AI coding agents (Claude), directed, reviewed and tested by OhMyBahGosh.  Nothing ships until it runs on a real TV, 60 tests run on every push, and releases are signed.  <a href=\"/#built\">How these are built</a>."),
+], "#a78bfa", "/assets/og/usb-audio.png")
 
 app_faq("luna-atlas", "Luna Atlas", "Luna Atlas FAQ: luna-send on LG webOS TVs",
         "Answers about luna-send and Luna Atlas: what the Luna Service Bus is, running commands, access levels, dangerous methods and where the data comes from.",

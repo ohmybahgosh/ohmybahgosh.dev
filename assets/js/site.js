@@ -11,6 +11,7 @@
     { name: 'WEBOS-ENTWARE-INSTALLER', slug: 'webos-entware-installer', desc: 'Entware for rooted webOS: TV app, packages, add-ons' },
     { name: 'LG-WEBOS-SSH-DOCTOR', slug: 'ssh-doctor', desc: 'Check and fix SSH on a rooted LG TV, pair a key' },
     { name: 'WEBOS-FW-BLOCK', slug: 'fw-block', desc: 'Block LG firmware updates on a rooted LG TV and keep root' },
+    { name: 'WEBOS-USB-AUDIO', slug: 'usb-audio', desc: 'USB headsets, speakers and DACs through LG\'s own sound output' },
     { name: 'WEBOS-LUNA-SEND-ATLAS', slug: 'luna-atlas', desc: 'Every LG webOS luna-send command, documented' },
     { name: 'pipseek', slug: 'pipseek', desc: 'Search PyPI from your terminal', tool: true },
   ];
@@ -126,8 +127,8 @@
   $$('.term[data-typed]').forEach(runTerm);
   const plain = (md) => md.replace(/```[\s\S]*?```/g, ' ').replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
     .replace(/<[^>]+>/g, '').replace(/^#+\s*/gm, '').replace(/[*_`>|]/g, '').replace(/^\s*[-+]\s+/gm, '• ').replace(/\s+/g, ' ').trim();
-  const COLORS = { 'TiviBro': '#33e1ff', 'LG-USB-2-ETH0': '#3ddc97', 'WEBOS-ENTWARE-INSTALLER': '#ff3ea5', 'pipseek': '#4c9eff', 'WEBOS-LUNA-SEND-ATLAS': '#3ddc97', 'LG-WEBOS-SSH-DOCTOR': '#3ddc97' };
-  const SHORT = { 'TiviBro': 'TiviBro', 'LG-USB-2-ETH0': 'USB-2-ETH0', 'WEBOS-ENTWARE-INSTALLER': 'Entware', 'pipseek': 'pipseek', 'WEBOS-LUNA-SEND-ATLAS': 'Luna Atlas', 'LG-WEBOS-SSH-DOCTOR': 'SSH Doctor', 'WEBOS-FW-BLOCK': 'FW Block' };
+  const COLORS = { 'TiviBro': '#33e1ff', 'LG-USB-2-ETH0': '#3ddc97', 'WEBOS-ENTWARE-INSTALLER': '#ff3ea5', 'pipseek': '#4c9eff', 'WEBOS-LUNA-SEND-ATLAS': '#3ddc97', 'LG-WEBOS-SSH-DOCTOR': '#3ddc97', 'WEBOS-FW-BLOCK': '#ff2d55', 'WEBOS-USB-AUDIO': '#a78bfa' };
+  const SHORT = { 'TiviBro': 'TiviBro', 'LG-USB-2-ETH0': 'USB-2-ETH0', 'WEBOS-ENTWARE-INSTALLER': 'Entware', 'pipseek': 'pipseek', 'WEBOS-LUNA-SEND-ATLAS': 'Luna Atlas', 'LG-WEBOS-SSH-DOCTOR': 'SSH Doctor', 'WEBOS-FW-BLOCK': 'FW Block', 'WEBOS-USB-AUDIO': 'USB Audio' };
 
   gh().then((d) => {
     let total = 0, all = 0;
@@ -265,8 +266,8 @@
     const nav = $('.top .nav');
     if (!nav) return;
     const here = location.pathname;
-    const ICON = { tivibro: 'tivibro', 'lg-usb-2-eth0': 'eth0', 'webos-entware-installer': 'entware', 'ssh-doctor': 'ssh-doctor', 'fw-block': 'fw-block', 'luna-atlas': 'luna-atlas', pipseek: 'pipseek' };
-    const SHORT = { 'WEBOS-ENTWARE-INSTALLER': 'Entware', 'LG-WEBOS-SSH-DOCTOR': 'SSH Doctor', 'WEBOS-FW-BLOCK': 'FW Block', 'WEBOS-LUNA-SEND-ATLAS': 'Luna Atlas' };
+    const ICON = { tivibro: 'tivibro', 'lg-usb-2-eth0': 'eth0', 'webos-entware-installer': 'entware', 'ssh-doctor': 'ssh-doctor', 'fw-block': 'fw-block', 'usb-audio': 'usb-audio', 'luna-atlas': 'luna-atlas', pipseek: 'pipseek' };
+    const SHORT = { 'WEBOS-ENTWARE-INSTALLER': 'Entware', 'LG-WEBOS-SSH-DOCTOR': 'SSH Doctor', 'WEBOS-FW-BLOCK': 'FW Block', 'WEBOS-USB-AUDIO': 'USB Audio', 'WEBOS-LUNA-SEND-ATLAS': 'Luna Atlas' };
     const GUIDES = [
       ['webos-luna-send-commands', 'luna-send command cheatsheet'],
       ['best-iptv-player-lg-tv', 'Best IPTV players for LG TVs'],

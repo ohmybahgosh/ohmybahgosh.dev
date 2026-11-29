@@ -1,0 +1,35 @@
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://ohmybahgosh.dev/usb-audio/">
+<div class="webosbrew-screenshots" style="display:flex;gap:8px;overflow-x:auto">
+<figure class="webosbrew-screenshot" style="flex:none;margin:0"><img src="https://ohmybahgosh.dev/homebrew/img/usb-audio-playing.webp" alt="USB Audio's main screen: Sound goes to USB, Sound Out is USB Device, the headset at 48 kHz stereo" title="Sound goes to USB" width="960" height="540" style="height:240px;width:427px" loading="lazy"></figure>
+<figure class="webosbrew-screenshot" style="flex:none;margin:0"><img src="https://ohmybahgosh.dev/homebrew/img/usb-audio-lg-menu.webp" alt="LG's own Sound Out menu: Use Wired Speaker, with USB Device" title="In LG's own menu" width="960" height="540" style="height:240px;width:427px" loading="lazy"></figure>
+<figure class="webosbrew-screenshot" style="flex:none;margin:0"><img src="https://ohmybahgosh.dev/homebrew/img/usb-audio-test.webp" alt="A 3 second test tone through USB Device, in both ears or speakers" title="Test sound" width="960" height="540" style="height:240px;width:427px" loading="lazy"></figure>
+<figure class="webosbrew-screenshot" style="flex:none;margin:0"><img src="https://ohmybahgosh.dev/homebrew/img/usb-audio-shared.webp" alt="USB sound on, turned on by USB Audio and TiviBro" title="Shared with TiviBro" width="960" height="540" style="height:240px;width:427px" loading="lazy"></figure>
+</div>
+<p><strong>Needs a rooted TV with the Homebrew Channel, webOS 22 or newer.</strong>  Version 1.0.0, tested on one TV so far: please report how it went on GitHub, whether it worked or not.</p>
+<h1>USB Audio</h1>
+<p>webOS has a complete USB headset and USB speaker output, with its own place in the Sound Out menu, automatic switching, volume buttons and lip sync.  LG turns it on only for the 42" OLED Flex.  USB Audio turns it on for the rest.</p>
+<h2>What it does</h2>
+<ul>
+<li><strong>LG's own output:</strong> Settings, Sound, Sound Out, Use Wired Speaker, USB Device.  Plugging a device in switches to it by itself.</li>
+<li><strong>USB headsets, speakers, sound cards and DACs</strong> that work on a computer without a driver.  Every app and input plays through them.</li>
+<li><strong>Your output comes back after an unplug,</strong> soundbar included, even when LG picks plain TV Speaker.</li>
+<li><strong>Test sound:</strong> a 3 second tone, both sides, left only or right only.</li>
+<li><strong>Shares the switch with TiviBro,</strong> which is getting the same switch.  Neither turns it off while the other still uses it.</li>
+</ul>
+<p>Not on this output: Sound Mode and the equalizer (LG shows "Not Supported", the same as on the OLED Flex) and Dolby passthrough.</p>
+<h2>Safe to use</h2>
+<ul>
+<li>It checks first, and only turns on where LG's sound daemon, its USB output, a USB audio driver and LG's settings service are all there.  Otherwise it says why and changes nothing.</li>
+<li>Nothing installed or replaced: one name in LG's list of features, in memory only, added again at every start.</li>
+<li>Turning it off moves the sound back to the output you had first, then leaves a stock TV, without a restart.</li>
+<li>No system partition written, nothing mounted over LG's files, no service restarted.  Updates from the app are signed and checked first.</li>
+</ul>
+<h2>Learn more</h2>
+<ul>
+<li><a href="https://ohmybahgosh.dev/usb-audio/">The USB Audio page: what works, which TVs, the app and FAQ</a></li>
+<li><a href="https://github.com/ohmybahgosh/WEBOS-USB-AUDIO">Source, releases and the command-line script: github.com/ohmybahgosh/WEBOS-USB-AUDIO</a></li>
+</ul>
+<h2>How it's built</h2>
+<p>AI-assisted, and said openly: written with AI coding agents (Claude), directed, reviewed and tested by OhMyBahGosh.  Nothing ships until it runs on a real LG TV, 60 tests run on every change, and every release is signed.</p>
+<p>English, Russian and Spanish.  Free and open source (MIT).  Made by OhMyBahGosh.  Not affiliated with LG Electronics.</p>
