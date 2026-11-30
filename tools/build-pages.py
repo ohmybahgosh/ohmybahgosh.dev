@@ -1463,6 +1463,360 @@ guide("webos-luna-send-commands",
                       ("/guides/ssh-into-lg-tv/", "SSH into a rooted LG TV", "Get a shell to run these")]))
 
 # --- guides index
+# ---------------------------------------------------------------------------  USB Audio guides
+# Eight keyword-targeted how-tos around LG's built-in USB sound output, each pointing at the
+# USB Audio app page and repo.  They share one "what you need" callout so the limits (root,
+# tested TVs, PCM stereo only) read the same everywhere.
+UA = "#a78bfa"
+UA_OG = "/assets/og/usb-audio.png"
+UA_REPO = '<a href="https://github.com/ohmybahgosh/WEBOS-USB-AUDIO" target="_blank" rel="noopener">GitHub repo</a>'
+UA_ABOUT = {"@type": "SoftwareApplication", "name": "USB Audio", "operatingSystem": "LG webOS",
+            "url": SITE + "/usb-audio/", "applicationCategory": "UtilitiesApplication"}
+
+UA_NEEDS = callout(
+    '<b>What you need.</b>  A rooted LG TV with the Homebrew Channel (<a href="/guides/root-lg-tv-2026/">how to root</a>), '
+    'then <a href="/usb-audio/">USB Audio</a> from the Homebrew Channel (source on the ' + UA_REPO + ').  '
+    'It has been run on one TV so far, a 2022 C2 on webOS 25.  LG TVs from 2022 on (webOS 22 to 26) have the output in every firmware read, so they should work.  '
+    '2018 to 2021 TVs (webOS 4 to 6) don\'t have it and won\'t work.  The 42" OLED Flex already has it turned on by LG.', UA)
+
+UA_LIMITS = (
+    '<h2>What it can\'t do</h2><ul>'
+    '<li><b class="c-wh">PCM stereo only.</b>  USB carries plain decoded sound, so there\'s no Dolby Digital or Atmos passthrough.  You still hear every app and input, because the TV decodes first.</li>'
+    '<li><b class="c-wh">No Sound Mode or EQ.</b>  LG shows "Not Supported" for this output, the same as on the OLED Flex.  Use the device\'s own settings.</li>'
+    '<li><b class="c-wh">No microphone.</b>  A headset\'s mic isn\'t used.</li>'
+    '<li><b class="c-wh">One output at a time.</b>  It\'s LG\'s output, so the sound goes to USB instead of the speakers, not as well as.</li></ul>')
+
+UA_WORKS = ('<p>No brand list here, on purpose.  The rule is simple: <b class="c-wh">if it works on a PC without installing a driver, it\'s a USB Audio Class device</b>, '
+            'and that\'s what LG\'s output talks to.  Press <b>Test sound</b> in the app to check yours.</p>')
+
+def ua_related(skip):
+    """Related cards for a USB Audio guide: the app, its FAQ, the repo and the other guides, minus this one."""
+    pages = [
+        ("/guides/lg-tv-usb-audio-output/", "webOS USB audio output", "LG's hidden Sound Out > USB Device, explained"),
+        ("/guides/usb-headset-lg-tv/", "USB headset on an LG TV", "Plug-in headsets on webOS 22 and newer"),
+        ("/guides/usb-dac-lg-tv/", "USB DAC on an LG TV", "Hi-fi headphones without the optical port"),
+        ("/guides/wireless-gaming-headset-lg-tv/", "Wireless gaming headset", "USB dongle headsets on an LG OLED"),
+        ("/guides/lg-tv-no-headphone-jack/", "No headphone jack?", "Wired headphones over USB"),
+        ("/guides/usb-speakers-lg-tv/", "USB speakers and sound cards", "Desk speakers and USB sound cards"),
+        ("/guides/lg-tv-bluetooth-headphones-delay/", "Bluetooth headphones out of sync", "Why USB fixes the lag"),
+        ("/guides/watch-tv-quietly-at-night/", "Watch TV quietly at night", "Headphones without waking the house"),
+    ]
+    cards = [p for p in pages if not p[0].endswith(f"/{skip}/")][:4]
+    return related([("/usb-audio/", "USB Audio", "The app that turns LG's USB sound output on"),
+                    ("/usb-audio/faq/", "USB Audio FAQ", "Headsets, TVs, Dolby, updates, turning it off")] + cards +
+                   [("https://github.com/ohmybahgosh/WEBOS-USB-AUDIO", "Source on GitHub", "MIT, signed releases")])
+
+UA_STEPS = steps([
+    ("Root the TV", 'Follow the <a href="/guides/root-lg-tv-2026/">2026 root guide</a> so the Homebrew Channel is installed.  New to it?  <a href="/install/">The install guide</a> covers root, the Homebrew Channel and the repo.'),
+    ("Install USB Audio", 'In the Homebrew Channel, add <code>https://ohmybahgosh.dev/repo</code> as a repository and install <b>USB Audio</b>.'),
+    ("Turn USB sound on", 'Open the app and switch <b>USB sound</b> on.  It checks your firmware first, and changes nothing if the output isn\'t there.'),
+    ("Plug in and pick it", 'Plug the device in.  The TV switches to it, or pick it at <b>Settings > Sound > Sound Out > Use Wired Speaker > USB Device</b>.'),
+])
+
+guide("lg-tv-usb-audio-output",
+      title="webOS USB audio: LG's hidden Sound Out > USB Device output",
+      keywords=["webos usb audio", "lg tv usb audio output", "lg tv usb device sound out", "lg tv use wired speaker usb device"],
+      desc="LG TVs from 2022 on have a hidden USB sound output under Sound Out > Use Wired Speaker > USB Device.  How webOS USB audio works and how to turn it on.",
+      card=("webOS USB audio output", "LG's hidden Sound Out > Use Wired Speaker > USB Device, and how to turn it on"),
+      h1="LG's hidden webOS USB audio output.",
+      lead="Newer LG TVs can send sound to a USB headset, DAC or speaker.  LG built it, then only turned it on for one TV.",
+      accent=UA, og=UA_OG, about=UA_ABOUT,
+      faq=[
+          ("Do LG TVs support USB audio?", "LG's firmware does, from webOS 22 on: the output is called USB Device and sits under Sound Out > Use Wired Speaker.  LG turns it on only for the 42\" OLED Flex.  On other models it's there but hidden, and <a href=\"/usb-audio/\">USB Audio</a> turns it on (root required)."),
+          ("Why can't I find USB Device in my Sound Out menu?", "Because LG hasn't enabled it for your model.  Once USB sound is on in the app, the entry appears under Use Wired Speaker with LG's own help text."),
+          ("Does it change LG's settings permanently?", "No.  It's applied in memory only and re-applied at boot by a small startup hook.  Turn it off and the TV goes back to your previous output, then to stock."),
+          ("Is this the same as webos-usb-dac-audio?", "No.  That project copies the sound to a DAC on Realtek-based TVs.  USB Audio doesn't copy anything: it turns on LG's own output, with the remote's volume and LG's lip sync."),
+          ("Does it work on 2021 and older TVs?", "No.  webOS 4 to 6 (2018 to 2021) don't have the output, and the app says so and changes nothing."),
+      ],
+      body=f"""
+{callout("<b>Short answer.</b>  LG TVs from 2022 on have a USB sound output in the firmware.  It's hidden on every model except the 42\" OLED Flex.  On a rooted TV, <a href=\"/usb-audio/\">USB Audio</a> turns LG's own output on.", UA)}
+<h2>The menu that isn't there</h2>
+<p>Search for USB audio on an LG TV and you'll mostly read that the USB ports only do storage, keyboards and cameras.  That's true of the menus you see.  It isn't true of the firmware.  Every LG firmware read from webOS 22 on (27 firmware files in total) carries an output called <b class="c-wh">USB Device</b>, listed under <b>Settings > Sound > Sound Out > Use Wired Speaker</b>, with its own help text, automatic switching when you plug in, and lip sync.</p>
+<p>LG switches it on with a single model setting, and only the 42" OLED Flex ships with it on.  On every other model the same code is there, waiting.</p>
+<h2>How USB Audio turns it on</h2>
+<p>USB Audio adds that one setting through LG's own configuration service, in memory only.  Nothing is written to LG's saved settings, nothing is copied, and no sound passes through the app.  A startup hook applies it again at every boot.  The result is the stock LG experience the Flex gets:</p>
+<ul><li>USB Device appears in Sound Out, with LG's help text.</li>
+<li>Plug the device in and the TV switches to it.  Unplug it and the sound goes back to what you had, soundbar included.</li>
+<li>The remote's volume works, and so do the volume buttons on the headset.</li>
+<li>LG's lip sync setting applies.  The tested headset ran at 48 kHz stereo.</li></ul>
+{UA_NEEDS}
+<h2>Set it up</h2>
+{UA_STEPS}
+<h2>What works on it</h2>
+{UA_WORKS}
+{table(["Device", "Guide"], [
+    ["USB headset", '<a href="/guides/usb-headset-lg-tv/">USB headset on an LG TV</a>'],
+    ["Wireless gaming headset with a dongle", '<a href="/guides/wireless-gaming-headset-lg-tv/">Gaming headset on an LG OLED</a>'],
+    ["USB DAC and wired headphones", '<a href="/guides/usb-dac-lg-tv/">USB DAC on an LG TV</a>'],
+    ["USB speakers or a sound card", '<a href="/guides/usb-speakers-lg-tv/">USB speakers and sound cards</a>'],
+])}
+{UA_LIMITS}
+<h2>Turning it off</h2>
+<p>Switch <b>USB sound</b> off in the app.  The TV goes back to the output you had before, then the setting is removed, with no restart.  Uninstalling the app leaves a stock TV at the next boot.  More in the <a href="/usb-audio/faq/">USB Audio FAQ</a>.</p>
+{ua_related("lg-tv-usb-audio-output")}
+""")
+
+guide("usb-headset-lg-tv",
+      title="Can you use a USB headset on an LG TV?  Yes, on webOS 22 and newer",
+      keywords=["lg tv usb headset", "usb headphones lg tv", "usb headset webos", "plug headset into lg tv usb"],
+      desc="LG TVs from 2022 on can play sound through a USB headset using LG's own hidden USB output.  What you need, what works and what doesn't.",
+      card=("USB headset on an LG TV", "Plug-in USB headsets on webOS 22 and newer, with the remote's volume"),
+      h1="A USB headset on an LG TV.",
+      lead="The usual answer is no.  On a 2022 or newer LG TV, the real answer is yes, through LG's own USB sound output.",
+      accent=UA, og=UA_OG, about=UA_ABOUT,
+      faq=[
+          ("Can I plug a USB headset into my LG TV?", "On webOS 22 and newer, yes, once LG's USB sound output is turned on with <a href=\"/usb-audio/\">USB Audio</a>.  That needs a rooted TV with the Homebrew Channel."),
+          ("Which USB headsets work?", "Any that work on a PC without installing a driver.  Those are USB Audio Class devices, which is what LG's output supports.  Use Test sound in the app to check."),
+          ("Does the headset's volume work?", "Yes.  The remote changes the volume, and so do the headset's own volume buttons."),
+          ("Will the headset mic work for apps?", "No.  Only the sound output is used."),
+          ("What happens when I unplug it?", "The TV goes back to the output you had before, soundbar included."),
+      ],
+      body=f"""
+{callout("<b>Short answer.</b>  Yes, on LG TVs from 2022 on.  LG's firmware has a USB headset output that's switched off on most models.  <a href=\"/usb-audio/\">USB Audio</a> turns it on, on a rooted TV.", UA)}
+<h2>Why everyone says it doesn't work</h2>
+<p>Ask on a forum or LG support and you'll hear that the TV's USB ports don't do audio.  For a stock TV, that's what the menus show.  But LG did build USB sound: it's in every firmware from webOS 22 on, and it's turned on for the 42" OLED Flex.  The details are in <a href="/guides/lg-tv-usb-audio-output/">the webOS USB audio output guide</a>.</p>
+<h2>What it's like once it's on</h2>
+<ul><li>Plug the headset in and the TV switches to it on its own.</li>
+<li>It shows as <b>USB Device</b> under Sound Out, so you can switch back and forth in LG's own menu.</li>
+<li>The remote's volume works, and the headset's buttons do too.</li>
+<li>LG's lip sync setting works, and USB doesn't have Bluetooth's lag.</li>
+<li>Unplug it and the sound goes back where it was.</li></ul>
+{UA_NEEDS}
+<h2>Set it up</h2>
+{UA_STEPS}
+<h2>Will my headset work?</h2>
+{UA_WORKS}
+<p>If the headset shows greyed out in LG's menu, it was plugged in before USB sound was on.  Unplug it and plug it back in, or press <b>Use the USB device now</b> in the app.</p>
+{UA_LIMITS}
+{ua_related("usb-headset-lg-tv")}
+""")
+
+guide("usb-dac-lg-tv",
+      title="USB DAC on an LG TV: hi-fi and wired headphones without the optical port",
+      keywords=["usb dac lg tv", "lg oled usb dac", "lg tv dac headphones", "usb dac webos"],
+      desc="Use a USB DAC and wired headphones on an LG TV from 2022 on, straight from a USB port, with LG's own hidden USB output.  No optical cable needed.",
+      card=("USB DAC on an LG TV", "Hi-fi and wired headphones over USB, without the optical port"),
+      h1="A USB DAC on an LG TV.",
+      lead="Most people go optical to a DAC, then to headphones.  On a 2022 or newer LG TV, the DAC can plug straight into USB.",
+      accent=UA, og=UA_OG, about=UA_ABOUT,
+      faq=[
+          ("Can an LG TV output audio to a USB DAC?", "LG TVs from 2022 on have a USB sound output in the firmware.  It's hidden on most models, and <a href=\"/usb-audio/\">USB Audio</a> turns it on (root required).  Then the DAC is a normal Sound Out choice."),
+          ("Do I still need an optical DAC?", "Not for the TV's sound.  A USB DAC that works on a PC without a driver plugs into the TV directly, and is powered by the port."),
+          ("What sample rate does it use?", "The tested device ran at 48 kHz stereo.  It's PCM stereo, decoded by the TV."),
+          ("Can I keep the TV speakers playing too?", "No, it's one output at a time.  If you want both, the copy-based <a href=\"https://github.com/AQ999222/webos-usb-dac-audio\" target=\"_blank\" rel=\"noopener\">webos-usb-dac-audio</a> project is the tool for that."),
+          ("Does it pass Dolby through to my DAC?", "No.  USB carries PCM, so the DAC gets decoded stereo."),
+      ],
+      body=f"""
+{callout("<b>Short answer.</b>  On LG TVs from 2022 on, a USB DAC can be the TV's sound output, chosen in LG's own Sound Out menu.  It needs a rooted TV and <a href=\"/usb-audio/\">USB Audio</a>.", UA)}
+<h2>Optical or USB</h2>
+<p>The usual route to good headphones is the TV's optical port into a DAC with a headphone amp.  It works, but it's another box, another cable and often another power brick, and the TV's volume buttons may not control it.  LG's <a href="/guides/lg-tv-usb-audio-output/">hidden USB output</a> lets a USB DAC take that place instead.</p>
+{table(["", "Optical to a DAC", "USB DAC with USB Audio"], [
+    ["Cables", "Optical cable, plus DAC power", "One USB cable, powered by the TV"],
+    ["Remote volume", "Often fixed level", "Yes"],
+    ["Format", "PCM stereo or Dolby bitstream", "PCM stereo only"],
+    ["Needs root", "No", "Yes"],
+])}
+<h2>What you get</h2>
+<ul><li>The DAC shows as <b>USB Device</b> in Sound Out and the TV switches to it when you plug in.</li>
+<li>The remote controls the volume.</li>
+<li>LG's lip sync setting applies.</li>
+<li>48 kHz stereo on the tested device.</li></ul>
+{UA_NEEDS}
+<h2>Set it up</h2>
+{UA_STEPS}
+<h2>Will my DAC work?</h2>
+{UA_WORKS}
+<p>Small dongle DACs and desktop DACs with a USB input both count, as long as they don't need a driver on a computer.</p>
+{UA_LIMITS}
+{ua_related("usb-dac-lg-tv")}
+""")
+
+guide("wireless-gaming-headset-lg-tv",
+      title="Wireless gaming headset with a USB dongle on an LG OLED",
+      keywords=["usb dongle headset lg tv", "steelseries nova lg tv", "gaming headset lg oled", "wireless headset lg tv"],
+      desc="Use a wireless gaming headset with a USB dongle on an LG OLED from 2022 on, through LG's own hidden USB output.  Low lag, remote volume, no Bluetooth.",
+      card=("Wireless gaming headset on an LG OLED", "USB dongle headsets, without Bluetooth lag"),
+      h1="A wireless gaming headset on an LG OLED.",
+      lead="Gaming headsets with a USB dongle are built for low lag.  On a 2022 or newer LG TV, the dongle can go straight into the TV.",
+      accent=UA, og=UA_OG, about=UA_ABOUT,
+      faq=[
+          ("Will my wireless gaming headset dongle work in an LG TV?", "If the dongle works on a PC without installing a driver, it's a USB Audio Class device, which is what LG's output uses.  It needs a TV from 2022 on, rooted, with <a href=\"/usb-audio/\">USB Audio</a>."),
+          ("Is it lower lag than Bluetooth?", "The dongle uses the headset's own 2.4 GHz link, not Bluetooth, and LG's lip sync setting applies.  That's the point of a dongle headset."),
+          ("Does game sound from a console work?", "Yes, the TV decodes everything first, so HDMI inputs, apps and games all come through, as PCM stereo."),
+          ("Does the headset mic work for party chat?", "Not through the TV.  Only the sound output is used, so chat stays on the console or PC."),
+          ("Will virtual surround work?", "The TV sends stereo, and there's no Sound Mode or EQ on this output.  Surround processing in the headset itself still works."),
+      ],
+      body=f"""
+{callout("<b>Short answer.</b>  A wireless headset with a USB dongle can be your LG OLED's sound output, on TVs from 2022 on.  It needs root and <a href=\"/usb-audio/\">USB Audio</a>, which turns on LG's own USB output.", UA)}
+<h2>Why a dongle and not Bluetooth</h2>
+<p>Bluetooth headphones on a TV are fine for shows and painful for games, because the delay is easy to feel.  Gaming headsets solve that with their own wireless link and a USB dongle.  The catch has always been that the dongle needs something to plug into: a PC, a console, or a stand-alone base station.  With LG's <a href="/guides/lg-tv-usb-audio-output/">USB output</a> turned on, the TV is that something.</p>
+<h2>What it's like</h2>
+<ul><li>Plug the dongle into a TV USB port.  The TV switches to it.</li>
+<li>The remote changes the volume, and so does the headset's wheel or buttons.</li>
+<li>Every source comes through: games over HDMI, streaming apps, live TV.</li>
+<li>LG's lip sync setting is there if you want to fine-tune.</li></ul>
+{UA_NEEDS}
+<h2>Set it up</h2>
+{UA_STEPS}
+<h2>Which headsets?</h2>
+{UA_WORKS}
+<p>Some dongles have a console mode switch.  If yours has a PC mode, use that, since it's the mode that works without a driver.</p>
+{UA_LIMITS}
+{ua_related("wireless-gaming-headset-lg-tv")}
+""")
+
+guide("lg-tv-no-headphone-jack",
+      title="LG TV with no headphone jack?  Plug wired headphones into USB",
+      keywords=["lg oled headphone jack", "wired headphones lg tv", "lg tv no headphone jack", "lg tv headphone output"],
+      desc="Some newer LG TVs have no headphone jack.  On LG TVs from 2022 on, wired headphones can use a USB port instead, through LG's own hidden USB output.",
+      card=("LG TV with no headphone jack?", "Wired headphones over USB instead"),
+      h1="No headphone jack?  Use USB.",
+      lead="Some recent LG OLEDs dropped the 3.5 mm jack.  A small USB adapter brings wired headphones back.",
+      accent=UA, og=UA_OG, about=UA_ABOUT,
+      faq=[
+          ("Does my LG OLED have a headphone jack?", "Some models do and some recent ones don't.  Check the back panel or the spec sheet for a 3.5 mm or Line Out jack."),
+          ("How do I connect wired headphones without a jack?", "Use a small USB headphone adapter or USB DAC.  On TVs from 2022 on, rooted, <a href=\"/usb-audio/\">USB Audio</a> turns on LG's USB output so the adapter becomes the TV's sound."),
+          ("What adapter do I need?", "Any USB to 3.5 mm adapter or USB DAC that works on a PC without a driver.  USB-C adapters need a USB-A to C adapter or cable for the TV's port."),
+          ("Can I use the remote to change the headphone volume?", "Yes, the remote's volume works on this output."),
+          ("Is there an option without root?", "Bluetooth headphones, a soundbar's headphone jack, or an optical DAC.  USB needs root."),
+      ],
+      body=f"""
+{callout("<b>Short answer.</b>  On an LG TV from 2022 on, a USB headphone adapter or DAC can stand in for the missing jack.  It needs a rooted TV and <a href=\"/usb-audio/\">USB Audio</a>, which turns on LG's own USB output.", UA)}
+<h2>The jack that went missing</h2>
+<p>LG has been trimming ports, and some recent OLEDs ship with no 3.5 mm headphone jack at all.  The usual workarounds are Bluetooth, which lags, or an optical DAC, which is another box.  There's a third: LG TVs from 2022 on have a <a href="/guides/lg-tv-usb-audio-output/">USB sound output</a> in the firmware, and it takes a cheap USB headphone adapter.</p>
+{table(["Option", "Lag", "Remote volume", "Needs root"], [
+    ["Bluetooth headphones", "Noticeable", "Yes", "No"],
+    ["Optical DAC", "Low", "Often not", "No"],
+    ["USB adapter with USB Audio", "Low, with lip sync", "Yes", "Yes"],
+])}
+<h2>What you need</h2>
+<ul><li>A USB headphone adapter or small USB DAC.  Some are no bigger than a thumb drive.</li>
+<li>Your wired headphones.</li>
+<li>A rooted TV with USB Audio installed.</li></ul>
+{UA_NEEDS}
+<h2>Set it up</h2>
+{UA_STEPS}
+<h2>Which adapters work?</h2>
+{UA_WORKS}
+<p>Want better sound than a basic dongle?  See <a href="/guides/usb-dac-lg-tv/">USB DAC on an LG TV</a>.</p>
+{UA_LIMITS}
+{ua_related("lg-tv-no-headphone-jack")}
+""")
+
+guide("usb-speakers-lg-tv",
+      title="USB speakers and sound cards on an LG TV",
+      keywords=["usb speakers lg tv", "usb sound card lg tv", "usb audio interface lg tv", "computer speakers lg tv"],
+      desc="Use USB-powered speakers or a USB sound card as an LG TV's sound output, on TVs from 2022 on, through LG's own hidden USB output.",
+      card=("USB speakers and sound cards", "Desk speakers, sound cards and interfaces as the TV's output"),
+      h1="USB speakers and sound cards on an LG TV.",
+      lead="A TV in a bedroom, office or gaming nook often has a pair of USB desk speakers right next to it.  On a 2022 or newer LG TV, they can be its speakers.",
+      accent=UA, og=UA_OG, about=UA_ABOUT,
+      faq=[
+          ("Can I use USB speakers with an LG TV?", "On TVs from 2022 on, yes, once <a href=\"/usb-audio/\">USB Audio</a> turns on LG's USB output (root required).  Speakers that take sound over USB, not just power, are the ones that work."),
+          ("My speakers only use USB for power.", "Then they take sound over a 3.5 mm cable.  Plug that into a USB sound card and the sound card becomes the output."),
+          ("Can I use a USB audio interface?", "If it works on a PC without installing a driver, it's a USB Audio Class device and should work.  The TV sends stereo to its first outputs."),
+          ("Can I get surround from a USB sound card?", "No, this output is PCM stereo only."),
+          ("Does the remote control the speaker volume?", "Yes, the remote's volume works on this output."),
+      ],
+      body=f"""
+{callout("<b>Short answer.</b>  USB speakers, USB sound cards and simple audio interfaces can be an LG TV's sound output, on TVs from 2022 on.  It needs root and <a href=\"/usb-audio/\">USB Audio</a>.", UA)}
+<h2>Sound over USB, or just power?</h2>
+<p>Not every speaker with a USB cable takes sound over it.  Many cheap desk speakers only draw power from USB and get their sound through a separate 3.5 mm plug.  That's fine: plug the 3.5 mm into a USB sound card and use the sound card as the output.</p>
+{table(["What you have", "What to plug into the TV"], [
+    ["Speakers with sound over USB", "The speakers' USB cable"],
+    ["Speakers with USB power and a 3.5 mm plug", "A USB sound card, with the speakers' 3.5 mm in its output"],
+    ["Powered monitors", "A USB audio interface or DAC"],
+])}
+<h2>How it works</h2>
+<p>LG TVs from 2022 on have a <a href="/guides/lg-tv-usb-audio-output/">hidden USB sound output</a>.  USB Audio turns it on, so the speakers show up as <b>USB Device</b> under Sound Out.  The TV switches to them when they're plugged in, the remote's volume works, and unplugging goes back to what you had.</p>
+{UA_NEEDS}
+<h2>Set it up</h2>
+{UA_STEPS}
+<h2>Which devices work?</h2>
+{UA_WORKS}
+{UA_LIMITS}
+{ua_related("usb-speakers-lg-tv")}
+""")
+
+guide("lg-tv-bluetooth-headphones-delay",
+      title="LG TV Bluetooth headphones out of sync?  Use a USB headset instead",
+      keywords=["lg tv bluetooth headphones delay", "lg tv headphones lip sync", "bluetooth audio lag lg tv", "lg tv audio delay headphones"],
+      desc="Bluetooth headphones on an LG TV can lag behind the picture.  Try LG's lip sync settings first, or switch to a USB headset on LG TVs from 2022 on.",
+      card=("Bluetooth headphones out of sync", "Why Bluetooth lags on LG TVs, and the USB fix"),
+      h1="Bluetooth headphones out of sync.",
+      lead="Lips move, then the words arrive.  Here's why Bluetooth lags on an LG TV, what to try first, and why USB doesn't have the problem.",
+      accent=UA, og=UA_OG, about=UA_ABOUT,
+      faq=[
+          ("Why are my Bluetooth headphones delayed on my LG TV?", "Bluetooth compresses the sound and buffers it, which adds delay.  How much depends on the headphones and codec."),
+          ("How do I fix Bluetooth lip sync on an LG TV?", "Look for LG's AV Sync Adjustment under Sound settings, which can shift the sound against the picture.  It helps for some headphones and not others."),
+          ("Is a USB headset better for lip sync?", "Yes.  USB is wired or uses the headset's own low-lag dongle, and LG's lip sync setting applies.  On TVs from 2022 on, rooted, <a href=\"/usb-audio/\">USB Audio</a> turns LG's USB output on."),
+          ("Do I need root for this?", "For USB sound, yes.  The Bluetooth settings need nothing extra."),
+          ("Does it work on older LG TVs?", "USB sound needs webOS 22 or newer (2022 on).  2018 to 2021 TVs don't have the output."),
+      ],
+      body=f"""
+{callout("<b>Short answer.</b>  Bluetooth adds delay.  Try LG's AV Sync Adjustment first.  If it still drifts, a USB headset or dongle headset avoids Bluetooth altogether, on LG TVs from 2022 on with <a href=\"/usb-audio/\">USB Audio</a>.", UA)}
+<h2>Why Bluetooth lags</h2>
+<p>Bluetooth audio has to be compressed, sent in packets, buffered and decoded in the headphones.  Each step adds a little delay.  For music nobody notices.  Against a face on screen, a fraction of a second is easy to see, and fast games make it worse.</p>
+<h2>Try these first</h2>
+<ul><li><b class="c-wh">AV Sync Adjustment.</b>  In LG's Sound settings, it shifts the sound for Bluetooth outputs.  Worth a try.</li>
+<li><b class="c-wh">Turn off extra processing</b> in the headphones' app, if they have one.</li>
+<li><b class="c-wh">Re-pair</b> the headphones, and keep the TV close and unobstructed.</li></ul>
+<h2>Or skip Bluetooth</h2>
+<p>LG TVs from 2022 on have a <a href="/guides/lg-tv-usb-audio-output/">USB sound output</a> hidden in the firmware.  With it turned on, a wired USB headset, a USB DAC with wired headphones, or a <a href="/guides/wireless-gaming-headset-lg-tv/">wireless gaming headset with a dongle</a> plugs into the TV directly.  No Bluetooth stack, no codec, and LG's lip sync setting still applies.</p>
+{table(["", "Bluetooth", "USB with USB Audio"], [
+    ["Delay", "Depends on headphones, often noticeable", "Low"],
+    ["Remote volume", "Yes", "Yes"],
+    ["Wireless", "Yes", "With a dongle headset"],
+    ["Needs root", "No", "Yes"],
+])}
+{UA_NEEDS}
+<h2>Set it up</h2>
+{UA_STEPS}
+<h2>Which headsets work?</h2>
+{UA_WORKS}
+{UA_LIMITS}
+{ua_related("lg-tv-bluetooth-headphones-delay")}
+""")
+
+guide("watch-tv-quietly-at-night",
+      title="Watch an LG TV quietly at night: headphones without waking the house",
+      keywords=["watch tv at night headphones", "lg tv night mode headphones", "quiet tv headphones", "watch tv without waking anyone"],
+      desc="Watch an LG TV late at night without disturbing anyone: Bluetooth, optical, and on LG TVs from 2022 on, a plug-in USB headset that switches over by itself.",
+      card=("Watch TV quietly at night", "Headphones on an LG TV without waking the house"),
+      h1="Watch TV quietly at night.",
+      lead="Everyone's asleep and you're not.  The ways to get an LG TV's sound into headphones, and the one that switches over the moment you plug in.",
+      accent=UA, og=UA_OG, about=UA_ABOUT,
+      faq=[
+          ("How do I watch TV at night without waking anyone?", "Send the sound to headphones.  On an LG TV that's Bluetooth, the headphone jack if your model has one, an optical DAC, or on TVs from 2022 on a USB headset with <a href=\"/usb-audio/\">USB Audio</a>."),
+          ("Will the TV speakers stay off with headphones?", "Yes, with a USB headset the sound goes to USB instead of the speakers.  It's one output at a time."),
+          ("What happens in the morning when I unplug?", "The TV goes back to the output you had before, soundbar included.  Nothing to change in the menus."),
+          ("Can I lower the volume with the remote?", "Yes, the remote's volume works on the USB output."),
+          ("Does it need root?", "The USB route does.  Bluetooth and optical don't."),
+      ],
+      body=f"""
+{callout("<b>Short answer.</b>  Headphones.  The easiest on an LG TV from 2022 on is a USB headset: plug it in and the TV switches to it, unplug it and the speakers or soundbar come back.  It needs root and <a href=\"/usb-audio/\">USB Audio</a>.", UA)}
+<h2>Your options</h2>
+{table(["Option", "Good", "Not so good"], [
+    ["Bluetooth headphones", "Wireless, no root", "Pairing, battery, <a href=\"/guides/lg-tv-bluetooth-headphones-delay/\">lip sync lag</a>"],
+    ["Headphone jack", "Simple", "Missing on <a href=\"/guides/lg-tv-no-headphone-jack/\">some recent models</a>"],
+    ["Optical DAC", "Good sound", "Another box and cable"],
+    ["USB headset with USB Audio", "Plug in, it switches.  Remote volume.", "Needs root, PCM stereo only"],
+])}
+<h2>The plug-in routine</h2>
+<p>LG TVs from 2022 on have a <a href="/guides/lg-tv-usb-audio-output/">USB sound output</a> in the firmware.  With it turned on, late nights go like this:</p>
+<ul><li>Plug a USB headset, or a <a href="/guides/wireless-gaming-headset-lg-tv/">wireless headset's dongle</a>, into the TV.  The speakers go quiet and the sound moves to the headset.</li>
+<li>Use the remote as usual for volume.</li>
+<li>In the morning, unplug it.  The sound goes back to the speakers or soundbar you had.</li></ul>
+<p>A long USB extension cable lets a wired headset reach the couch.</p>
+{UA_NEEDS}
+<h2>Set it up</h2>
+{UA_STEPS}
+<h2>Which headsets?</h2>
+{UA_WORKS}
+{UA_LIMITS}
+{ua_related("watch-tv-quietly-at-night")}
+""")
+
 add("/guides/",
     title="Guides for rooted LG webOS TVs · ohmybahgosh.dev",
     desc="How-tos for rooted LG webOS TVs: faster wired Ethernet, which USB adapter to buy, SSH, Homebrew Channel repositories and an IPTV player with a real guide.",

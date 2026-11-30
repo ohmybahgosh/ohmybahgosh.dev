@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en" data-root="/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>webOS USB audio: LG&#x27;s hidden Sound Out &gt; USB Device output</title>
+<meta name="description" content="LG TVs from 2022 on have a hidden USB sound output under Sound Out &gt; Use Wired Speaker &gt; USB Device.  How webOS USB audio works and how to turn it on.">
+<meta name="theme-color" content="#05070d">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://ohmybahgosh.dev/guides/lg-tv-usb-audio-output/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<script>try{var t=localStorage.getItem("omb-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=r2628a">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ohmybahgosh.dev">
+<meta property="og:title" content="webOS USB audio: LG&#x27;s hidden Sound Out &gt; USB Device output">
+<meta property="og:description" content="LG TVs from 2022 on have a hidden USB sound output under Sound Out &gt; Use Wired Speaker &gt; USB Device.  How webOS USB audio works and how to turn it on.">
+<meta property="og:url" content="https://ohmybahgosh.dev/guides/lg-tv-usb-audio-output/">
+<meta property="og:image" content="https://ohmybahgosh.dev/assets/og/usb-audio.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ohmybahgosh.dev: open-source apps for rooted LG webOS TVs">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="webOS USB audio: LG&#x27;s hidden Sound Out &gt; USB Device output">
+<meta name="twitter:description" content="LG TVs from 2022 on have a hidden USB sound output under Sound Out &gt; Use Wired Speaker &gt; USB Device.  How webOS USB audio works and how to turn it on.">
+<meta name="twitter:image" content="https://ohmybahgosh.dev/assets/og/usb-audio.png">
+<meta name="author" content="OhMyBahGosh">
+<meta property="article:modified_time" content="2026-11-29">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://ohmybahgosh.dev/#website",
+   "name": "ohmybahgosh.dev",
+   "url": "https://ohmybahgosh.dev/"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://ohmybahgosh.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://ohmybahgosh.dev/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "webOS USB audio output",
+     "item": "https://ohmybahgosh.dev/guides/lg-tv-usb-audio-output/"
+    }
+   ]
+  },
+  {
+   "@type": "TechArticle",
+   "@id": "https://ohmybahgosh.dev/guides/lg-tv-usb-audio-output/#article",
+   "headline": "webOS USB audio: LG's hidden Sound Out > USB Device output",
+   "description": "LG TVs from 2022 on have a hidden USB sound output under Sound Out > Use Wired Speaker > USB Device.  How webOS USB audio works and how to turn it on.",
+   "url": "https://ohmybahgosh.dev/guides/lg-tv-usb-audio-output/",
+   "mainEntityOfPage": "https://ohmybahgosh.dev/guides/lg-tv-usb-audio-output/",
+   "image": "https://ohmybahgosh.dev/assets/og/usb-audio.png",
+   "author": {
+    "@type": "Person",
+    "@id": "https://ohmybahgosh.dev/#person",
+    "name": "OhMyBahGosh",
+    "url": "https://ohmybahgosh.dev/about/",
+    "sameAs": [
+     "https://github.com/ohmybahgosh"
+    ]
+   },
+   "publisher": {
+    "@id": "https://ohmybahgosh.dev/#person"
+   },
+   "isPartOf": {
+    "@id": "https://ohmybahgosh.dev/#website"
+   },
+   "inLanguage": "en-US",
+   "datePublished": "2026-11-09",
+   "dateModified": "2026-11-29",
+   "about": {
+    "@type": "SoftwareApplication",
+    "name": "USB Audio",
+    "operatingSystem": "LG webOS",
+    "url": "https://ohmybahgosh.dev/usb-audio/",
+    "applicationCategory": "UtilitiesApplication"
+   },
+   "keywords": [
+    "webos usb audio",
+    "lg tv usb audio output",
+    "lg tv usb device sound out",
+    "lg tv use wired speaker usb device"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Do LG TVs support USB audio?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "LG's firmware does, from webOS 22 on: the output is called USB Device and sits under Sound Out > Use Wired Speaker. LG turns it on only for the 42\" OLED Flex. On other models it's there but hidden, and USB Audio turns it on (root required)."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why can't I find USB Device in my Sound Out menu?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Because LG hasn't enabled it for your model. Once USB sound is on in the app, the entry appears under Use Wired Speaker with LG's own help text."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it change LG's settings permanently?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It's applied in memory only and re-applied at boot by a small startup hook. Turn it off and the TV goes back to your previous output, then to stock."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is this the same as webos-usb-dac-audio?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. That project copies the sound to a DAC on Realtek-based TVs. USB Audio doesn't copy anything: it turns on LG's own output, with the remote's volume and LG's lip sync."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it work on 2021 and older TVs?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. webOS 4 to 6 (2018 to 2021) don't have the output, and the app says so and changes nothing."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- Google Analytics (GA4); ads features stay off -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('config','G-7J8VQ3FKKM');</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7J8VQ3FKKM"></script>
+</head>
+<body class="p-doc">
+<div class="bgfx" aria-hidden="true"></div>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="ohmybahgosh.dev home"><span class="px">&gt;_</span><span>ohmybahgosh<em>.dev</em></span></a>
+    <nav class="nav" aria-label="Main">
+      <div class="menu" data-menu>
+        <button class="mbtn" type="button" aria-expanded="false" aria-controls="pmenu">projects <span class="chev" aria-hidden="true">▾</span></button>
+        <div class="mpanel" id="pmenu">
+        <div class="mgrp"><span>TV apps</span>
+          <a href="/tivibro/"><img src="/assets/img/tivibro-icon.webp" alt="" width="40" height="40" loading="lazy"><b>TiviBro</b><small>IPTV player with a real guide</small></a>
+          <a href="/lg-usb-2-eth0/"><img src="/assets/img/eth0-icon.webp" alt="" width="40" height="40" loading="lazy"><b>LG-USB-2-ETH0</b><small>USB Ethernet as the TV's eth0</small></a>
+          <a href="/webos-entware-installer/"><img src="/assets/img/entware-icon.webp" alt="" width="40" height="40" loading="lazy"><b>Entware</b><small>Linux packages and add-ons</small></a>
+          <a href="/ssh-doctor/"><img src="/assets/img/ssh-doctor-icon.webp" alt="" width="40" height="40" loading="lazy"><b>SSH Doctor</b><small>Check and fix SSH from the TV</small></a>
+          <a href="/fw-block/"><img src="/assets/img/fw-block-icon.webp" alt="" width="40" height="40" loading="lazy"><b>FW Block</b><small>Block LG firmware updates</small></a>
+          <a href="/usb-audio/"><img src="/assets/img/usb-audio-icon.webp" alt="" width="40" height="40" loading="lazy"><b>USB Audio</b><small>USB headsets and speakers</small></a>
+        </div>
+        <div class="mgrp"><span>reference and tools</span>
+          <a href="/luna-atlas/"><img src="/assets/img/luna-atlas-icon.webp" alt="" width="40" height="40" loading="lazy"><b>Luna Atlas</b><small>Every luna-send command</small></a>
+          <a href="/pipseek/"><img src="/assets/img/pipseek-icon.webp" alt="" width="40" height="40" loading="lazy"><b>pipseek</b><small>Search PyPI from your terminal</small></a>
+        </div>
+        <a class="mall" href="/install/">$ install guide: root, Homebrew Channel, repo</a>
+        </div>
+      </div>
+      <a href="/install/" class="hide-s">install</a>
+      <a href="/guides/" class="hide-s">guides</a>
+      <a href="/about/" class="hide-s">about</a>
+      <a href="/contact/" class="hide-s">contact</a>
+      <a href="https://github.com/ohmybahgosh" class="hide-s" target="_blank" rel="noopener">github ↗</a>
+      <button class="kbtn theme" type="button" data-theme-toggle aria-label="Toggle light and dark theme" title="Light / dark"><span class="moon">☾</span><span class="sun">☀</span></button>
+      <button class="kbtn" type="button" data-pal-open aria-label="search: open the command palette"><span class="ic-s" aria-hidden="true">⌕</span><span>search</span><kbd>⌘K</kbd></button>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<div class="crumb"><a href="/">~</a><span>/</span><a href="/guides/">guides</a><span>/</span><span class="c-gr">lg-tv-usb-audio-output</span></div>
+<section class="doc-hero" style="--accent:#a78bfa">
+  <div class="eyebrow">$ cat guides/lg-tv-usb-audio-output.md</div>
+  <h1 class="h2" style="margin-top:12px">LG's hidden webOS USB audio output.</h1>
+  <p class="lead">Newer LG TVs can send sound to a USB headset, DAC or speaker.  LG built it, then only turned it on for one TV.</p>
+</section><article class="doc" style="--accent:#a78bfa">
+
+<div class="callout" style="--accent:#a78bfa"><b>Short answer.</b>  LG TVs from 2022 on have a USB sound output in the firmware.  It's hidden on every model except the 42" OLED Flex.  On a rooted TV, <a href="/usb-audio/">USB Audio</a> turns LG's own output on.</div>
+<h2>The menu that isn't there</h2>
+<p>Search for USB audio on an LG TV and you'll mostly read that the USB ports only do storage, keyboards and cameras.  That's true of the menus you see.  It isn't true of the firmware.  Every LG firmware read from webOS 22 on (27 firmware files in total) carries an output called <b class="c-wh">USB Device</b>, listed under <b>Settings > Sound > Sound Out > Use Wired Speaker</b>, with its own help text, automatic switching when you plug in, and lip sync.</p>
+<p>LG switches it on with a single model setting, and only the 42" OLED Flex ships with it on.  On every other model the same code is there, waiting.</p>
+<h2>How USB Audio turns it on</h2>
+<p>USB Audio adds that one setting through LG's own configuration service, in memory only.  Nothing is written to LG's saved settings, nothing is copied, and no sound passes through the app.  A startup hook applies it again at every boot.  The result is the stock LG experience the Flex gets:</p>
+<ul><li>USB Device appears in Sound Out, with LG's help text.</li>
+<li>Plug the device in and the TV switches to it.  Unplug it and the sound goes back to what you had, soundbar included.</li>
+<li>The remote's volume works, and so do the volume buttons on the headset.</li>
+<li>LG's lip sync setting applies.  The tested headset ran at 48 kHz stereo.</li></ul>
+<div class="callout" style="--accent:#a78bfa"><b>What you need.</b>  A rooted LG TV with the Homebrew Channel (<a href="/guides/root-lg-tv-2026/">how to root</a>), then <a href="/usb-audio/">USB Audio</a> from the Homebrew Channel (source on the <a href="https://github.com/ohmybahgosh/WEBOS-USB-AUDIO" target="_blank" rel="noopener">GitHub repo</a>).  It has been run on one TV so far, a 2022 C2 on webOS 25.  LG TVs from 2022 on (webOS 22 to 26) have the output in every firmware read, so they should work.  2018 to 2021 TVs (webOS 4 to 6) don't have it and won't work.  The 42" OLED Flex already has it turned on by LG.</div>
+<h2>Set it up</h2>
+<div class="steps"><div class="step"><div><h3>Root the TV</h3><p>Follow the <a href="/guides/root-lg-tv-2026/">2026 root guide</a> so the Homebrew Channel is installed.  New to it?  <a href="/install/">The install guide</a> covers root, the Homebrew Channel and the repo.</p></div></div><div class="step"><div><h3>Install USB Audio</h3><p>In the Homebrew Channel, add <code>https://ohmybahgosh.dev/repo</code> as a repository and install <b>USB Audio</b>.</p></div></div><div class="step"><div><h3>Turn USB sound on</h3><p>Open the app and switch <b>USB sound</b> on.  It checks your firmware first, and changes nothing if the output isn't there.</p></div></div><div class="step"><div><h3>Plug in and pick it</h3><p>Plug the device in.  The TV switches to it, or pick it at <b>Settings > Sound > Sound Out > Use Wired Speaker > USB Device</b>.</p></div></div></div>
+<h2>What works on it</h2>
+<p>No brand list here, on purpose.  The rule is simple: <b class="c-wh">if it works on a PC without installing a driver, it's a USB Audio Class device</b>, and that's what LG's output talks to.  Press <b>Test sound</b> in the app to check yours.</p>
+<div class="tblw"><table class="tbl"><thead><tr><th>Device</th><th>Guide</th></tr></thead><tbody><tr><td>USB headset</td><td><a href="/guides/usb-headset-lg-tv/">USB headset on an LG TV</a></td></tr><tr><td>Wireless gaming headset with a dongle</td><td><a href="/guides/wireless-gaming-headset-lg-tv/">Gaming headset on an LG OLED</a></td></tr><tr><td>USB DAC and wired headphones</td><td><a href="/guides/usb-dac-lg-tv/">USB DAC on an LG TV</a></td></tr><tr><td>USB speakers or a sound card</td><td><a href="/guides/usb-speakers-lg-tv/">USB speakers and sound cards</a></td></tr></tbody></table></div>
+<h2>What it can't do</h2><ul><li><b class="c-wh">PCM stereo only.</b>  USB carries plain decoded sound, so there's no Dolby Digital or Atmos passthrough.  You still hear every app and input, because the TV decodes first.</li><li><b class="c-wh">No Sound Mode or EQ.</b>  LG shows "Not Supported" for this output, the same as on the OLED Flex.  Use the device's own settings.</li><li><b class="c-wh">No microphone.</b>  A headset's mic isn't used.</li><li><b class="c-wh">One output at a time.</b>  It's LG's output, so the sound goes to USB instead of the speakers, not as well as.</li></ul>
+<h2>Turning it off</h2>
+<p>Switch <b>USB sound</b> off in the app.  The TV goes back to the output you had before, then the setting is removed, with no restart.  Uninstalling the app leaves a stock TV at the next boot.  More in the <a href="/usb-audio/faq/">USB Audio FAQ</a>.</p>
+<h2>Related</h2><div class="gcards"><a class="card gcard" href="/usb-audio/"><b>USB Audio</b><span>The app that turns LG's USB sound output on</span></a><a class="card gcard" href="/usb-audio/faq/"><b>USB Audio FAQ</b><span>Headsets, TVs, Dolby, updates, turning it off</span></a><a class="card gcard" href="/guides/usb-headset-lg-tv/"><b>USB headset on an LG TV</b><span>Plug-in headsets on webOS 22 and newer</span></a><a class="card gcard" href="/guides/usb-dac-lg-tv/"><b>USB DAC on an LG TV</b><span>Hi-fi headphones without the optical port</span></a><a class="card gcard" href="/guides/wireless-gaming-headset-lg-tv/"><b>Wireless gaming headset</b><span>USB dongle headsets on an LG OLED</span></a><a class="card gcard" href="/guides/lg-tv-no-headphone-jack/"><b>No headphone jack?</b><span>Wired headphones over USB</span></a><a class="card gcard" href="https://github.com/ohmybahgosh/WEBOS-USB-AUDIO"><b>Source on GitHub</b><span>MIT, signed releases</span></a></div>
+<h2 id="faq">FAQ</h2>
+<details class="faq"><summary>Do LG TVs support USB audio?</summary><div>LG's firmware does, from webOS 22 on: the output is called USB Device and sits under Sound Out > Use Wired Speaker.  LG turns it on only for the 42" OLED Flex.  On other models it's there but hidden, and <a href="/usb-audio/">USB Audio</a> turns it on (root required).</div></details>
+<details class="faq"><summary>Why can't I find USB Device in my Sound Out menu?</summary><div>Because LG hasn't enabled it for your model.  Once USB sound is on in the app, the entry appears under Use Wired Speaker with LG's own help text.</div></details>
+<details class="faq"><summary>Does it change LG's settings permanently?</summary><div>No.  It's applied in memory only and re-applied at boot by a small startup hook.  Turn it off and the TV goes back to your previous output, then to stock.</div></details>
+<details class="faq"><summary>Is this the same as webos-usb-dac-audio?</summary><div>No.  That project copies the sound to a DAC on Realtek-based TVs.  USB Audio doesn't copy anything: it turns on LG's own output, with the remote's volume and LG's lip sync.</div></details>
+<details class="faq"><summary>Does it work on 2021 and older TVs?</summary><div>No.  webOS 4 to 6 (2018 to 2021) don't have the output, and the app says so and changes nothing.</div></details>
+</article>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div><span class="c-gr">root@ohmybahgosh</span>:<span class="c-cy">~</span># echo "made by OhMyBahGosh"</div>
+      <div style="margin-top:6px">© <span data-year>2026</span> OhMyBahGosh · open-source projects · not affiliated with LG Electronics</div>
+      <div style="margin-top:6px"><a data-mail="text" href="/contact/">hello at ohmybahgosh dot dev</a></div>
+    </div>
+    <nav aria-label="Footer">
+      <a href="/">~/</a>
+      <a href="/tivibro/">tivibro</a>
+      <a href="/lg-usb-2-eth0/">lg-usb-2-eth0</a>
+      <a href="/webos-entware-installer/">entware</a>
+      <a href="/ssh-doctor/">ssh-doctor</a>
+      <a href="/fw-block/">fw-block</a>
+      <a href="/usb-audio/">usb-audio</a>
+      <a href="/luna-atlas/">luna-atlas</a>
+      <a href="/pipseek/">pipseek</a>
+      <a href="/install/">install</a>
+      <a href="/guides/">guides</a>
+      <a href="/about/">about</a>
+      <a href="/contact/">contact</a>
+      <a href="https://github.com/ohmybahgosh" target="_blank" rel="noopener">github ↗</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/js/site.js?v=r2628a" defer></script>
+<script data-goatcounter="https://ohmybahgosh.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
