@@ -1748,17 +1748,17 @@ guide("lg-tv-bluetooth-headphones-delay",
       accent=UA, og=UA_OG, about=UA_ABOUT,
       faq=[
           ("Why are my Bluetooth headphones delayed on my LG TV?", "Bluetooth compresses the sound and buffers it, which adds delay.  How much depends on the headphones and codec."),
-          ("How do I fix Bluetooth lip sync on an LG TV?", "Look for LG's AV Sync Adjustment under Sound settings, which can shift the sound against the picture.  It helps for some headphones and not others."),
+          ("How do I fix Bluetooth lip sync on an LG TV?", "Go to Settings > All Settings > Sound > Advanced Settings > Match Screen and Sound (on 2020 and older TVs it's AV Sync Adjustment, under Additional Settings).  It shifts the sound against the picture.  It helps for some headphones and not others."),
           ("Is a USB headset better for lip sync?", "Yes.  USB is wired or uses the headset's own low-lag dongle, and LG's lip sync setting applies.  On TVs from 2022 on, rooted, <a href=\"/usb-audio/\">USB Audio</a> turns LG's USB output on."),
           ("Do I need root for this?", "For USB sound, yes.  The Bluetooth settings need nothing extra."),
           ("Does it work on older LG TVs?", "USB sound needs webOS 22 or newer (2022 on).  2018 to 2021 TVs don't have the output."),
       ],
       body=f"""
-{callout("<b>Short answer.</b>  Bluetooth adds delay.  Try LG's AV Sync Adjustment first.  If it still drifts, a USB headset or dongle headset avoids Bluetooth altogether, on LG TVs from 2022 on with <a href=\"/usb-audio/\">USB Audio</a>.", UA)}
+{callout("<b>Short answer.</b>  Bluetooth adds delay.  Try LG's Match Screen and Sound setting first.  If it still drifts, a USB headset or dongle headset avoids Bluetooth altogether, on LG TVs from 2022 on with <a href=\"/usb-audio/\">USB Audio</a>.", UA)}
 <h2>Why Bluetooth lags</h2>
 <p>Bluetooth audio has to be compressed, sent in packets, buffered and decoded in the headphones.  Each step adds a little delay.  For music nobody notices.  Against a face on screen, a fraction of a second is easy to see, and fast games make it worse.</p>
 <h2>Try these first</h2>
-<ul><li><b class="c-wh">AV Sync Adjustment.</b>  In LG's Sound settings, it shifts the sound for Bluetooth outputs.  Worth a try.</li>
+<ul><li><b class="c-wh">Match Screen and Sound.</b>  At <b>Settings > All Settings > Sound > Advanced Settings</b>, it shifts the sound against the picture.  Worth a try.  (2020 and older TVs call it AV Sync Adjustment, under Additional Settings.)</li>
 <li><b class="c-wh">Turn off extra processing</b> in the headphones' app, if they have one.</li>
 <li><b class="c-wh">Re-pair</b> the headphones, and keep the TV close and unobstructed.</li></ul>
 <h2>Or skip Bluetooth</h2>
