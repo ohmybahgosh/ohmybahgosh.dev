@@ -188,7 +188,7 @@
     </div>
   </section>
 
-  <div class="card rv" style="padding:18px 22px;margin-top:8px;--ca:#ffb547"><b class="c-wh">Tested on one TV so far.</b> <span class="muted">1.0.0 runs on a real LG C2 with webOS 25 and passes its tests against a fake TV.  LG's firmware says every TV from 2022 on should work, but it hasn't met them yet.  Tried it on yours?  A <a class="c-cy" href="https://github.com/ohmybahgosh/WEBOS-USB-AUDIO/issues/new?template=tv-report.yml" target="_blank" rel="noopener">TV report</a> helps, whether it worked or not.</span></div>
+  <div class="card rv" style="padding:18px 22px;margin-top:8px;--ca:#ffb547"><b class="c-wh">Tested on one TV so far.</b> <span class="muted">It runs on a real LG C2 with webOS 25 and passes its tests against a fake TV.  LG's firmware says every TV from 2022 on should work, but it hasn't met them yet.  webOS 26 support is new in 1.0.4 and hasn't run on a webOS 26 TV yet.  Tried it on yours?  A <a class="c-cy" href="https://github.com/ohmybahgosh/WEBOS-USB-AUDIO/issues/new?template=tv-report.yml" target="_blank" rel="noopener">TV report</a> helps, whether it worked or not.</span></div>
 
   <section id="why" data-pal="why not one setConfigs call" style="padding-top:40px">
     <div class="sec-head rv"><div><div class="eyebrow">luna-send … config/setConfigs</div><h2 class="h2" style="margin-top:12px">Why not one <code>setConfigs</code> call?</h2><p>The quickest way to turn this on is one call that adds <code>usbSoundOutput</code> to <code>profile.list</code> with <code>com.webos.service.config/setConfigs</code>.  It works, and configd keeps it across restarts.  That's the problem.</p></div></div>
@@ -246,14 +246,15 @@
   </section>
 
   <section id="tvs" data-pal="which TVs USB Audio works on" style="padding-top:20px">
-    <div class="sec-head rv"><div><div class="eyebrow">epk2extract *.epk</div><h2 class="h2" style="margin-top:12px">Which TVs.</h2><p>We read 27 LG firmware files, from a 2018 OLED to the 2026 OLEDs and LCDs, and 99 kernels.  The output appeared with webOS 22 and is in every firmware since.</p></div></div>
+    <div class="sec-head rv"><div><div class="eyebrow">epk2extract *.epk</div><h2 class="h2" style="margin-top:12px">Which TVs.</h2><p>We read 27 LG firmware files, from a 2018 OLED to the 2026 OLEDs and LCDs, and 99 kernels.  The output appeared with webOS 22 and is in every firmware since.</p><p><b class="c-wh">webOS 26 moved the switch.</b>  There, LG's sound daemon reads it from systemprofile instead of configd, so versions before 1.0.4 couldn't turn it on (thanks to exkc for pointing that out).  On webOS 26, USB Audio puts a RAM copy of systemprofile's folder, with its one override file added, over the folder.  LG's own files never change, and a restart without the app is a stock TV.  It picks the way by what the TV's sound daemon reads.</p></div></div>
     <div class="tblw rv"><table class="tbl">
       <thead><tr><th></th><th>webOS</th><th>TVs</th></tr></thead>
       <tbody>
         <tr><td class="c-gr">tested</td><td>webOS 25</td><td>2022 C2 (OLED65C2PUA), firmware 33.31.68: works</td></tr>
-        <tr><td class="c-cy">should work</td><td>webOS 22, 23, 24, 25 and 26</td><td>2022 and newer, OLED and LCD: every firmware read has the output, the switch and the driver</td></tr>
+        <tr><td class="c-cy">should work</td><td>webOS 22, 23, 24 and 25</td><td>2022 and newer, OLED and LCD: every firmware read has the output, the switch and the driver</td></tr>
+        <tr><td class="c-cy">should work, new in 1.0.4</td><td>webOS 26</td><td>2022 and newer, OLED and LCD: the switch moved to systemprofile.  Checked against the C2's webOS 26 firmware, not yet tried on a webOS 26 TV</td></tr>
         <tr><td>won't work</td><td>webOS 4, 5 and 6</td><td>2018 to 2021: the output isn't in their firmware.  The app says so and changes nothing</td></tr>
-        <tr><td>already on</td><td></td><td>42" OLED Flex (LX3Q): LG turns it on itself</td></tr>
+        <tr><td>already on</td><td></td><td>42" OLED Flex (LX3Q), and StanbyME on webOS 26: LG turns it on itself</td></tr>
       </tbody>
     </table></div>
   </section>
@@ -298,12 +299,13 @@ sh $S report            # a report for asking for help</pre></div>
   </section>
 
   <section id="changes" data-pal="what USB Audio changes" style="padding-top:20px">
-    <div class="sec-head rv"><div><div class="eyebrow">diff /</div><h2 class="h2" style="margin-top:12px">Exactly what it changes.</h2><p>System partitions are never written, nothing is mounted over LG's files, no service is restarted, and <b class="c-wh">USB sound</b> off removes all of it.</p></div></div>
+    <div class="sec-head rv"><div><div class="eyebrow">diff /</div><h2 class="h2" style="margin-top:12px">Exactly what it changes.</h2><p>System partitions are never written, LG's own files are never changed, no service is restarted, and <b class="c-wh">USB sound</b> off removes all of it.</p></div></div>
     <div class="tblw rv"><table class="tbl">
       <thead><tr><th>path</th><th>what</th></tr></thead>
       <tbody>
-        <tr><td>configd, <code>profile.list</code></td><td>One name, <code>usbSoundOutput</code>, added through LG's own <code>setConfigs</code>, every other entry kept in order.  In memory only</td></tr>
+        <tr><td>configd, <code>profile.list</code></td><td>webOS 22 to 25: one name, <code>usbSoundOutput</code>, added through LG's own <code>setConfigs</code>, every other entry kept in order.  In memory only</td></tr>
         <tr><td><code>/var/preferences/configd_factory_db.json</code></td><td>configd saves the list there.  USB Audio takes its own entry out again right after, backed up and checked, so nothing stays saved</td></tr>
+        <tr><td><code>/var/webos-profile</code></td><td>webOS 26 only: a RAM copy of systemprofile's folder, with one override file (<code>enableUsbSoundOutput</code>) added, mounted over it.  The folder itself never changes.  Turning off unmounts the copy, and it's gone at the next start without the hook</td></tr>
         <tr><td>Sound Out</td><td>Only when you ask (<b class="c-wh">Use the USB device now</b>), when turning off (back to your previous output), and after an unplug (your previous output back when LG picks plain TV Speaker)</td></tr>
         <tr><td><code>/var/lib/webosbrew/usb-audio</code></td><td>Who turned it on, the previous output, the change log and backups</td></tr>
         <tr><td><code>/var/lib/webosbrew/init.d/50-usb-audio</code></td><td>The startup hook that turns it on at every start</td></tr>

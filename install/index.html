@@ -29,7 +29,7 @@
 <meta name="twitter:description" content="How to get the ohmybahgosh.dev apps on an LG TV: check if it can be rooted, set up the Homebrew Channel, add the repo, and see which app works on which TV.">
 <meta name="twitter:image" content="https://ohmybahgosh.dev/assets/og/home.png">
 <meta name="author" content="OhMyBahGosh">
-<meta property="article:modified_time" content="2026-11-20">
+<meta property="article:modified_time" content="2026-12-01">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <script type="application/ld+json">
 {
@@ -83,7 +83,7 @@
    },
    "inLanguage": "en-US",
    "datePublished": "2026-11-09",
-   "dateModified": "2026-11-20",
+   "dateModified": "2026-12-01",
    "keywords": [
     "root LG TV",
     "webOS Homebrew Channel",
@@ -203,7 +203,7 @@
 <p>More detail, and how to remove a repository, in <a href="/guides/homebrew-channel-repository/">How to add a repository to the Homebrew Channel</a>.</p>
 
 <h2 id="compat">4. Which app works on which TV</h2>
-<div class="tblw"><table class="tbl"><thead><tr><th>app</th><th>needs</th><th>webOS</th><th>notes</th></tr></thead><tbody><tr><td><a href="/tivibro/">TiviBro</a></td><td>Developer Mode or root</td><td>4 and newer</td><td>Tested from a 2019 webOS 4 OLED to webOS 25.  Also in its own repo, <code>tivibro.app/repo</code>.</td></tr><tr><td><a href="/lg-usb-2-eth0/">LG-USB-2-ETH0</a></td><td>root + Homebrew Channel</td><td>every rooted webOS</td><td>Reports from webOS 3.5 to 26.  Whether an adapter works depends on its chip and your kernel's drivers.</td></tr><tr><td><a href="/webos-entware-installer/">Entware</a></td><td>root + Homebrew Channel</td><td>23 to 25 tested, 4 and up</td><td>64-bit (aarch64) and 32-bit (armv7) kernels.  About 50 MB free.</td></tr><tr><td><a href="/ssh-doctor/">SSH Doctor</a></td><td>root + Homebrew Channel</td><td>every rooted webOS</td><td>Runs through the Homebrew Channel, so it works when SSH doesn't.</td></tr><tr><td><a href="/fw-block/">FW Block</a></td><td>root + Homebrew Channel</td><td>4 to 26</td><td>Run on a 2022 C2 with webOS 25.  The update path is the same in every firmware checked, 2018 to webOS 26.</td></tr><tr><td><a href="/usb-audio/">USB Audio</a></td><td>root + Homebrew Channel</td><td>22 to 26</td><td>Run on a 2022 C2 with webOS 25.  The output is in every firmware checked from webOS 22 on, and in none before.</td></tr><tr><td><a href="/luna-atlas/">Luna Atlas</a></td><td>nothing to browse</td><td>any</td><td>The catalog is a web page.  Running commands needs root or Developer Mode.</td></tr></tbody></table></div>
+<div class="tblw"><table class="tbl"><thead><tr><th>app</th><th>needs</th><th>webOS</th><th>notes</th></tr></thead><tbody><tr><td><a href="/tivibro/">TiviBro</a></td><td>Developer Mode or root</td><td>4 and newer</td><td>Tested from a 2019 webOS 4 OLED to webOS 25.  Also in its own repo, <code>tivibro.app/repo</code>.</td></tr><tr><td><a href="/lg-usb-2-eth0/">LG-USB-2-ETH0</a></td><td>root + Homebrew Channel</td><td>every rooted webOS</td><td>Reports from webOS 3.5 to 26.  Whether an adapter works depends on its chip and your kernel's drivers.</td></tr><tr><td><a href="/webos-entware-installer/">Entware</a></td><td>root + Homebrew Channel</td><td>23 to 25 tested, 4 and up</td><td>64-bit (aarch64) and 32-bit (armv7) kernels.  About 50 MB free.</td></tr><tr><td><a href="/ssh-doctor/">SSH Doctor</a></td><td>root + Homebrew Channel</td><td>every rooted webOS</td><td>Runs through the Homebrew Channel, so it works when SSH doesn't.</td></tr><tr><td><a href="/fw-block/">FW Block</a></td><td>root + Homebrew Channel</td><td>4 to 26</td><td>Run on a 2022 C2 with webOS 25.  The update path is the same in every firmware checked, 2018 to webOS 26.</td></tr><tr><td><a href="/usb-audio/">USB Audio</a></td><td>root + Homebrew Channel</td><td>22 to 26</td><td>Run on a 2022 C2 with webOS 25.  The output is in every firmware checked from webOS 22 on, and in none before.  webOS 26 moved the switch to systemprofile: supported since 1.0.4, not yet run on a webOS 26 TV.</td></tr><tr><td><a href="/luna-atlas/">Luna Atlas</a></td><td>nothing to browse</td><td>any</td><td>The catalog is a web page.  Running commands needs root or Developer Mode.</td></tr></tbody></table></div>
 
 <h2 id="no-root">No root?</h2>
 <p>LG's own <a href="https://webostv.developer.lge.com/develop/getting-started/developer-mode-app" target="_blank" rel="noopener">Developer Mode</a> can install apps on any webOS TV, without root.  TiviBro works that way: its <a href="https://tivibro.app" target="_blank" rel="noopener">install guide on tivibro.app</a> covers it.  Developer Mode sessions expire and need renewing, and the tools that change the system still need root.</p>

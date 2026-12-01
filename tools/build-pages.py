@@ -91,7 +91,7 @@ add("/install/",
     ['<a href="/webos-entware-installer/">Entware</a>', "root + Homebrew Channel", "23 to 25 tested, 4 and up", "64-bit (aarch64) and 32-bit (armv7) kernels.  About 50 MB free."],
     ['<a href="/ssh-doctor/">SSH Doctor</a>', "root + Homebrew Channel", "every rooted webOS", "Runs through the Homebrew Channel, so it works when SSH doesn't."],
     ['<a href="/fw-block/">FW Block</a>', "root + Homebrew Channel", "4 to 26", "Run on a 2022 C2 with webOS 25.  The update path is the same in every firmware checked, 2018 to webOS 26."],
-    ['<a href="/usb-audio/">USB Audio</a>', "root + Homebrew Channel", "22 to 26", "Run on a 2022 C2 with webOS 25.  The output is in every firmware checked from webOS 22 on, and in none before."],
+    ['<a href="/usb-audio/">USB Audio</a>', "root + Homebrew Channel", "22 to 26", "Run on a 2022 C2 with webOS 25.  The output is in every firmware checked from webOS 22 on, and in none before.  webOS 26 moved the switch to systemprofile: supported since 1.0.4, not yet run on a webOS 26 TV."],
     ['<a href="/luna-atlas/">Luna Atlas</a>', "nothing to browse", "any", "The catalog is a web page.  Running commands needs root or Developer Mode."],
 ])}
 
