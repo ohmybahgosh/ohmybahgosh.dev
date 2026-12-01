@@ -122,28 +122,28 @@
       "id": "org.ohmybahgosh.usbaudio",
       "title": "USB Audio",
       "iconUri": "https://raw.githubusercontent.com/ohmybahgosh/WEBOS-USB-AUDIO/main/webos-app/src/icon160.png",
-      "manifestUrl": "https://github.com/ohmybahgosh/WEBOS-USB-AUDIO/releases/download/v1.0.3/org.ohmybahgosh.usbaudio.manifest.json",
+      "manifestUrl": "https://github.com/ohmybahgosh/WEBOS-USB-AUDIO/releases/download/v1.0.4/org.ohmybahgosh.usbaudio.manifest.json",
       "manifest": {
         "id": "org.ohmybahgosh.usbaudio",
-        "version": "1.0.3",
+        "version": "1.0.4",
         "type": "web",
         "title": "USB Audio",
         "appDescription": "Turn on LG's hidden USB sound output on a rooted LG TV",
         "iconUri": "https://raw.githubusercontent.com/ohmybahgosh/WEBOS-USB-AUDIO/main/webos-app/src/icon160.png",
         "sourceUrl": "https://github.com/ohmybahgosh/WEBOS-USB-AUDIO",
         "rootRequired": true,
-        "ipkUrl": "https://github.com/ohmybahgosh/WEBOS-USB-AUDIO/releases/download/v1.0.3/org.ohmybahgosh.usbaudio_1.0.3_all.ipk",
+        "ipkUrl": "https://github.com/ohmybahgosh/WEBOS-USB-AUDIO/releases/download/v1.0.4/org.ohmybahgosh.usbaudio_1.0.4_all.ipk",
         "ipkHash": {
-          "sha256": "90de677a0e94d156c39026e7205b4b512c190112640e5fcf21dfd6f267bd918e"
+          "sha256": "4d6468dfa7f0399d6124dfbae29c17367f475f0ba5083794132d1f46722e3420"
         },
-        "ipkSize": 101744
+        "ipkSize": 105776
       },
       "shortDescription": "LG's own USB sound output, switched on (not a copy of the sound): USB headsets, speakers and DACs in LG's Sound Out menu",
       "fullDescriptionUrl": "https://ohmybahgosh.dev/homebrew/usb-audio.html",
       "release": {
-        "tag": "v1.0.3",
-        "published": "2026-12-01T11:21:16Z",
-        "url": "https://github.com/ohmybahgosh/WEBOS-USB-AUDIO/releases/tag/v1.0.3"
+        "tag": "v1.0.4",
+        "published": "2026-12-01T11:54:56Z",
+        "url": "https://github.com/ohmybahgosh/WEBOS-USB-AUDIO/releases/tag/v1.0.4"
       }
     },
     {
