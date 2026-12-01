@@ -29,7 +29,7 @@
 <meta name="twitter:description" content="Answers about USB Audio: LG&#x27;s own USB sound output, which headsets and TVs work, Sound Mode, Dolby, TiviBro, firmware updates and turning it off.">
 <meta name="twitter:image" content="https://ohmybahgosh.dev/assets/og/usb-audio.png">
 <meta name="author" content="OhMyBahGosh">
-<meta property="article:modified_time" content="2026-11-29">
+<meta property="article:modified_time" content="2026-12-01">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <script type="application/ld+json">
 {
@@ -73,6 +73,14 @@
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "Yes. The output, its menu entry (Settings, Sound, Sound Out, Use Wired Speaker, USB Device), its help text, the automatic switching and the lip sync are all LG's, in every LG firmware read from webOS 22 on. LG turns it on only for the 42\" OLED Flex. USB Audio turns it on the same way for other TVs."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Was this the first?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. exkc's hackprofiles published the USB audio lock first, on Nov 19, 2026. It fakes LG's newer systemprofile flag (audioRenderer.enableUsbSoundOutput) for LG services patched to ask it. USB Audio turns on configd's usbSoundOutput, which LG's sound daemon reads on the C2, so it works without patching LG's services. Different routes to the same LG feature."
      }
     },
     {
@@ -215,6 +223,7 @@
   <p class="lead">USB headsets, speakers and DACs on a rooted LG TV, answered.</p>
 </section><article class="doc" style="--accent:#a78bfa">
 <details class="faq"><summary>Is this LG's own feature?</summary><div>Yes.  The output, its menu entry (Settings, Sound, Sound Out, Use Wired Speaker, USB Device), its help text, the automatic switching and the lip sync are all LG's, in every LG firmware read from webOS 22 on.  LG turns it on only for the 42" OLED Flex.  USB Audio turns it on the same way for other TVs.</div></details>
+<details class="faq"><summary>Was this the first?</summary><div>No.  exkc's <a href="https://git.exkc.moe/qvh/moe.exkc.hackprofiles">hackprofiles</a> published the USB audio lock first, on Nov 19, 2026.  It fakes LG's newer <code>systemprofile</code> flag (<code>audioRenderer.enableUsbSoundOutput</code>) for LG services patched to ask it.  USB Audio turns on configd's <code>usbSoundOutput</code>, which LG's sound daemon reads on the C2, so it works without patching LG's services.  Different routes to the same LG feature.</div></details>
 <details class="faq"><summary>How is this different from other USB audio projects?</summary><div>Projects like <a href="https://github.com/AQ999222/webos-usb-dac-audio">webos-usb-dac-audio</a> copy the TV's sound as it plays and pipe it to a USB DAC (on Realtek-based TVs), and <a href="https://github.com/nickvsnetworking/webos-audiostream-remote">webos-audiostream-remote</a> streams it over Wi-Fi.  They're good tools, and the way to go if you want the TV speakers and a DAC playing together.  USB Audio doesn't copy anything: it turns on LG's own USB output, so the TV sends its sound to USB itself, picked in LG's Sound Out menu, with the remote's volume and lip sync.  It's one output at a time, the way LG built it.</div></details>
 <details class="faq"><summary>Will my USB headset work?</summary><div>If it works on a computer without installing a driver, it very likely does.  Gaming headsets with a USB dongle, USB speakers, USB sound cards and USB DACs are all USB Audio Class devices.  Try it with <b>Test sound</b> in the app.</div></details>
 <details class="faq"><summary>Which TVs does it work on?</summary><div>LG TVs from 2022 on, webOS 22 to 26: every firmware read has the output.  It runs on a real 2022 C2 with webOS 25.  2018 to 2021 TVs don't have the output, and the app says so and changes nothing.</div></details>
