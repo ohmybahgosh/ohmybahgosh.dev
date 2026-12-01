@@ -10,7 +10,7 @@
 <h1>USB Audio</h1>
 <p>webOS has a complete USB headset and USB speaker output, with its own place in the Sound Out menu, automatic switching, volume buttons and lip sync.  LG turns it on only for the 42" OLED Flex.  USB Audio turns it on for the rest.</p>
 <p><strong>Not a copy of the sound.</strong>  Some webOS projects copy the TV's audio as it plays and send the copy to a USB DAC or over Wi-Fi, and they're good at it.  USB Audio is different: it turns on LG's own output, so the TV sends its sound to USB itself, from LG's Sound Out menu, with the remote's volume and lip sync.</p>
-<p><strong>Credit:</strong> exkc's hackprofiles found LG's USB audio lock first, by a different route (LG's newer systemprofile flag instead of configd's usbSoundOutput).  Thank you, exkc.</p>
+<p><strong>Credit:</strong> exkc's hackprofiles found LG's USB audio lock first, by a different route (LG's newer systemprofile flag instead of configd's usbSoundOutput).  We didn't know about it while building USB Audio, and exkc's pointer about webOS 26 led to its webOS 26 support.  Thank you, exkc.</p>
 <h2>What it does</h2>
 <ul>
 <li><strong>LG's own output:</strong> Settings, Sound, Sound Out, Use Wired Speaker, USB Device.  Plugging a device in switches to it by itself.</li>
