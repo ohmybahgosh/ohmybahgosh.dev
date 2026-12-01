@@ -71,7 +71,7 @@ add("/install/",
 <h2 id="root">1. Check whether your TV can be rooted</h2>
 <p>Five of the six TV apps need root, because they change things a normal app can't: which network port the TV uses, Linux packages on its storage, its SSH server, its firmware updates and its sound outputs.  Whether a TV can be rooted depends on its exact firmware version, so look it up first at <a href="https://cani.rootmy.tv/" target="_blank" rel="noopener">cani.rootmy.tv</a>.</p>
 {callout("<b>webOS 26 and current firmware.</b>  LG has been patching the holes rooting tools use.  Per the <a href=\"https://tv.slada.sk/guides/rooting-guide\" target=\"_blank\" rel=\"noopener\">EPK archive's rooting guide</a>, webOS 26 firmware released after October 10, 2026 can't be rooted, and once a TV is on patched firmware it can't be rooted again.  On a rooted TV, keep updates off: the Homebrew Channel's <b>Block system updates</b>, plus <a href=\"/fw-block/\">FW Block</a> or LG-USB-2-ETH0's <a href=\"/lg-usb-2-eth0/#updates\">Block updates harder</a> for what that misses.", "#ff3ea5")}
-<p>The common rooting tools are <a href="https://rootmy.tv" target="_blank" rel="noopener">RootMyTV</a>, <a href="https://github.com/throwaway96/faultmanager-autoroot" target="_blank" rel="noopener">faultmanager-autoroot</a> (webOS 4.0 to 4.5 and others), crashd and DejaVuln.  The <a href="https://www.webosbrew.org/pages/rooting/" target="_blank" rel="noopener">webosbrew rooting page</a> lists which one fits which firmware.</p>
+<p>The common rooting tools are <a href="https://rootmy.tv" target="_blank" rel="noopener">RootMyTV</a>, <a href="https://github.com/throwaway96/faultmanager-autoroot" target="_blank" rel="noopener">faultmanager-autoroot</a> (webOS 4.0 to 4.5 and others), <a href="https://github.com/throwaway96/slopbro" target="_blank" rel="noopener">SlopBro</a> (webOS 4 to 26; on webOS 25 and 26, only firmware from before about October 10, 2026), crashd and DejaVuln.  The <a href="https://www.webosbrew.org/pages/rooting/" target="_blank" rel="noopener">webosbrew rooting page</a> lists which one fits which firmware.</p>
 
 <h2 id="hbc">2. The Homebrew Channel</h2>
 <p>Every rooting tool above installs the <a href="https://github.com/webosbrew/webos-homebrew-channel" target="_blank" rel="noopener">webOS Homebrew Channel</a>, the open-source app store for rooted LG TVs.  It runs apps as root, turns SSH and telnet on, blocks system updates, and installs apps from repositories.  If it's on your home screen, you're ready for step 3.</p>
@@ -325,7 +325,7 @@ guide("homebrew-channel-repository",
 {callout("<b>Short answer.</b>  Open the Homebrew Channel, select the gear icon, add the repository's address, and its apps show up in the list.  For TiviBro, LG-USB-2-ETH0, Entware, SSH Doctor, FW Block and USB Audio, the address is <code>https://ohmybahgosh.dev/repo</code>.", "#33e1ff")}
 
 <h2 id="install-hbc">Installing the Homebrew Channel</h2>
-<p>The Homebrew Channel isn't in LG's store.  The rooting tool installs it: <a href="https://rootmy.tv" target="_blank" rel="noopener">RootMyTV</a>, faultmanager-autoroot, crashd or DejaVuln, depending on your firmware.  Check yours at <a href="https://cani.rootmy.tv/" target="_blank" rel="noopener">cani.rootmy.tv</a>, and see <a href="/guides/root-lg-tv-2026/">rooting an LG TV in 2026</a>.</p>
+<p>The Homebrew Channel isn't in LG's store.  The rooting tool installs it: <a href="https://rootmy.tv" target="_blank" rel="noopener">RootMyTV</a>, faultmanager-autoroot, <a href="https://github.com/throwaway96/slopbro" target="_blank" rel="noopener">SlopBro</a>, crashd or DejaVuln, depending on your firmware.  Check yours at <a href="https://cani.rootmy.tv/" target="_blank" rel="noopener">cani.rootmy.tv</a>, and see <a href="/guides/root-lg-tv-2026/">rooting an LG TV in 2026</a>.</p>
 
 <h2>Add a repository: steps</h2>
 {steps([("Open the settings", "Open the Homebrew Channel on the TV and select the gear icon at the top right."),
@@ -433,6 +433,7 @@ guide("root-lg-tv-2026",
 <h2>The short version</h2>
 <ul>
 <li>webOS 26 firmware released <b class="c-wh">before October 10, 2026</b> can still be rooted.  Later builds can't, per the <a href="https://tv.slada.sk/guides/rooting-guide" target="_blank" rel="noopener">EPK archive's rooting guide</a>.</li>
+<li><a href="https://github.com/throwaway96/slopbro" target="_blank" rel="noopener">SlopBro</a> is the common tool now: it works from webOS 4 to webOS 26, but on webOS 25 and 26 only on firmware from before about October 10, 2026, when LG fixed the bug it uses.</li>
 <li>Older TVs on older firmware are often rootable with RootMyTV, faultmanager-autoroot (webOS 4.0 to 4.5), crashd or DejaVuln.  The <a href="https://www.webosbrew.org/pages/rooting/" target="_blank" rel="noopener">webosbrew rooting page</a> matches tool to firmware.</li>
 <li>Once a TV is on patched firmware, it can't be rooted again.</li>
 </ul>
