@@ -38,28 +38,28 @@
       "id": "org.ohmybahgosh.entware",
       "title": "Entware",
       "iconUri": "https://raw.githubusercontent.com/ohmybahgosh/WEBOS-ENTWARE-INSTALLER/main/webos-app/src/icon160.png",
-      "manifestUrl": "https://github.com/ohmybahgosh/WEBOS-ENTWARE-INSTALLER/releases/download/v2.17.4/org.ohmybahgosh.entware.manifest.json",
+      "manifestUrl": "https://github.com/ohmybahgosh/WEBOS-ENTWARE-INSTALLER/releases/download/v2.17.5/org.ohmybahgosh.entware.manifest.json",
       "manifest": {
         "id": "org.ohmybahgosh.entware",
-        "version": "2.17.4",
+        "version": "2.17.5",
         "type": "web",
         "title": "Entware",
         "appDescription": "Install and manage Entware on a rooted LG TV",
         "iconUri": "https://raw.githubusercontent.com/ohmybahgosh/WEBOS-ENTWARE-INSTALLER/main/webos-app/src/icon160.png",
         "sourceUrl": "https://github.com/ohmybahgosh/WEBOS-ENTWARE-INSTALLER",
         "rootRequired": true,
-        "ipkUrl": "https://github.com/ohmybahgosh/WEBOS-ENTWARE-INSTALLER/releases/download/v2.17.4/org.ohmybahgosh.entware_2.17.4_all.ipk",
+        "ipkUrl": "https://github.com/ohmybahgosh/WEBOS-ENTWARE-INSTALLER/releases/download/v2.17.5/org.ohmybahgosh.entware_2.17.5_all.ipk",
         "ipkHash": {
-          "sha256": "2d1875ca7da78e8e84da1d310e3527cc4479dc146866aceae93fdd0e8809468c"
+          "sha256": "4502379bd67f4373bd82f98a4eb61270e2b4d00946685a3b6486df26bc19bda8"
         },
-        "ipkSize": 516166
+        "ipkSize": 517192
       },
       "shortDescription": "Install and manage Entware from the remote: Linux packages, a bash shell, and one-press add-ons like Tailscale, file sharing and Syncthing",
       "fullDescriptionUrl": "https://ohmybahgosh.dev/homebrew/webos-entware.html",
       "release": {
-        "tag": "v2.17.4",
-        "published": "2026-11-29T12:34:33Z",
-        "url": "https://github.com/ohmybahgosh/WEBOS-ENTWARE-INSTALLER/releases/tag/v2.17.4"
+        "tag": "v2.17.5",
+        "published": "2026-12-03T15:13:18Z",
+        "url": "https://github.com/ohmybahgosh/WEBOS-ENTWARE-INSTALLER/releases/tag/v2.17.5"
       }
     },
     {
