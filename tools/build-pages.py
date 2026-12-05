@@ -2182,8 +2182,9 @@ def app_faq(slug, name, title, desc, intro, qas, accent, og):
     add(path, title=title, desc=desc, trail=[HOME, (name, f"/{slug}/"), ("FAQ", path)], ld=[faq_ld(qas)], body=body, og_image=og)
 
 app_faq("tivibro", "TiviBro", "TiviBro FAQ: install, providers, backups and privacy",
-        "Answers about TiviBro, the free IPTV player for LG webOS TVs: root or not, providers, the phone app, backups, updates and privacy.",
+        "Answers about TiviBro, the free IPTV player for LG webOS, Android TV and Fire TV: root or not, providers, the phone app, backups, updates and privacy.",
         "Quick answers.  The full user guide lives on <a href=\"https://tivibro.app\" target=\"_blank\" rel=\"noopener\">tivibro.app</a>.", IPTV_FAQ[1:] + [
+    ("Does TiviBro run on Android TV, Google TV or Fire TV?", "Yes, since alpha 278, free with every feature, plus the box's own player for Dolby, DTS and HDR, and Multiview with up to four channels.  It needs Android 8 or newer, which on Fire TV means Fire OS 7 or 8.  Type <code>tivibro.app/tv</code> into Downloader: see <a href=\"/guides/tivibro-android-tv-fire-tv/\">TiviBro on Android TV and Fire TV</a>."),
     ("Does TiviBro come with channels?", "No.  It plays the Xtream Codes, M3U or Stalker portal subscription you already have, with its XMLTV guide."),
     ("How do I install it?", "On a rooted TV, add <code>https://tivibro.app/repo</code> or <code>https://ohmybahgosh.dev/repo</code> to the Homebrew Channel, or run <code>curl -fsSL https://tivibro.app/install | sh</code> over SSH.  Without root, use LG's Developer Mode."),
     ("Is there a phone app?", "Yes, for Android.  It's a remote, plays your channels and media on the TV, opens the web editor, and turns the TV on over the network and Bluetooth.  Download the APK from <a href=\"https://tivibro.app/apk/\" target=\"_blank\" rel=\"noopener\">tivibro.app/apk</a>."),

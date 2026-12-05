@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>TiviBro FAQ: install, providers, backups and privacy</title>
-<meta name="description" content="Answers about TiviBro, the free IPTV player for LG webOS TVs: root or not, providers, the phone app, backups, updates and privacy.">
+<meta name="description" content="Answers about TiviBro, the free IPTV player for LG webOS, Android TV and Fire TV: root or not, providers, the phone app, backups, updates and privacy.">
 <meta name="theme-color" content="#05070d">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://ohmybahgosh.dev/tivibro/faq/">
@@ -17,7 +17,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ohmybahgosh.dev">
 <meta property="og:title" content="TiviBro FAQ: install, providers, backups and privacy">
-<meta property="og:description" content="Answers about TiviBro, the free IPTV player for LG webOS TVs: root or not, providers, the phone app, backups, updates and privacy.">
+<meta property="og:description" content="Answers about TiviBro, the free IPTV player for LG webOS, Android TV and Fire TV: root or not, providers, the phone app, backups, updates and privacy.">
 <meta property="og:url" content="https://ohmybahgosh.dev/tivibro/faq/">
 <meta property="og:image" content="https://ohmybahgosh.dev/assets/og/tivibro.png">
 <meta property="og:image:width" content="1200">
@@ -26,10 +26,10 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="TiviBro FAQ: install, providers, backups and privacy">
-<meta name="twitter:description" content="Answers about TiviBro, the free IPTV player for LG webOS TVs: root or not, providers, the phone app, backups, updates and privacy.">
+<meta name="twitter:description" content="Answers about TiviBro, the free IPTV player for LG webOS, Android TV and Fire TV: root or not, providers, the phone app, backups, updates and privacy.">
 <meta name="twitter:image" content="https://ohmybahgosh.dev/assets/og/tivibro.png">
 <meta name="author" content="OhMyBahGosh">
-<meta property="article:modified_time" content="2026-11-20">
+<meta property="article:modified_time" content="2026-12-05">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <script type="application/ld+json">
 {
@@ -97,6 +97,14 @@
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "webOS 4 and newer. It's tested every day on real TVs from a 2019 webOS 4 OLED to webOS 25. It's in alpha testing, so expect some rough edges."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does TiviBro run on Android TV, Google TV or Fire TV?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, since alpha 278, free with every feature, plus the box's own player for Dolby, DTS and HDR, and Multiview with up to four channels. It needs Android 8 or newer, which on Fire TV means Fire OS 7 or 8. Type tivibro.app/tv into Downloader: see TiviBro on Android TV and Fire TV."
      }
     },
     {
@@ -210,6 +218,7 @@
 <details class="faq"><summary>Do I need a rooted TV for TiviBro?</summary><div>No.  It installs in LG's Developer Mode too.  On a rooted TV, the Homebrew Channel installs and updates it from the TV.</div></details>
 <details class="faq"><summary>Is TiviBro free?</summary><div>Yes, every feature, MIT licensed, with no account, ads or tracking.  It counts installs by version once a day, anonymously, and that can be switched off.</div></details>
 <details class="faq"><summary>Which LG TVs does TiviBro run on?</summary><div>webOS 4 and newer.  It's tested every day on real TVs from a 2019 webOS 4 OLED to webOS 25.  It's in alpha testing, so expect some rough edges.</div></details>
+<details class="faq"><summary>Does TiviBro run on Android TV, Google TV or Fire TV?</summary><div>Yes, since alpha 278, free with every feature, plus the box's own player for Dolby, DTS and HDR, and Multiview with up to four channels.  It needs Android 8 or newer, which on Fire TV means Fire OS 7 or 8.  Type <code>tivibro.app/tv</code> into Downloader: see <a href="/guides/tivibro-android-tv-fire-tv/">TiviBro on Android TV and Fire TV</a>.</div></details>
 <details class="faq"><summary>Does TiviBro come with channels?</summary><div>No.  It plays the Xtream Codes, M3U or Stalker portal subscription you already have, with its XMLTV guide.</div></details>
 <details class="faq"><summary>How do I install it?</summary><div>On a rooted TV, add <code>https://tivibro.app/repo</code> or <code>https://ohmybahgosh.dev/repo</code> to the Homebrew Channel, or run <code>curl -fsSL https://tivibro.app/install | sh</code> over SSH.  Without root, use LG's Developer Mode.</div></details>
 <details class="faq"><summary>Is there a phone app?</summary><div>Yes, for Android.  It's a remote, plays your channels and media on the TV, opens the web editor, and turns the TV on over the network and Bluetooth.  Download the APK from <a href="https://tivibro.app/apk/" target="_blank" rel="noopener">tivibro.app/apk</a>.</div></details>
