@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>TiviBro source and builds · free IPTV player for LG webOS</title>
+<title>TiviBro source and builds · free IPTV player for LG webOS and Android TV</title>
 <meta name="description" content="How TiviBro, the free TiviMate-style IPTV player for LG webOS TVs with a free DVR and timeshift, is built and released.  Install it and read the user guide at tivibro.app.">
 <meta name="theme-color" content="#05070d">
 <meta name="color-scheme" content="dark">
@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="/assets/css/site.css?v=r2628a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ohmybahgosh.dev">
-<meta property="og:title" content="TiviBro source and builds · free IPTV player for LG webOS">
+<meta property="og:title" content="TiviBro source and builds · free IPTV player for LG webOS and Android TV">
 <meta property="og:description" content="How TiviBro, the free TiviMate-style IPTV player for LG webOS TVs with a free DVR and timeshift, is built and released.  Install it and read the user guide at tivibro.app.">
 <meta property="og:url" content="https://ohmybahgosh.dev/tivibro/">
 <meta property="og:image" content="https://ohmybahgosh.dev/assets/og/tivibro.png">
@@ -27,7 +27,7 @@
 <meta property="og:image:alt" content="TiviBro: the IPTV player LG TVs never got">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="TiviBro source and builds · free IPTV player for LG webOS">
+<meta name="twitter:title" content="TiviBro source and builds · free IPTV player for LG webOS and Android TV">
 <meta name="twitter:description" content="How TiviBro, the free TiviMate-style IPTV player for LG webOS TVs with a free DVR and timeshift, is built and released.  Install it and read the user guide at tivibro.app.">
 <meta name="twitter:image" content="https://ohmybahgosh.dev/assets/og/tivibro.png">
 <meta name="author" content="OhMyBahGosh">
@@ -48,7 +48,7 @@
    "author": {
     "@id": "https://ohmybahgosh.dev/#person"
    },
-   "runtimePlatform": "LG webOS",
+   "runtimePlatform": "LG webOS, Android TV",
    "targetProduct": {
     "@id": "https://tivibro.app/#app"
    }
@@ -58,7 +58,7 @@
    "@id": "https://tivibro.app/#app",
    "name": "TiviBro",
    "applicationCategory": "MultimediaApplication",
-   "operatingSystem": "LG webOS 4 to 26",
+   "operatingSystem": "LG webOS 4 to 26, Android TV and Fire TV (Android 8 and newer)",
    "offers": {
     "@type": "Offer",
     "price": "0",
@@ -173,8 +173,8 @@
     <div>
       <div class="crumb"><a href="/">~</a><span>/</span><span class="c-cy">tivibro</span></div>
       <img src="/assets/img/tivibro-wordmark.webp" alt="TiviBro" width="920" height="236" fetchpriority="high" style="width:min(340px,80%);height:auto;margin:22px 0 6px">
-      <h1 class="h2" style="margin-top:10px">The ultimate IPTV player <span class="grad">for LG webOS.</span></h1>
-      <p class="lead">A free, guide-first IPTV player for LG webOS, built to feel like TiviMate and go further, with a <b>free DVR and timeshift</b>: record from the guide, pause and rewind any live channel.  This is the builder's page: how it's made, what changed lately, and how to install a test build.  Just want to watch?  <a href="https://tivibro.app/">tivibro.app</a> has the set-up guides and videos.</p>
+      <h1 class="h2" style="margin-top:10px">The ultimate IPTV player <span class="grad">for LG webOS and Android TV.</span></h1>
+      <p class="lead"><b>New in alpha 278: TiviBro for Android TV, Google TV and Fire TV</b>, with the box's own player for Dolby, DTS and HDR and four live videos in Multiview (type <code>tivibro.app/tv</code> into Downloader).  A free, guide-first IPTV player for LG webOS, built to feel like TiviMate and go further, with a <b>free DVR and timeshift</b>: record from the guide, pause and rewind any live channel.  This is the builder's page: how it's made, what changed lately, and how to install a test build.  Just want to watch?  <a href="https://tivibro.app/">tivibro.app</a> has the set-up guides and videos.</p>
       <div class="btns">
         <a class="btn pri" href="#install">$ install</a>
         <a class="btn" href="https://tivibro.app/?utm_source=ohmybahgosh.dev&amp;utm_medium=referral&amp;utm_campaign=ohmybahgosh&amp;utm_content=tivibro_page" target="_blank" rel="noopener">tivibro.app ↗</a>
@@ -183,6 +183,7 @@
       </div>
       <div class="badges">
         <span class="badge">platform <b>webOS 4 to 26</b></span>
+        <span class="badge">and <b>Android TV · Fire TV</b></span>
         <span class="badge">version <b data-gh="TiviBro:version">0.6.0-alpha.217</b></span>
         <span class="badge">price <b class="c-gr">free</b></span>
         <span class="badge">★ <b data-gh="TiviBro:stars">8</b></span>
@@ -348,7 +349,8 @@
     <div class="tblw rv"><table class="tbl vs">
       <thead><tr><th scope="col">feature</th><th scope="col">TiviBro</th><th scope="col">TiviMate</th></tr></thead>
       <tbody>
-        <tr><td>Runs on LG webOS TVs</td><td class="yes">✔ webOS 4 to 26</td><td class="no">Android TV, Fire TV</td></tr>
+        <tr><td>Runs on LG webOS TVs</td><td class="yes">✔ webOS 4 to 26</td><td class="no">Android TV, Fire TV only</td></tr>
+        <tr><td>Runs on Android TV and Fire TV</td><td class="yes">✔ free</td><td class="yes">Premium for most features</td></tr>
         <tr><td>Price</td><td class="yes">Free, every feature</td><td class="no">Premium is paid</td></tr>
         <tr><td>Catch-up, multiple playlists, backups</td><td class="yes">✔ Free</td><td class="no">Premium</td></tr>
         <tr><td>Open source</td><td class="yes">✔ MIT</td><td class="no">✘</td></tr>
