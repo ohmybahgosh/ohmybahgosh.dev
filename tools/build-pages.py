@@ -505,7 +505,7 @@ ngfts.lge.com</pre></div>
 <h2>4. On a rooted TV: Block updates harder</h2>
 <p><a href="/lg-usb-2-eth0/">LG-USB-2-ETH0</a>'s <b class="c-wh">Block updates harder</b> covers the gaps, at once and again at every boot:</p>
 <ul>
-<li>Turns off webOS's own update check (the hidden <code>softwareUpdateEnable</code> setting), including the early one at boot.</li>
+<li>Turns off webOS's own update check (the hidden <code>softwareUpdateEnable</code> setting).  The updater still checks once right after a restart, before anything on the TV can block it, so a router or DNS block is still worth having.</li>
 <li>Adds <code>nsu.lge.com</code>, <code>snu-dev.lge.com</code> and <code>ngfts.lge.com</code> to the hosts file, without touching the Homebrew Channel's lines.</li>
 <li>Blocks <code>156.147.69.32</code> with one firewall rule.</li>
 <li>Deletes update details already found or downloaded, so a waiting prompt goes away.</li>
@@ -621,7 +621,7 @@ guide("tailscale-lg-tv",
       lead="On a rooted LG TV, Tailscale runs on the TV itself: one press in the Entware app, a QR code to sign in, and the TV is on your tailnet.",
       accent="#ffb547", og="/assets/og/webos-entware-installer.png", keywords=["tailscale lg tv", "tailscale lg tv webos", "install tailscale lg tv", "use tailscale on lg tv"],
       faq=TS_FAQ, body=f"""
-{callout("<b>Short answer.</b>  There's no Tailscale app in LG's store.  On a rooted TV, install <a href=\"/webos-entware-installer/\">Entware</a>, press <b>Tailscale</b> in its Add-ons, and scan the QR code to sign in.", "#ff3ea5")}
+{callout("<b>Short answer.</b>  There's no Tailscale app in LG's store.  On a rooted TV, install <a href=\"/webos-entware-installer/\">Entware</a>, press <b>Tailscale</b> in its Add-ons, and scan the QR code to sign in.", "#3d9bff")}
 
 <h2>What you need</h2>
 <ul>
@@ -669,7 +669,7 @@ guide("lg-tv-file-sharing-samba",
       lead="Copy files to the TV from Windows or Mac, manage them from your phone's browser, and play them on other devices.  On a rooted TV, each is one press.",
       accent="#ffb547", og="/assets/og/webos-entware-installer.png", keywords=["samba lg tv", "lg tv samba share", "smb lg tv", "lg tv file browser", "lg tv dlna server"],
       faq=SMB_FAQ, body=f"""
-{callout("<b>Short answer.</b>  An LG TV can play from a share, but can't host one.  On a rooted TV, <a href=\"/webos-entware-installer/\">Entware</a> adds a Samba share, File Browser and a DLNA server, one press each in its Add-ons.", "#ff3ea5")}
+{callout("<b>Short answer.</b>  An LG TV can play from a share, but can't host one.  On a rooted TV, <a href=\"/webos-entware-installer/\">Entware</a> adds a Samba share, File Browser and a DLNA server, one press each in its Add-ons.", "#3d9bff")}
 
 <h2>The three add-ons</h2>
 {table(["add-on", "what you get", "where"], [
@@ -958,7 +958,7 @@ guide("what-to-do-with-rooted-lg-tv",
       h1="What can you do with a rooted LG TV?",
       lead="Rooting gets you the Homebrew Channel and a root shell.  Here's what people actually do with them, and the app for each.",
       accent="#ff3ea5", og="/assets/og/webos-entware-installer.png", faq=ROOTED_FAQ, body=f"""
-{callout("<b>Short answer.</b>  Homebrew apps, SSH, a faster wired connection, blocked updates, and a whole Linux toolbox.  <a href=\"/webos-entware-installer/\">Entware</a> is the toolbox: over 1,100 packages and one-press add-ons like Tailscale, Samba, Syncthing and Transmission, all from a TV app.", "#ff3ea5")}
+{callout("<b>Short answer.</b>  Homebrew apps, SSH, a faster wired connection, blocked updates, and a whole Linux toolbox.  <a href=\"/webos-entware-installer/\">Entware</a> is the toolbox: over 1,100 packages and one-press add-ons like Tailscale, Samba, Syncthing and Transmission, all from a TV app.", "#3d9bff")}
 
 <h2>Ten things</h2>
 <ol>
@@ -998,7 +998,7 @@ guide("download-to-lg-tv",
       h1="Download straight to an LG TV.",
       lead="No computer in the middle.  On a rooted LG TV, Entware gives you a torrent client with a web page, a download manager and yt-dlp.",
       accent="#ff3ea5", og="/assets/og/webos-entware-installer.png", faq=DL_FAQ, body=f"""
-{callout("<b>Short answer.</b>  Install <a href=\"/webos-entware-installer/\">Entware</a> on a rooted TV, then press <b>Transmission</b> in its Add-ons.  You get a web page at <code>http://&lt;TV IP&gt;:9091</code> and downloads in <code>/opt/files/Downloads</code>.  aria2 and yt-dlp are one install each.", "#ff3ea5")}
+{callout("<b>Short answer.</b>  Install <a href=\"/webos-entware-installer/\">Entware</a> on a rooted TV, then press <b>Transmission</b> in its Add-ons.  You get a web page at <code>http://&lt;TV IP&gt;:9091</code> and downloads in <code>/opt/files/Downloads</code>.  aria2 and yt-dlp are one install each.", "#3d9bff")}
 
 <h2>Transmission</h2>
 <p>The Transmission add-on sets it up for webOS: a password made on the TV, downloads saved to <code>/opt/files/Downloads</code>, and a <code>Downloads/Watch</code> folder where a dropped torrent file starts by itself.  Open the web page from your phone or computer, with the address and password from the TV app's Add-ons.</p>
@@ -1281,7 +1281,7 @@ guide("install-linux-packages-lg-tv",
       h1="Install Linux packages on an LG TV.",
       lead="webOS is Linux, but it ships with almost no tools.  Entware fills the gap, from a TV app or over SSH.",
       accent="#ff3ea5", og="/assets/og/webos-entware-installer.png", faq=OPKG_FAQ, body=f"""
-{callout("<b>Short answer.</b>  Install <a href=\"/webos-entware-installer/\">Entware</a> from <code>https://ohmybahgosh.dev/repo</code> on a rooted TV.  Then browse and install packages from its TV app, or run <code>opkg install htop</code> over SSH.", "#ff3ea5")}
+{callout("<b>Short answer.</b>  Install <a href=\"/webos-entware-installer/\">Entware</a> from <code>https://ohmybahgosh.dev/repo</code> on a rooted TV.  Then browse and install packages from its TV app, or run <code>opkg install htop</code> over SSH.", "#3d9bff")}
 
 <h2>From the remote</h2>
 <p>The Entware TV app's <b class="c-wh">Packages</b> screen lists every package by category, with a one-line description, its size, what else it pulls in and the free space left.  <b class="c-wh">Start here</b> has the popular ones: htop, mc, rclone, ncdu, tmux, aria2, fzf, zsh, ffmpeg, yt-dlp, micro and nmap.</p>
@@ -1319,7 +1319,7 @@ guide("syncthing-lg-tv",
       h1="Syncthing on an LG TV.",
       lead="Drop a video in a folder on your computer, and it's on the TV.  No cloud, no USB stick.",
       accent="#ff3ea5", og="/assets/og/webos-entware-installer.png", faq=SYNC_FAQ, body=f"""
-{callout("<b>Short answer.</b>  On a rooted TV, install <a href=\"/webos-entware-installer/\">Entware</a> and press <b>Syncthing</b> in its Add-ons.  Its web page is at <code>http://&lt;TV IP&gt;:8384</code>, user <code>tv</code>, and it syncs <code>/opt/files/Sync</code>.", "#ff3ea5")}
+{callout("<b>Short answer.</b>  On a rooted TV, install <a href=\"/webos-entware-installer/\">Entware</a> and press <b>Syncthing</b> in its Add-ons.  Its web page is at <code>http://&lt;TV IP&gt;:8384</code>, user <code>tv</code>, and it syncs <code>/opt/files/Sync</code>.", "#3d9bff")}
 
 <h2>Set it up</h2>
 {steps([("Add Syncthing", "In the Entware TV app, open Add-ons and press Syncthing.  It makes a password on the TV before it first starts."),
