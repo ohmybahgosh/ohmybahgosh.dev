@@ -5,6 +5,10 @@ Reads homebrew/sources.json, finds each repo's latest GitHub release, downloads 
 manifest attached to it, and writes `repo` (an extensionless JSON file, the same way
 tivibro.app serves its repository, so GitHub Pages serves it at /repo with no redirect).
 
+Each app's icon is copied to homebrew/icons/ and served from this site, not from
+raw.githubusercontent.com: older TVs (webOS 4) don't trust GitHub's Let's Encrypt
+certificate, and this site has a Google Trust Services one they do trust.
+
 Output is deterministic, so the workflow only commits when a release actually changed.
 Usage: python3 tools/build-hb-repo.py [output-path]   (GITHUB_TOKEN optional)
 """
@@ -22,6 +26,34 @@ def get_json(url, api=True):
             headers["Authorization"] = f"Bearer {TOKEN}"
     with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=60) as r:
         return json.loads(r.read().decode("utf-8"))
+
+
+SITE = "https://ohmybahgosh.dev"
+ICONS = ROOT / "homebrew" / "icons"
+
+
+def site_icon(app_id, url):
+    """Copy an app's icon to homebrew/icons/ and return its URL on this site.
+
+    Keeps the copy already here if the download fails, and the original URL if
+    there's no copy at all."""
+    if not url:
+        return url
+    ext = pathlib.PurePosixPath(url.split("?")[0]).suffix.lower()
+    if ext not in (".png", ".jpg", ".jpeg", ".webp", ".svg"):
+        ext = ".png"
+    path = ICONS / f"{app_id}{ext}"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "ohmybahgosh.dev-hb-repo"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            data = r.read()
+        if data:
+            ICONS.mkdir(parents=True, exist_ok=True)
+            if not path.exists() or path.read_bytes() != data:
+                path.write_bytes(data)
+    except (urllib.error.URLError, OSError) as e:
+        print(f"icon for {app_id}: {e}", file=sys.stderr)
+    return f"{SITE}/homebrew/icons/{path.name}" if path.exists() else url
 
 
 def latest_release(repo, allow_pre):
@@ -51,10 +83,13 @@ def build():
             continue
         manifest_url = f"https://github.com/{src['repo']}/releases/download/{rel['tag_name']}/{src['manifest']}"
         manifest = get_json(manifest_url, api=False)
+        icon = site_icon(manifest["id"], manifest.get("iconUri", ""))
+        if icon:
+            manifest["iconUri"] = icon
         pkg = {
             "id": manifest["id"],
             "title": manifest.get("title", manifest["id"]),
-            "iconUri": manifest.get("iconUri", ""),
+            "iconUri": icon,
             "manifestUrl": manifest_url,
             "manifest": manifest,
             "shortDescription": src.get("shortDescription") or manifest.get("appDescription", ""),

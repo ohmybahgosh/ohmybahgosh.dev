@@ -41,24 +41,27 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if [ -z "$(git status --porcelain -- repo repo.json)" ]; then
+          if [ -z "$(git status --porcelain --untracked-files=all -- repo repo.json homebrew/icons)" ]; then
             echo "No change."
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          git diff --stat -- repo repo.json
+          git status --short --untracked-files=all -- repo repo.json homebrew/icons
           python3 - <<'PY' > payload.json
           import base64, json, os, subprocess
           repo = json.load(open("repo"))
           versions = ", ".join(f"{p['title']} {p['manifest']['version']}" for p in repo["packages"])
           head = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          # repo, repo.json and any app icon that's new or changed
+          changed = subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=all", "--", "homebrew/icons"], text=True).splitlines()
+          files = ["repo", "repo.json"] + [l[3:] for l in changed if l[3:]]
           print(json.dumps({
               "query": "mutation($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $input) { commit { oid url } } }",
               "variables": {"input": {
                   "branch": {"repositoryNameWithOwner": os.environ["GITHUB_REPOSITORY"], "branchName": os.environ["GITHUB_REF_NAME"]},
                   "expectedHeadOid": head,
                   "message": {"headline": f"Homebrew repo: {versions}"},
-                  "fileChanges": {"additions": [{"path": p, "contents": base64.b64encode(open(p, "rb").read()).decode()} for p in ("repo", "repo.json")]},
+                  "fileChanges": {"additions": [{"path": p, "contents": base64.b64encode(open(p, "rb").read()).decode()} for p in files]},
               }},
           }))
           PY

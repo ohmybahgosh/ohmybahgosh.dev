@@ -9,7 +9,7 @@
     {
       "id": "org.ohmybahgosh.lgusb2eth0",
       "title": "LG-USB-2-ETH0",
-      "iconUri": "https://raw.githubusercontent.com/ohmybahgosh/LG-USB-2-ETH0/main/webos-app/src/icon160.png",
+      "iconUri": "https://ohmybahgosh.dev/homebrew/icons/org.ohmybahgosh.lgusb2eth0.png",
       "manifestUrl": "https://github.com/ohmybahgosh/LG-USB-2-ETH0/releases/download/v2.11.62/org.ohmybahgosh.lgusb2eth0.manifest.json",
       "manifest": {
         "id": "org.ohmybahgosh.lgusb2eth0",
@@ -17,7 +17,7 @@
         "type": "web",
         "title": "LG-USB-2-ETH0",
         "appDescription": "Make a USB Ethernet adapter the TV's eth0",
-        "iconUri": "https://raw.githubusercontent.com/ohmybahgosh/LG-USB-2-ETH0/main/webos-app/src/icon160.png",
+        "iconUri": "https://ohmybahgosh.dev/homebrew/icons/org.ohmybahgosh.lgusb2eth0.png",
         "sourceUrl": "https://github.com/ohmybahgosh/LG-USB-2-ETH0",
         "rootRequired": true,
         "ipkUrl": "https://github.com/ohmybahgosh/LG-USB-2-ETH0/releases/download/v2.11.62/org.ohmybahgosh.lgusb2eth0_2.11.62_all.ipk",
@@ -37,7 +37,7 @@
     {
       "id": "org.ohmybahgosh.entware",
       "title": "Entware",
-      "iconUri": "https://raw.githubusercontent.com/ohmybahgosh/WEBOS-ENTWARE-INSTALLER/main/webos-app/src/icon160.png",
+      "iconUri": "https://ohmybahgosh.dev/homebrew/icons/org.ohmybahgosh.entware.png",
       "manifestUrl": "https://github.com/ohmybahgosh/WEBOS-ENTWARE-INSTALLER/releases/download/v2.17.6/org.ohmybahgosh.entware.manifest.json",
       "manifest": {
         "id": "org.ohmybahgosh.entware",
@@ -45,7 +45,7 @@
         "type": "web",
         "title": "Entware",
         "appDescription": "Install and manage Entware on a rooted LG TV",
-        "iconUri": "https://raw.githubusercontent.com/ohmybahgosh/WEBOS-ENTWARE-INSTALLER/main/webos-app/src/icon160.png",
+        "iconUri": "https://ohmybahgosh.dev/homebrew/icons/org.ohmybahgosh.entware.png",
         "sourceUrl": "https://github.com/ohmybahgosh/WEBOS-ENTWARE-INSTALLER",
         "rootRequired": true,
         "ipkUrl": "https://github.com/ohmybahgosh/WEBOS-ENTWARE-INSTALLER/releases/download/v2.17.6/org.ohmybahgosh.entware_2.17.6_all.ipk",
@@ -65,7 +65,7 @@
     {
       "id": "org.ohmybahgosh.sshdoctor",
       "title": "SSH Doctor",
-      "iconUri": "https://raw.githubusercontent.com/ohmybahgosh/LG-WEBOS-SSH-DOCTOR/main/webos-app/src/icon160.png",
+      "iconUri": "https://ohmybahgosh.dev/homebrew/icons/org.ohmybahgosh.sshdoctor.png",
       "manifestUrl": "https://github.com/ohmybahgosh/LG-WEBOS-SSH-DOCTOR/releases/download/v0.6.0/org.ohmybahgosh.sshdoctor.manifest.json",
       "manifest": {
         "id": "org.ohmybahgosh.sshdoctor",
@@ -73,7 +73,7 @@
         "type": "web",
         "title": "SSH Doctor",
         "appDescription": "Check and fix SSH on a rooted LG TV",
-        "iconUri": "https://raw.githubusercontent.com/ohmybahgosh/LG-WEBOS-SSH-DOCTOR/main/webos-app/src/icon160.png",
+        "iconUri": "https://ohmybahgosh.dev/homebrew/icons/org.ohmybahgosh.sshdoctor.png",
         "sourceUrl": "https://github.com/ohmybahgosh/LG-WEBOS-SSH-DOCTOR",
         "rootRequired": true,
         "ipkUrl": "https://github.com/ohmybahgosh/LG-WEBOS-SSH-DOCTOR/releases/download/v0.6.0/org.ohmybahgosh.sshdoctor_0.6.0_all.ipk",
@@ -93,7 +93,7 @@
     {
       "id": "org.ohmybahgosh.fwblock",
       "title": "FW Block",
-      "iconUri": "https://raw.githubusercontent.com/ohmybahgosh/WEBOS-FW-BLOCK/main/webos-app/src/icon160.png",
+      "iconUri": "https://ohmybahgosh.dev/homebrew/icons/org.ohmybahgosh.fwblock.png",
       "manifestUrl": "https://github.com/ohmybahgosh/WEBOS-FW-BLOCK/releases/download/v1.3.0/org.ohmybahgosh.fwblock.manifest.json",
       "manifest": {
         "id": "org.ohmybahgosh.fwblock",
@@ -101,7 +101,7 @@
         "type": "web",
         "title": "FW Block",
         "appDescription": "Keep LG firmware updates off a rooted LG TV",
-        "iconUri": "https://raw.githubusercontent.com/ohmybahgosh/WEBOS-FW-BLOCK/main/webos-app/src/icon160.png",
+        "iconUri": "https://ohmybahgosh.dev/homebrew/icons/org.ohmybahgosh.fwblock.png",
         "sourceUrl": "https://github.com/ohmybahgosh/WEBOS-FW-BLOCK",
         "rootRequired": true,
         "ipkUrl": "https://github.com/ohmybahgosh/WEBOS-FW-BLOCK/releases/download/v1.3.0/org.ohmybahgosh.fwblock_1.3.0_all.ipk",
@@ -121,7 +121,7 @@
     {
       "id": "org.ohmybahgosh.usbaudio",
       "title": "USB Audio",
-      "iconUri": "https://raw.githubusercontent.com/ohmybahgosh/WEBOS-USB-AUDIO/main/webos-app/src/icon160.png",
+      "iconUri": "https://ohmybahgosh.dev/homebrew/icons/org.ohmybahgosh.usbaudio.png",
       "manifestUrl": "https://github.com/ohmybahgosh/WEBOS-USB-AUDIO/releases/download/v1.0.4/org.ohmybahgosh.usbaudio.manifest.json",
       "manifest": {
         "id": "org.ohmybahgosh.usbaudio",
@@ -129,7 +129,7 @@
         "type": "web",
         "title": "USB Audio",
         "appDescription": "Turn on LG's hidden USB sound output on a rooted LG TV",
-        "iconUri": "https://raw.githubusercontent.com/ohmybahgosh/WEBOS-USB-AUDIO/main/webos-app/src/icon160.png",
+        "iconUri": "https://ohmybahgosh.dev/homebrew/icons/org.ohmybahgosh.usbaudio.png",
         "sourceUrl": "https://github.com/ohmybahgosh/WEBOS-USB-AUDIO",
         "rootRequired": true,
         "ipkUrl": "https://github.com/ohmybahgosh/WEBOS-USB-AUDIO/releases/download/v1.0.4/org.ohmybahgosh.usbaudio_1.0.4_all.ipk",
@@ -149,7 +149,7 @@
     {
       "id": "app.tivibro.tv",
       "title": "TiviBro",
-      "iconUri": "https://raw.githubusercontent.com/ohmybahgosh/TiviBro/main/logos/clean/tivibro-icon-512.png",
+      "iconUri": "https://ohmybahgosh.dev/homebrew/icons/app.tivibro.tv.png",
       "manifestUrl": "https://github.com/ohmybahgosh/TiviBro/releases/download/v0.6.0-alpha.276/app.tivibro.tv.manifest.json",
       "manifest": {
         "id": "app.tivibro.tv",
@@ -157,7 +157,7 @@
         "type": "web",
         "title": "TiviBro",
         "appDescription": "Test build 0.6.0-alpha.276.  Free, guide-first IPTV player for your own Xtream Codes, M3U or Stalker portal subscription: a free DVR, live pause, Multiview, Skip intro and live sports scores",
-        "iconUri": "https://raw.githubusercontent.com/ohmybahgosh/TiviBro/main/logos/clean/tivibro-icon-512.png",
+        "iconUri": "https://ohmybahgosh.dev/homebrew/icons/app.tivibro.tv.png",
         "sourceUrl": "https://github.com/ohmybahgosh/TiviBro",
         "rootRequired": false,
         "ipkUrl": "https://github.com/ohmybahgosh/TiviBro/releases/download/v0.6.0-alpha.276/app.tivibro.tv_0.5.10276_all.ipk",
