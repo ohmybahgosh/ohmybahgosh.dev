@@ -390,11 +390,13 @@ guide("iptv-player-lg-tv",
 <h2>TiviBro and TiviMate</h2>
 {table(["", "TiviBro", "TiviMate"], [
     ["Runs on LG webOS TVs", "Yes", "No, Android TV and Fire TV"],
+    ["Runs on Android TV, Google TV and Fire TV", "Yes, free", "Yes, Premium for most features"],
     ["Price", "Free, every feature", "Free version, Premium paid"],
     ["Open source", "Yes, MIT", "No"],
     ["Edit your playlist from a computer", "Yes, with autosaved drafts", "On the TV only"],
     ["Set up by scanning a QR code", "Yes", "Type it with the remote"],
-    ["Recording", "Not yet", "Premium"],
+    ["Recording, pause and rewind live TV", "Free", "Premium"],
+    ["Multiview", "Free, two on LG, up to four on a box", "Premium"],
 ])}
 <p class="dim" style="font-size:14px">TiviMate column from its own site and public guides, October 2026.  TiviMate is a great app; this is what TiviBro adds on an LG TV.</p>
 
@@ -733,7 +735,7 @@ guide("best-iptv-player-lg-tv",
 <li><b class="c-wh">Sports that read right.</b>  Events crammed into channel names show as the game, at its real time, and <b class="c-wh">My teams</b> gathers your teams' games.</li>
 <li><b class="c-wh">A web editor and an Android app.</b>  Clean up thousands of channels from a browser, and use your phone as a remote.</li>
 </ul>
-<p>It runs on webOS 4 and newer, installs through the Homebrew Channel on a rooted TV or LG's Developer Mode without root, and it's in alpha, so expect some rough edges.  Get it at <a href="https://tivibro.app" target="_blank" rel="noopener">tivibro.app</a>.</p>
+<p>It runs on webOS 4 and newer, installs through the Homebrew Channel on a rooted TV or LG's Developer Mode without root, and it's in alpha, so expect some rough edges.  It also runs on Android TV, Google TV and Fire TV now, free the same way: see <a href="/guides/tivibro-android-tv-fire-tv/">TiviBro on a box</a>.  Get it at <a href="https://tivibro.app" target="_blank" rel="noopener">tivibro.app</a>.</p>
 
 <h2>2. IBO Player</h2>
 <p>In LG's own store, cheap, and it takes an Xtream login or an M3U link.  You add your playlist on IBO's website using the code the TV shows.  Big playlists can feel slow on older TVs, and the layout is a list more than a guide.</p>
@@ -1462,6 +1464,350 @@ guide("webos-luna-send-commands",
            + related([("/luna-atlas/", "Luna Atlas", "Search every luna-send command"),
                       ("/luna-atlas/examples/", "Common examples", "More copy-paste starters"),
                       ("/guides/ssh-into-lg-tv/", "SSH into a rooted LG TV", "Get a shell to run these")]))
+
+# ===================== TiviBro on Android TV, Google TV and Fire TV
+TVB = "https://tivibro.app"
+ATV_FAQ = [
+    ("Is TiviBro on Android TV and Fire TV?",
+     "Yes, since alpha 278.  It runs on Android TV and Google TV boxes and TVs (NVIDIA Shield, onn, Chromecast with Google TV, Sony, TCL, Hisense) and on Fire TV sticks, Cubes and TVs: Android 8 or newer, which on Fire TV means Fire OS 7 or 8."),
+    ("Is the Android TV version free?",
+     "Yes, every feature, the same as on an LG TV: no account, no ads, no Premium tier.  It's open source, MIT licensed."),
+    ("Is it in the Google Play Store?",
+     "Not the TV app yet.  Install it with Downloader by typing <code>tivibro.app/tv</code>, or the <code>tivibro-tv</code> APK from a GitHub release.  It updates itself after that."),
+    ("Does it come with channels?",
+     "No.  TiviBro plays the Xtream Codes, M3U or Stalker subscription you already have.  It doesn't provide any channels, streams or playlists."),
+    ("Can I move my setup from an LG TV?",
+     "Yes.  One backup from the LG TV restores on the box with your playlists, logins, groups, favorites, names, guide matches, settings and accounts."),
+]
+guide("tivibro-android-tv-fire-tv",
+      title="TiviBro on Android TV, Google TV and Fire TV: install and set up",
+      keywords=["tivibro android tv", "tivibro fire tv", "tivibro firestick", "tivibro google tv", "free iptv player nvidia shield", "free iptv player android tv"],
+      desc="TiviBro, the free TiviMate-style IPTV player, now runs on Android TV, Google TV and Fire TV.  What a box gets, how to install it, and moving from an LG TV.",
+      card=("TiviBro on Android TV and Fire TV", "The free IPTV player on a box: install, set up, move from LG"),
+      h1="TiviBro on Android TV, Google TV and Fire TV.",
+      lead="The free, guide-first IPTV player built for LG TVs now runs on boxes too.  Every feature free, plus what a box can do that a TV app can't.",
+      accent="#5b8cff", og="/assets/og/tivibro.png", faq=ATV_FAQ,
+      about={"@type": "SoftwareApplication", "name": "TiviBro", "url": TVB, "operatingSystem": "Android TV, Google TV, Fire OS, LG webOS"}, body=f"""
+{callout("<b>Short answer.</b>  On a Fire TV, install <b>Downloader</b>, allow it to install unknown apps, and type <code>tivibro.app/tv</code>.  On Android TV and Google TV it's the same with Downloader from Google Play.  <a href=\"/tivibro/\">TiviBro</a> is free with every feature: no account, no ads, no Premium.", "#5b8cff")}
+
+<h2>What runs it</h2>
+{table(["device", "works?"], [
+    ["Fire TV Stick, Stick 4K, 4K Max, Cube, Fire TV sets", "Yes, Fire OS 7 or 8"],
+    ["NVIDIA Shield, onn 4K, Chromecast with Google TV, Google TV Streamer", "Yes, Android 8 or newer"],
+    ["Sony, TCL, Hisense and other Google TV or Android TV sets", "Yes, Android 8 or newer"],
+    ["LG TVs", "Yes, the webOS version: <a href=\"/guides/iptv-player-lg-tv/\">TiviBro on LG</a>"],
+])}
+<p>It runs every day on an NVIDIA Shield and a Fire TV Stick 4K Max, next to LG TVs from webOS 4 to webOS 25.</p>
+
+<h2>What you get on a box</h2>
+<ul>
+<li><b class="c-wh">Everything from the LG version.</b>  The guide as the home screen, catch-up, Movies and Shows, My media, Plex, Jellyfin, live sports scores, the web editor and the Android phone app.</li>
+<li><b class="c-wh">The box's own player.</b>  Dolby Digital, Atmos, DTS and TrueHD go to your soundbar or receiver as they are.  HDR and Dolby Vision play as your TV allows, and the box can switch to the video's frame rate.  See <a href="/guides/iptv-dolby-atmos-dts-passthrough/">Dolby, DTS and HDR on a box</a>.</li>
+<li><b class="c-wh">Multiview with up to four live videos.</b>  OK moves the sound to another box without tuning again.  <a href="/guides/iptv-multiview-android-tv/">More on Multiview</a>.</li>
+<li><b class="c-wh">Recording and live pause, no rooting.</b>  To the box's storage, a USB drive or an SD card.  <a href="/guides/record-iptv-free-dvr/">The free DVR</a>.</li>
+<li><b class="c-wh">Made for its remote.</b>  The microphone searches, Guide and DVR buttons open those screens, and remotes without colour buttons, like Fire TV's and the Shield's, get every colour action on Hold OK and the menu button.</li>
+<li><b class="c-wh">It updates itself.</b></li>
+</ul>
+
+<h2>Install on a Fire TV</h2>
+{steps([("Install Downloader", "From the Amazon Appstore.  It's by AFTVnews."),
+        ("Allow it to install apps", "Settings, My Fire TV, Developer options, <b>Install unknown apps</b>, and turn it on for Downloader.  No Developer options?  Settings, My Fire TV, About, and press OK on the device name seven times."),
+        ("Type the address", "In Downloader, type <code>tivibro.app/tv</code> and press Go.  Choose <b>Install</b> when it's downloaded.")])}
+<p>The Fire TV steps in more detail, with fixes for the usual snags: <a href="/guides/install-iptv-player-fire-tv-downloader/">install a free IPTV player on a Fire TV Stick</a>.</p>
+
+<h2>Install on Android TV and Google TV</h2>
+<p>Install Downloader from Google Play, or use any file manager.  Allow it to install unknown apps (Settings, Apps, Security and restrictions, or Device Preferences, Security), then open <code>tivibro.app/tv</code>.  From a computer, <code>adb install tivibro-tv-&lt;version&gt;.apk</code> works too, with the APK from a <a href="https://github.com/ohmybahgosh/TiviBro/releases" target="_blank" rel="noopener">GitHub release</a>.</p>
+
+<h2>Set it up</h2>
+<p>No typing logins with a remote.  The first screen shows a QR code: scan it and TiviBro's editor opens on your phone, already signed in.  Paste your login, or your provider's whole link, and the box loads your channels and walks you through tidying them up: countries, East or West feeds, your city, event channels and logos.  Coming from an LG TV?  <a href="/guides/move-iptv-lg-tv-to-fire-tv/">Restore its backup</a> instead.</p>
+
+<h2>It's alpha</h2>
+<p>This is the first release for boxes, so expect some bugs.  Report them from <b class="c-wh">Settings, System, Report a problem</b> on the box: the log goes with it, with logins and server names taken out.  On a channel that won't play, hold OK on the error.</p>
+{related([("/tivibro/", "TiviBro", "Source, builds and releases"),
+          ("/guides/free-tivimate-alternative/", "A free TiviMate alternative", "Every feature free, side by side"),
+          (TVB, "tivibro.app", "The user guide and downloads")])}
+""")
+
+# --- free TiviMate alternative
+TMALT_FAQ = [
+    ("Is there a free alternative to TiviMate Premium?",
+     "TiviBro.  It follows TiviMate's guide-first layout on purpose, and everything TiviMate keeps for Premium is free in it: catch-up, multiple playlists, recording, Multiview, favorites and groups, reminders, parental controls and backups."),
+    ("Does TiviBro run on Fire TV like TiviMate?",
+     "Yes, on Fire TV, Android TV and Google TV since alpha 278, and on LG webOS TVs, where TiviMate can't run at all."),
+    ("Can I import my TiviMate setup?",
+     "Not TiviMate's backup file.  Add the same Xtream login or M3U link, and TiviBro's set-up tour rebuilds your countries, feeds, city and event channels from the playlist."),
+    ("Why is it free?",
+     "It's an open-source project, MIT licensed, built for its author's own TVs and shared.  No account, no ads, nothing locked.  It counts installs by version once a day, anonymously, and that can be switched off."),
+]
+guide("free-tivimate-alternative",
+      title="Free TiviMate alternative for Android TV, Fire TV and LG (2026)",
+      keywords=["tivimate alternative", "free tivimate alternative", "tivimate premium free alternative", "tivimate alternative firestick", "iptv player like tivimate", "tivimate alternative open source"],
+      desc="TiviBro is a free, open-source TiviMate alternative for Android TV, Google TV, Fire TV and LG webOS, with every Premium-style feature free.  Side by side.",
+      card=("A free TiviMate alternative", "Every Premium-style feature free, on Fire TV, Android TV and LG"),
+      h1="A free TiviMate alternative, with nothing locked.",
+      lead="TiviMate set the bar for IPTV on a TV.  TiviBro follows its layout on purpose, and gives away the parts TiviMate sells as Premium.",
+      accent="#5b8cff", og="/assets/og/tivibro.png", faq=TMALT_FAQ, body=f"""
+{callout("<b>Short answer.</b>  <a href=\"/tivibro/\">TiviBro</a> is free, open source and built in TiviMate's style.  It runs on Fire TV, Android TV and Google TV, and on LG webOS TVs, which TiviMate can't.  Catch-up, recording, Multiview, multiple playlists and backups are all free.", "#5b8cff")}
+
+<h2>Free here, Premium there</h2>
+{table(["feature", "TiviBro", "TiviMate"], [
+    ["Runs on Android TV, Google TV and Fire TV", "Yes, free", "Yes, Premium for most features"],
+    ["Runs on LG webOS TVs", "Yes", "No"],
+    ["Catch-up", "Free", "Premium"],
+    ["Multiple playlists", "Free, as many as you like", "Premium"],
+    ["Record from the guide", "Free", "Premium"],
+    ["Pause and rewind live TV", "Free, every channel", "Catch-up channels only, Premium"],
+    ["Multiview", "Free, up to four on a box, two on LG", "Premium"],
+    ["Favorites, your own groups, sorting, renaming", "Free, from the TV, phone or a computer", "Premium"],
+    ["Reminders and parental controls", "Free", "Premium"],
+    ["Backups", "Free, one locked file", "Premium"],
+    ["Open source", "Yes, MIT", "No"],
+])}
+<p class="dim" style="font-size:14px">TiviMate column from its own site and public guides, November 2026.  TiviMate is a great app; this is what TiviBro does differently.</p>
+
+<h2>What TiviBro adds</h2>
+<ul>
+<li><b class="c-wh">Set up from your phone.</b>  Scan the QR code on the first screen.  No typing logins with a remote.</li>
+<li><b class="c-wh">A web editor.</b>  Hide, sort, rename and link channels from a computer, with autosaved drafts you send to the TV when you're done.</li>
+<li><b class="c-wh">Sports that read right.</b>  Events crammed into channel names show as the game at its real time, <b class="c-wh">My teams</b> gathers your teams' games from every channel, and live scores from ESPN sit in the corner while you watch something else.</li>
+<li><b class="c-wh">Clean names and logos.</b>  About 250 preloaded clean-up rules for country codes, tags and symbols, and logos filled in for channels that have none.</li>
+<li><b class="c-wh">A dead channel switches itself</b> to another version of the same channel.</li>
+<li><b class="c-wh">Plex and Jellyfin built in</b>, plus your own movies from a PC, NAS, Google Drive or Dropbox in <b class="c-wh">My media</b>.</li>
+<li><b class="c-wh">Skip intro, dialogue boost and night mode</b>, free, on channels, movies and shows.</li>
+</ul>
+
+<h2>Where TiviMate is still ahead</h2>
+<p>Years of polish and a huge user base.  TiviBro is in alpha, and the box version is brand new, so expect some rough edges and report them from <b class="c-wh">Settings, System, Report a problem</b>.  The good news: trying it costs nothing, and you can keep TiviMate installed next to it.</p>
+
+<h2>Get it</h2>
+<ul>
+<li><b class="c-wh">Fire TV, Android TV, Google TV:</b> type <code>tivibro.app/tv</code> into Downloader.  <a href="/guides/tivibro-android-tv-fire-tv/">Steps</a>.</li>
+<li><b class="c-wh">LG webOS TV:</b> the Homebrew Channel on a rooted TV, or Developer Mode without root.  <a href="/guides/iptv-player-lg-tv/">Steps</a>.</li>
+</ul>
+{related([("/guides/tivibro-android-tv-fire-tv/", "TiviBro on Android TV and Fire TV", "Install and set up"),
+          ("/guides/record-iptv-free-dvr/", "A free IPTV DVR", "Record, pause and rewind live TV"),
+          ("/tivibro/", "TiviBro", "Source, builds and releases")])}
+""")
+
+# --- Fire TV with Downloader
+FIRE_FAQ = [
+    ("What's the Downloader code for TiviBro?",
+     "Type <code>tivibro.app/tv</code> into Downloader's address box.  It downloads the newest TiviBro for TV."),
+    ("I can't find Developer options on my Fire TV.",
+     "Settings, My Fire TV, About, then press OK on the device name seven times.  Developer options shows up under My Fire TV."),
+    ("Which Fire TV models work?",
+     "Fire TV devices on Fire OS 7 or 8: the Fire TV Stick, Stick 4K and 4K Max, Lite, Cube, and Fire TV smart TVs.  It runs every day on a Fire TV Stick 4K Max."),
+    ("Does it update itself?",
+     "Yes.  After the first install, TiviBro updates itself, so you don't go back to Downloader."),
+]
+guide("install-iptv-player-fire-tv-downloader",
+      title="Install a free IPTV player on a Fire TV Stick with Downloader",
+      keywords=["iptv player firestick", "install iptv app firestick downloader", "best free iptv player firestick", "downloader code iptv player", "free iptv app fire tv stick 4k", "tivibro downloader code"],
+      desc="Install TiviBro, a free TiviMate-style IPTV player, on a Fire TV Stick with Downloader, step by step, with fixes for hidden Developer options and blocks.",
+      card=("Free IPTV player on a Fire TV Stick", "Install with Downloader, step by step"),
+      h1="Install a free IPTV player on a Fire TV Stick.",
+      lead="Three steps with Downloader, about two minutes, and no Premium to buy afterwards.",
+      accent="#5b8cff", og="/assets/og/tivibro.png", faq=FIRE_FAQ, body=f"""
+{callout("<b>Short answer.</b>  Install <b>Downloader</b> from the Amazon Appstore, turn on <b>Install unknown apps</b> for it under Developer options, then type <code>tivibro.app/tv</code> in Downloader.  That installs <a href=\"/tivibro/\">TiviBro</a>, free with every feature.", "#5b8cff")}
+
+<h2>Step by step</h2>
+{steps([("Install Downloader", "Search for <b>Downloader</b> on the Fire TV home screen, or in the Amazon Appstore.  It's the orange one by AFTVnews."),
+        ("Show Developer options, if it's hidden", "Settings, My Fire TV, About, then press OK on the device name seven times.  A message says you're a developer."),
+        ("Allow Downloader to install apps", "Settings, My Fire TV, Developer options, <b>Install unknown apps</b>, and turn it on for Downloader."),
+        ("Type the address", "Open Downloader, select the address box, type <code>tivibro.app/tv</code> and press Go."),
+        ("Install and open", "Choose <b>Install</b> when the download finishes, then <b>Open</b>.  Downloader offers to delete the APK file afterwards: say yes, it's not needed."),
+        ("Set it up from your phone", "Scan the QR code on TiviBro's first screen and paste your provider's login or link on your phone.")])}
+
+<h2>When it doesn't go to plan</h2>
+<ul>
+<li><b class="c-wh">"Install blocked" or nothing happens.</b>  Install unknown apps is still off for Downloader.  Turn it on, then open the downloaded file again from Downloader's Files.</li>
+<li><b class="c-wh">The download fails.</b>  Check the address is <code>tivibro.app/tv</code> with no spaces.  Downloader's built-in browser is fine to use too.</li>
+<li><b class="c-wh">Not enough space.</b>  Older Fire TV Sticks fill up fast.  Clear caches or uninstall apps you don't use, under Settings, Applications.</li>
+<li><b class="c-wh">Where is it?</b>  New apps land at the end of <b class="c-wh">Your Apps</b>.  Highlight it, press the menu button and choose Move to put it up front.</li>
+</ul>
+
+<h2>Made for the Fire TV remote</h2>
+<p>The Fire TV remote has no colour buttons, so TiviBro puts every colour action on <b class="c-wh">Hold OK</b> and the menu button.  The microphone button searches across channels, movies and shows.  The box's own player sends Dolby Digital and Atmos to your soundbar as they are, and Multiview shows up to four live channels at once.</p>
+{related([("/guides/tivibro-android-tv-fire-tv/", "TiviBro on Android TV and Fire TV", "Everything a box gets"),
+          ("/guides/free-tivimate-alternative/", "A free TiviMate alternative", "Free here, Premium there"),
+          ("/guides/m3u-playlist-lg-tv/", "Add an M3U or Xtream login", "Logins and the guide")])}
+""")
+
+# --- free DVR
+DVR_FAQ = [
+    ("Can I record IPTV for free?",
+     "With TiviBro, yes.  Recording from the guide is free on Android TV, Google TV, Fire TV and LG TVs.  You need your provider's permission to record, and enough storage."),
+    ("Where do recordings go on a Fire TV or Android TV box?",
+     "To the box's storage, a USB drive or an SD card.  No rooting needed."),
+    ("Where do recordings go on an LG TV?",
+     "To a USB drive on a rooted TV, or to a Windows, Samba or WebDAV share, like a PC or NAS, on any TV."),
+    ("Can I pause live TV without catch-up?",
+     "Yes.  TiviBro pauses any live channel.  With nothing set up, pause still works for 10 minutes on any TV."),
+]
+guide("record-iptv-free-dvr",
+      title="Record IPTV for free: DVR, pause and rewind live TV (Fire TV, LG)",
+      keywords=["iptv dvr free", "record iptv firestick", "record iptv android tv", "pause live tv iptv", "iptv timeshift", "record iptv lg tv"],
+      desc="Record IPTV from the guide, and pause and rewind any live channel, free with TiviBro on Fire TV, Android TV and LG TVs.  Where recordings go and how it works.",
+      card=("A free IPTV DVR", "Record, pause and rewind live TV, free"),
+      h1="Record IPTV for free.",
+      lead="Recording, pausing and rewinding live TV are usually the paid parts of an IPTV player.  In TiviBro they're free, on a box or an LG TV.",
+      accent="#5b8cff", og="/assets/og/tivibro.png", faq=DVR_FAQ, body=f"""
+{callout("<b>Short answer.</b>  In <a href=\"/tivibro/\">TiviBro</a>, hold OK on a programme in the guide and record it.  On a Fire TV or Android TV box it saves to the box, a USB drive or an SD card.  On an LG TV, to a USB drive (rooted) or a PC or NAS share (any TV).  Pause and rewind work on every live channel.", "#5b8cff")}
+
+<h2>What's free</h2>
+{table(["feature", "TiviBro", "usually"], [
+    ["Record from the guide", "Free", "TiviMate Premium, Plex Pass"],
+    ["Pause any live channel", "Free, every channel", "Catch-up channels only, Premium"],
+    ["Rewind something you just missed", "Free, with the rewind buffer", "Premium"],
+    ["A Recordings screen", "Posters, resume, delete several at once", "Varies"],
+])}
+
+<h2>Where recordings go</h2>
+{table(["device", "save to"], [
+    ["Fire TV, Android TV, Google TV", "The box's storage, a USB drive or an SD card"],
+    ["Rooted LG TV", "A USB drive in the TV, or a network share"],
+    ["Any LG TV", "A Windows, Samba or WebDAV share: a PC, Mac or NAS"],
+])}
+<p>On a Fire TV Stick, built-in storage is small, so a USB drive through an OTG adapter, or a NAS share, is the better home for a lot of recordings.</p>
+
+<h2>Pause, rewind and the timeline</h2>
+<ul>
+<li><b class="c-wh">Pause any live channel</b> and carry on from there, even without catch-up.</li>
+<li><b class="c-wh">The rewind buffer</b> is optional, and lets ◀ go back to something you just missed.</li>
+<li><b class="c-wh">▲ puts a dot on the timeline</b> to watch from anywhere you have.</li>
+<li><b class="c-wh">No drive or share?</b>  Pause still works for 10 minutes on any TV.</li>
+</ul>
+
+<h2>Catch-up is different</h2>
+<p>Catch-up replays what your provider keeps on its servers, usually a few days back, on channels marked ↺ in the guide.  Recording keeps your own copy, on channels with or without catch-up.  TiviBro does both, free: ⏪ in the guide travels back in time.</p>
+{related([("/guides/tivibro-android-tv-fire-tv/", "TiviBro on Android TV and Fire TV", "Install and set up"),
+          ("/guides/iptv-multiview-android-tv/", "IPTV Multiview", "Up to four channels at once"),
+          ("/guides/lg-tv-file-sharing-samba/", "File sharing on an LG TV", "A share for recordings")])}
+""")
+
+# --- Multiview
+MV_FAQ = [
+    ("How many channels can TiviBro show at once?",
+     "Up to four live videos on an Android TV, Google TV or Fire TV box, and two on an LG TV.  Free on both."),
+    ("Why only two on an LG TV?",
+     "webOS lets an app play one video at a time.  TiviBro plays the channel you hear as normal video and makes the second one itself, as live video beside it, up to 30 frames a second."),
+    ("Does Multiview use more bandwidth?",
+     "Yes, one stream per box.  Four HD channels need roughly four times what one does, and some providers limit how many streams you can play at once."),
+]
+guide("iptv-multiview-android-tv",
+      title="IPTV Multiview: watch up to four channels at once, free",
+      keywords=["iptv multiview", "multiview firestick", "watch multiple channels iptv", "iptv split screen", "tivimate multiview free", "watch two games at once iptv"],
+      desc="Watch up to four live IPTV channels at once on Fire TV, Android TV and Google TV, or two on an LG TV, free with TiviBro.  How it works and what it needs.",
+      card=("IPTV Multiview, free", "Up to four channels at once on a box"),
+      h1="Watch up to four channels at once.",
+      lead="Two games on at the same time, or four.  Multiview is a Premium feature in most IPTV players.  In TiviBro it's free.",
+      accent="#5b8cff", og="/assets/og/tivibro.png", faq=MV_FAQ, body=f"""
+{callout("<b>Short answer.</b>  <a href=\"/tivibro/\">TiviBro</a> shows up to four live channels at once on a Fire TV, Android TV or Google TV box, and two on an LG TV, free.  OK moves the sound to another box without tuning again.", "#5b8cff")}
+
+<h2>On a box: up to four</h2>
+<p>Every box is real live video.  Move between them with the arrows, press OK to hear that one, without tuning it again, and go fullscreen when one game gets good.  It's built for game days: pair it with <b class="c-wh">My teams</b>, which gathers your teams' games from league passes, event channels and local stations into one group.</p>
+
+<h2>On an LG TV: two</h2>
+<p>webOS lets an app play one video at a time, which is why no IPTV app for LG TVs could show two channels.  TiviBro plays the channel you hear as normal video and makes the second one itself, beside it, at up to 30 frames a second.  OK swaps the sound, Blue goes fullscreen.  On any webOS TV, rooted or not.</p>
+
+<h2>What it needs</h2>
+<ul>
+<li><b class="c-wh">Bandwidth for every stream.</b>  Four HD channels can need 20 to 40 Mbit/s together.  A wired connection helps: on a Fire TV Stick, an Ethernet adapter.</li>
+<li><b class="c-wh">A provider that allows it.</b>  Many plans limit how many streams play at once.  Multiview counts each box as one.</li>
+<li><b class="c-wh">A box with some power.</b>  Four videos is a lot for an older stick.  Newer boxes like the Shield or a Fire TV Stick 4K Max handle it best.</li>
+</ul>
+
+<h2>Free here, Premium there</h2>
+<p>TiviMate keeps Multiview for Premium.  In TiviBro it's free, like catch-up, recording, multiple playlists and backups.  See <a href="/guides/free-tivimate-alternative/">the free TiviMate alternative</a>.</p>
+{related([("/guides/tivibro-android-tv-fire-tv/", "TiviBro on Android TV and Fire TV", "Install and set up"),
+          ("/guides/record-iptv-free-dvr/", "A free IPTV DVR", "Record, pause and rewind"),
+          ("/guides/iptv-buffering-lg-tv/", "IPTV buffering?", "Provider or connection")])}
+""")
+
+# --- Dolby / DTS passthrough
+DTS_FAQ = [
+    ("Can IPTV play Dolby Atmos through my receiver?",
+     "When the channel or movie has it, yes.  On an Android TV or Fire TV box, TiviBro's player sends Dolby Digital, Atmos, DTS and TrueHD to your soundbar or receiver as they are."),
+    ("Why doesn't DTS play on my LG TV?",
+     "LG TVs from 2020 to 2022 can't play DTS, and none plays TrueHD.  TiviBro on LG picks another track in your language, or converts the sound to Dolby Digital while you watch.  A box passes DTS through instead."),
+    ("Does TiviBro match the frame rate?",
+     "On a box, yes, if you turn it on: the box switches to the video's frame rate, so 24p movies and 50 Hz sports play smoothly."),
+]
+guide("iptv-dolby-atmos-dts-passthrough",
+      title="IPTV with Dolby Atmos, DTS and TrueHD to your receiver",
+      keywords=["iptv dolby atmos", "iptv dts passthrough", "iptv truehd receiver", "lg tv dts iptv", "iptv frame rate matching", "iptv hdr dolby vision android tv"],
+      desc="Get Dolby Atmos, DTS and TrueHD from IPTV to your receiver, with HDR, Dolby Vision and frame rate matching, using TiviBro on an Android TV or Fire TV box.",
+      card=("Dolby, DTS and HDR on a box", "Surround sound and frame rate matching for IPTV"),
+      h1="IPTV with Dolby Atmos, DTS and TrueHD.",
+      lead="Many TV apps squash surround sound or can't play DTS at all.  A box with the right player sends it to your receiver untouched.",
+      accent="#5b8cff", og="/assets/og/tivibro.png", faq=DTS_FAQ, body=f"""
+{callout("<b>Short answer.</b>  On an Android TV, Google TV or Fire TV box, <a href=\"/tivibro/\">TiviBro</a> uses the box's own player: Dolby Digital, Atmos, DTS and TrueHD go to your soundbar or receiver as they are, HDR and Dolby Vision play as your TV allows, and the box can match the frame rate.", "#5b8cff")}
+
+<h2>What a box does that a TV app can't</h2>
+{table(["", "LG TV app", "box"], [
+    ["Dolby Digital and Atmos", "Yes", "Passed through as is"],
+    ["DTS", "Not on 2020 to 2022 LG models: TiviBro converts it to Dolby Digital", "Passed through as is"],
+    ["Dolby TrueHD", "No LG TV: TiviBro picks or converts another track", "Passed through as is"],
+    ["HDR and Dolby Vision", "As the TV allows", "As the TV allows"],
+    ["Frame rate matching", "No", "Yes, if you turn it on"],
+])}
+
+<h2>Set it up</h2>
+{steps([("Turn on passthrough on the box", "On a Fire TV: Settings, Display and Sounds, Audio, Surround Sound, Best Available.  On Android TV and Google TV, look under Display and Sound for surround sound or audio format settings."),
+        ("Check the HDMI path", "Box to receiver to TV, or box to TV with eARC to the soundbar.  Atmos over ARC is limited, so eARC is best for TrueHD."),
+        ("Turn on frame rate matching", "In the box's display settings, if it has one, and in TiviBro under Settings, Playback."),
+        ("Pick the track", "Movies and some sports channels carry more than one audio track.  Choose it from TiviBro's audio menu while it plays.")])}
+
+<h2>Tuning the player</h2>
+<p>TiviBro's Settings, Playback has the decoder, tunneled playback and buffer settings.  If a channel stutters or loses sound on one box, try tunneled playback off, or a bigger buffer.  If something won't play, hold OK on the error and send a report: the box's log goes with it, with logins taken out.</p>
+
+<h2>Staying on the LG TV?</h2>
+<p>TiviBro on LG still handles what the TV can't: it picks another track in your language, or converts DTS to Dolby Digital while you watch.  And on a rooted LG TV, <a href="/usb-audio/">USB Audio</a> sends sound to USB headsets, speakers and DACs.</p>
+{related([("/guides/tivibro-android-tv-fire-tv/", "TiviBro on Android TV and Fire TV", "Install and set up"),
+          ("/guides/lg-tv-plex-4k-buffering/", "Plex buffering on an LG TV", "Big files and the 100 Mbps port"),
+          ("/tivibro/faq/", "TiviBro FAQ", "Providers, backups, sound")])}
+""")
+
+# --- move from LG to a box
+MOVE_FAQ = [
+    ("What does the backup bring over?",
+     "Your playlists and logins, groups, favorites, names, guide matches, settings and accounts: Plex, Jellyfin, My media, Trakt and OpenSubtitles.  The box keeps its own remote buttons and player settings."),
+    ("Is the backup safe to keep?",
+     "It's one file locked with a passphrase you choose, AES-256-GCM.  Without the passphrase it can't be opened."),
+    ("Can I go back to the LG TV?",
+     "Yes.  It works both ways, and between two boxes or two TVs."),
+]
+guide("move-iptv-lg-tv-to-fire-tv",
+      title="Move your IPTV setup from an LG TV to a Fire TV or Android TV box",
+      keywords=["move iptv setup to new tv", "backup iptv playlist", "transfer iptv settings firestick", "lg tv to fire tv iptv", "iptv backup restore"],
+      desc="Move your whole IPTV setup from an LG TV to a Fire TV, Android TV or Google TV box, or back, with one TiviBro backup: logins, groups, favorites and settings.",
+      card=("Move from an LG TV to a box", "One backup brings everything"),
+      h1="Move your IPTV setup from an LG TV to a box.",
+      lead="Hours of hiding channels, renaming and sorting shouldn't stay behind on one TV.  One backup takes it all to a Fire TV or Android TV box.",
+      accent="#5b8cff", og="/assets/og/tivibro.png", faq=MOVE_FAQ, body=f"""
+{callout("<b>Short answer.</b>  Back up <a href=\"/tivibro/\">TiviBro</a> on the LG TV from the phone app or the web editor, install TiviBro on the box, choose <b>Set up or restore from a phone or computer</b> on its first screen, and restore.  Everything comes with it.", "#5b8cff")}
+
+<h2>Step by step</h2>
+{steps([("Back up the LG TV", "In the TiviBro phone app: Backups, <b>Back up now</b>.  Or on a computer: open the web editor (its address is under Settings, Phone app and web editor on the TV), then Backups and restore points, <b>Download locked backup</b>, and choose a passphrase."),
+        ("Install TiviBro on the box", "Type <code>tivibro.app/tv</code> into Downloader.  <a href=\"/guides/tivibro-android-tv-fire-tv/\">Steps for each box</a>."),
+        ("Start the restore", "On the box's first screen, choose <b>Set up or restore from a phone or computer</b> and scan the code with your phone, or open the address it shows on a computer."),
+        ("Restore", "In the phone app, Backups, <b>Restore on</b> your box.  On a computer, <b>Restore a backup</b>, pick the file and type the passphrase."),
+        ("Done", "TiviBro restarts with your playlists, logins, groups, favorites, names, guide matches, settings and accounts.")])}
+
+<h2>What comes over, and what doesn't</h2>
+{table(["comes over", "stays with each device"], [
+    ["Playlists and logins", "Remote button settings"],
+    ["Groups, favorites, names, hidden channels", "Player settings: decoder, buffer, frame rate"],
+    ["Guide matches and settings", ""],
+    ["Plex, Jellyfin, My media, Trakt, OpenSubtitles", ""],
+])}
+
+<h2>Why keep a backup anyway</h2>
+<p>A factory reset, a new TV, a second box for the bedroom: a locked backup brings any of them up to date in about a minute.  It's free, where most players keep backups for Premium.  Keep one before updating too, since TiviBro is still in alpha.</p>
+{related([("/guides/tivibro-android-tv-fire-tv/", "TiviBro on Android TV and Fire TV", "Install and set up"),
+          ("/guides/free-tivimate-alternative/", "A free TiviMate alternative", "Free here, Premium there"),
+          ("/tivibro/faq/", "TiviBro FAQ", "Backups, providers, privacy")])}
+""")
 
 # --- guides index
 # ---------------------------------------------------------------------------  USB Audio guides

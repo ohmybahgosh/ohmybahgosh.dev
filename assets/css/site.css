@@ -632,3 +632,12 @@ html[data-theme=light] .lm{background:#fff}
   html[data-theme=light] .mn-in{background:rgba(250,251,254,.98)}
 }
 @media (max-width:360px){.mn-apps{grid-template-columns:1fr}}
+
+/* homepage announcement */
+.annc{display:inline-flex;align-items:center;gap:10px;max-width:100%;margin:0 0 22px;padding:7px 14px 7px 7px;border-radius:99px;border:1px solid color-mix(in srgb,#5b8cff 45%,var(--line2));background:color-mix(in srgb,#5b8cff 10%,transparent);color:var(--fg2);text-decoration:none;font-size:13.5px;line-height:1.35;transition:.2s}
+.annc:hover{border-color:#5b8cff;background:color-mix(in srgb,#5b8cff 16%,transparent);color:var(--fg)}
+.annc-tag{flex:none;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,#33e1ff,#5b8cff);border-radius:99px;padding:3px 9px}
+.annc-t b{color:var(--hi);font-weight:600}
+.annc-go{flex:none;color:#5b8cff}
+@media (max-width:640px){.annc{border-radius:14px;align-items:flex-start;padding:9px 12px 9px 9px}.annc-go{display:none}}
+html[data-theme=light] .annc-t b{color:var(--fg)}

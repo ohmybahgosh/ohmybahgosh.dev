@@ -3,8 +3,8 @@ Matches the hand-written pages: same head, header, menu and footer."""
 import html, json
 
 SITE = "https://ohmybahgosh.dev"
-CSS_V = "r2628a"
-JS_V = "r2628a"
+CSS_V = "r2639a"
+JS_V = "r2639a"
 
 def esc(s): return html.escape(s, quote=True)
 
