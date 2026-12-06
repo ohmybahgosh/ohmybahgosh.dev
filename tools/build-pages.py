@@ -1585,7 +1585,7 @@ guide("free-tivimate-alternative",
 <li><b class="c-wh">LG webOS TV:</b> the Homebrew Channel on a rooted TV, or Developer Mode without root.  <a href="/guides/iptv-player-lg-tv/">Steps</a>.</li>
 </ul>
 {related([("/guides/tivibro-android-tv-fire-tv/", "TiviBro on Android TV and Fire TV", "Install and set up"),
-          ("/guides/record-iptv-free-dvr/", "A free IPTV DVR", "Record, pause and rewind live TV"),
+          ("/guides/tivimate-vs-tivibro/", "TiviMate vs TiviBro", "A fair comparison, and which fits you"),
           ("/tivibro/", "TiviBro", "Source, builds and releases")])}
 """)
 
@@ -1807,6 +1807,128 @@ guide("move-iptv-lg-tv-to-fire-tv",
 {related([("/guides/tivibro-android-tv-fire-tv/", "TiviBro on Android TV and Fire TV", "Install and set up"),
           ("/guides/free-tivimate-alternative/", "A free TiviMate alternative", "Free here, Premium there"),
           ("/tivibro/faq/", "TiviBro FAQ", "Backups, providers, privacy")])}
+""")
+
+# --- TiviMate vs TiviBro
+VS_FAQ = [
+    ("Is TiviBro better than TiviMate?",
+     "It depends what you need.  TiviMate is mature, polished and proven by a huge user base.  TiviBro is free with every feature, open source, runs on LG webOS TVs as well as Android TV and Fire TV, and adds sports, editing and setup tools TiviMate doesn't have, but it's in alpha."),
+    ("Can I use TiviMate and TiviBro side by side?",
+     "Yes.  On a Fire TV or Android TV box, both install at the same time and use the same login.  Check that your provider's plan allows a second stream if both play at once."),
+    ("Which one works on an LG TV?",
+     "Only TiviBro.  TiviMate is Android-only, so on an LG TV it needs a streaming stick in the HDMI port."),
+    ("Does TiviBro look like TiviMate?",
+     "On purpose.  The guide is home, the first OK previews and the second goes fullscreen, and there's a Channels screen in TiviMate's classic layout."),
+]
+guide("tivimate-vs-tivibro",
+      title="TiviMate vs TiviBro: which IPTV player in 2026?",
+      keywords=["tivimate vs tivibro", "tivibro vs tivimate", "tivimate comparison", "tivimate or tivibro", "is tivimate premium worth it", "tivimate vs free iptv player"],
+      desc="TiviMate vs TiviBro, compared fairly: platforms, price, recording, Multiview, catch-up, sports, setup and maturity, and which one fits you.",
+      card=("TiviMate vs TiviBro", "A fair comparison, and which one fits you"),
+      h1="TiviMate vs TiviBro.",
+      lead="Both are guide-first IPTV players for your own subscription.  One is the long-time favorite with a Premium tier.  The other is new, open source and free.  Here's how they compare, honestly.",
+      accent="#5b8cff", og="/assets/og/tivibro.png", faq=VS_FAQ, body=f"""
+{callout("<b>Short answer.</b>  Pick <b>TiviMate</b> if you want the most proven app and don't mind paying for Premium.  Pick <a href=\"/tivibro/\">TiviBro</a> if you want every feature free, you watch on an LG TV, or you want its sports and editing tools, and you're fine with an app in alpha.", "#5b8cff")}
+
+<h2>At a glance</h2>
+{table(["", "TiviMate", "TiviBro"], [
+    ["Android TV, Google TV, Fire TV", "Yes", "Yes, since alpha 278"],
+    ["LG webOS TVs", "No", "Yes, webOS 4 and newer"],
+    ["Price", "Free version, Premium paid", "Free, every feature"],
+    ["Open source", "No", "Yes, MIT"],
+    ["Maturity", "Years of releases, huge user base", "Alpha, getting ready for beta"],
+    ["Logins", "Xtream, M3U, Stalker", "Xtream, M3U, Stalker"],
+])}
+<p class="dim" style="font-size:14px">TiviMate details from its own site and public guides, November 2026.</p>
+
+<h2>Where they're the same</h2>
+<p>TiviBro follows TiviMate's layout on purpose, so moving between them feels natural.  The guide is home.  The first OK previews a channel in the window and the second goes fullscreen.  Both have a classic Channels screen with groups on the left, several playlists at once, catch-up, favorites, your own groups and a quick menu while you watch.</p>
+
+<h2>Where TiviMate is ahead</h2>
+<ul>
+<li><b class="c-wh">Maturity.</b>  Years of releases and a huge user base.  Fewer surprises.</li>
+<li><b class="c-wh">Community.</b>  Endless guides, forum answers and provider instructions are written for it.</li>
+<li><b class="c-wh">Box polish.</b>  TiviBro's box version is its first release, so expect some bugs there.</li>
+</ul>
+
+<h2>Where TiviBro is ahead</h2>
+{table(["", "TiviMate", "TiviBro"], [
+    ["Recording from the guide", "Premium", "Free"],
+    ["Pause and rewind live TV", "Catch-up channels only, Premium", "Free, every channel"],
+    ["Multiview", "Premium", "Free, up to four on a box"],
+    ["Catch-up, multiple playlists, backups", "Premium", "Free"],
+    ["Edit channels from a computer", "On the TV only", "Web editor with drafts"],
+    ["Setup", "Type with the remote", "Scan a QR code with your phone"],
+    ["Sports events read from channel names", "No", "Yes, at their real time"],
+    ["Live scores and your teams' games", "No", "Yes"],
+    ["Dead channel switches to another version", "No", "Yes"],
+    ["Fills in missing logos", "No", "Yes"],
+    ["Plex, Jellyfin and your own media", "No", "Built in"],
+])}
+
+<h2>Which one fits you</h2>
+<ul>
+<li><b class="c-wh">Already happy with TiviMate Premium?</b>  Stay.  Try TiviBro next to it if the sports or editing tools sound useful.</li>
+<li><b class="c-wh">On the free TiviMate and want more?</b>  TiviBro gives you the Premium-style features without paying.</li>
+<li><b class="c-wh">Watching on an LG TV?</b>  TiviBro runs on it directly.  TiviMate needs a stick.</li>
+<li><b class="c-wh">Want the most stable choice for someone who won't troubleshoot?</b>  TiviMate, for now.</li>
+</ul>
+<p>Switching is easy either way: <a href="/guides/switch-from-tivimate/">moving from TiviMate to TiviBro</a>.</p>
+{related([("/guides/free-tivimate-alternative/", "A free TiviMate alternative", "Free here, Premium there"),
+          ("/guides/switch-from-tivimate/", "Switch from TiviMate", "Move your setup over"),
+          ("/guides/tivibro-android-tv-fire-tv/", "TiviBro on Android TV and Fire TV", "Install and set up")])}
+""")
+
+# --- switching from TiviMate
+SWITCH_FAQ = [
+    ("Can TiviBro import a TiviMate backup?",
+     "No.  Add the same Xtream login or M3U link instead.  TiviBro's set-up tour then rebuilds countries, feeds, your city and event channels from the playlist, and the web editor makes the rest quick."),
+    ("Will my M3U playlist made for TiviMate work?",
+     "Yes.  TiviBro reads the same M3U and XMLTV, including MPEG-DASH channels written for Kodi or TiviMate, and a User-Agent setting for providers that ask for one."),
+    ("Do I lose my favorites?",
+     "TiviMate's favorites don't come over.  In TiviBro's web editor you can rebuild them from a computer in a few minutes instead of with the remote."),
+    ("Can I keep TiviMate installed?",
+     "Yes.  Both can be installed on the same box while you try TiviBro."),
+]
+guide("switch-from-tivimate",
+      title="Switching from TiviMate: move your IPTV setup to TiviBro",
+      keywords=["switch from tivimate", "tivimate replacement", "move from tivimate", "tivimate export favorites", "tivimate playlist to another app", "leave tivimate premium"],
+      desc="Move from TiviMate to TiviBro, free: same login, guide and groups rebuilt from your playlist, favorites redone in the web editor, and the settings that match.",
+      card=("Switch from TiviMate", "Move your IPTV setup to TiviBro"),
+      h1="Switching from TiviMate.",
+      lead="Same subscription, same layout, nothing to pay.  Here's how to move over, and where TiviMate's settings live in TiviBro.",
+      accent="#5b8cff", og="/assets/og/tivibro.png", faq=SWITCH_FAQ, body=f"""
+{callout("<b>Short answer.</b>  Install <a href=\"/tivibro/\">TiviBro</a>, scan the QR code on its first screen and paste the same Xtream login or M3U link you use in TiviMate.  The set-up tour rebuilds your groups from the playlist, and the web editor handles favorites and renames from a computer.", "#5b8cff")}
+
+<h2>Step by step</h2>
+{steps([("Find your login in TiviMate", "Settings, Playlists, then your playlist.  Note the server, username and password, or the M3U and EPG links."),
+        ("Install TiviBro", "On a Fire TV, Android TV or Google TV box, type <code>tivibro.app/tv</code> into Downloader.  On an LG TV, use the Homebrew Channel or Developer Mode.  <a href=\"/guides/tivibro-android-tv-fire-tv/\">Steps</a>."),
+        ("Scan and paste", "Scan the QR code on TiviBro's first screen and paste the login, or the provider's whole link, on your phone."),
+        ("Take the set-up tour", "It's built from your playlist: countries to keep, East or West feeds, your city for local channels, event channels and logos."),
+        ("Favorites and names", "Open the web editor from a computer to favorite, hide, sort and rename channels in bulk, then <b>Send to TV</b>.")])}
+
+<h2>Where TiviMate's settings are</h2>
+{table(["in TiviMate", "in TiviBro"], [
+    ["Channels screen", "<b>Channels</b> in the menu, or Green in the guide, in the same classic layout"],
+    ["Manage groups", "Settings, <b>Manage groups</b>, or the web editor for hundreds"],
+    ["Several playlists", "All playlists that are on are used at once, each in its own section"],
+    ["User-Agent", "Per playlist, for providers that ask for one"],
+    ["OK to preview, OK for fullscreen", "The default.  Or fullscreen right away, under How it looks"],
+    ["Recording, catch-up, Multiview", "Free, no Premium"],
+])}
+
+<h2>What you get that's new</h2>
+<ul>
+<li><b class="c-wh">Sports that read right</b>, with live scores and <b class="c-wh">My teams</b>.</li>
+<li><b class="c-wh">Logos filled in</b> for channels that have none, and about 250 name clean-up rules.</li>
+<li><b class="c-wh">A dead channel switches itself</b> to another version.</li>
+<li><b class="c-wh">Plex, Jellyfin and My media</b> next to your channels.</li>
+<li><b class="c-wh">One locked backup</b>, free, to move to any TV or box later.</li>
+</ul>
+<p>TiviBro is in alpha, so keep TiviMate installed while you try it, and report anything odd from <b class="c-wh">Settings, System, Report a problem</b>.</p>
+{related([("/guides/tivimate-vs-tivibro/", "TiviMate vs TiviBro", "A fair comparison"),
+          ("/guides/free-tivimate-alternative/", "A free TiviMate alternative", "Free here, Premium there"),
+          ("/guides/m3u-playlist-lg-tv/", "M3U, Xtream and the guide", "Logins and EPG")])}
 """)
 
 # --- guides index

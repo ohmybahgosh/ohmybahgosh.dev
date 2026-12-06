@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en" data-root="/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Switching from TiviMate: move your IPTV setup to TiviBro</title>
+<meta name="description" content="Move from TiviMate to TiviBro, free: same login, guide and groups rebuilt from your playlist, favorites redone in the web editor, and the settings that match.">
+<meta name="theme-color" content="#05070d">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://ohmybahgosh.dev/guides/switch-from-tivimate/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<script>try{var t=localStorage.getItem("omb-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=r2639a">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ohmybahgosh.dev">
+<meta property="og:title" content="Switching from TiviMate: move your IPTV setup to TiviBro">
+<meta property="og:description" content="Move from TiviMate to TiviBro, free: same login, guide and groups rebuilt from your playlist, favorites redone in the web editor, and the settings that match.">
+<meta property="og:url" content="https://ohmybahgosh.dev/guides/switch-from-tivimate/">
+<meta property="og:image" content="https://ohmybahgosh.dev/assets/og/tivibro.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ohmybahgosh.dev: open-source apps for rooted LG webOS TVs">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Switching from TiviMate: move your IPTV setup to TiviBro">
+<meta name="twitter:description" content="Move from TiviMate to TiviBro, free: same login, guide and groups rebuilt from your playlist, favorites redone in the web editor, and the settings that match.">
+<meta name="twitter:image" content="https://ohmybahgosh.dev/assets/og/tivibro.png">
+<meta name="author" content="OhMyBahGosh">
+<meta property="article:modified_time" content="2026-12-05">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://ohmybahgosh.dev/#website",
+   "name": "ohmybahgosh.dev",
+   "url": "https://ohmybahgosh.dev/"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://ohmybahgosh.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://ohmybahgosh.dev/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Switch from TiviMate",
+     "item": "https://ohmybahgosh.dev/guides/switch-from-tivimate/"
+    }
+   ]
+  },
+  {
+   "@type": "TechArticle",
+   "@id": "https://ohmybahgosh.dev/guides/switch-from-tivimate/#article",
+   "headline": "Switching from TiviMate: move your IPTV setup to TiviBro",
+   "description": "Move from TiviMate to TiviBro, free: same login, guide and groups rebuilt from your playlist, favorites redone in the web editor, and the settings that match.",
+   "url": "https://ohmybahgosh.dev/guides/switch-from-tivimate/",
+   "mainEntityOfPage": "https://ohmybahgosh.dev/guides/switch-from-tivimate/",
+   "image": "https://ohmybahgosh.dev/assets/og/tivibro.png",
+   "author": {
+    "@type": "Person",
+    "@id": "https://ohmybahgosh.dev/#person",
+    "name": "OhMyBahGosh",
+    "url": "https://ohmybahgosh.dev/about/",
+    "sameAs": [
+     "https://github.com/ohmybahgosh"
+    ]
+   },
+   "publisher": {
+    "@id": "https://ohmybahgosh.dev/#person"
+   },
+   "isPartOf": {
+    "@id": "https://ohmybahgosh.dev/#website"
+   },
+   "inLanguage": "en-US",
+   "datePublished": "2026-11-09",
+   "dateModified": "2026-12-05",
+   "keywords": [
+    "switch from tivimate",
+    "tivimate replacement",
+    "move from tivimate",
+    "tivimate export favorites",
+    "tivimate playlist to another app",
+    "leave tivimate premium"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Can TiviBro import a TiviMate backup?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Add the same Xtream login or M3U link instead. TiviBro's set-up tour then rebuilds countries, feeds, your city and event channels from the playlist, and the web editor makes the rest quick."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Will my M3U playlist made for TiviMate work?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. TiviBro reads the same M3U and XMLTV, including MPEG-DASH channels written for Kodi or TiviMate, and a User-Agent setting for providers that ask for one."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I lose my favorites?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "TiviMate's favorites don't come over. In TiviBro's web editor you can rebuild them from a computer in a few minutes instead of with the remote."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I keep TiviMate installed?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Both can be installed on the same box while you try TiviBro."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- Google Analytics (GA4); ads features stay off -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('config','G-7J8VQ3FKKM');</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7J8VQ3FKKM"></script>
+</head>
+<body class="p-doc">
+<div class="bgfx" aria-hidden="true"></div>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="ohmybahgosh.dev home"><span class="px">&gt;_</span><span>ohmybahgosh<em>.dev</em></span></a>
+    <nav class="nav" aria-label="Main">
+      <div class="menu" data-menu>
+        <button class="mbtn" type="button" aria-expanded="false" aria-controls="pmenu">projects <span class="chev" aria-hidden="true">▾</span></button>
+        <div class="mpanel" id="pmenu">
+        <div class="mgrp"><span>TV apps</span>
+          <a href="/tivibro/"><img src="/assets/img/tivibro-icon.webp" alt="" width="40" height="40" loading="lazy"><b>TiviBro</b><small>IPTV player with a real guide</small></a>
+          <a href="/lg-usb-2-eth0/"><img src="/assets/img/eth0-icon.webp" alt="" width="40" height="40" loading="lazy"><b>LG-USB-2-ETH0</b><small>USB Ethernet as the TV's eth0</small></a>
+          <a href="/webos-entware-installer/"><img src="/assets/img/entware-icon.webp" alt="" width="40" height="40" loading="lazy"><b>Entware</b><small>Linux packages and add-ons</small></a>
+          <a href="/ssh-doctor/"><img src="/assets/img/ssh-doctor-icon.webp" alt="" width="40" height="40" loading="lazy"><b>SSH Doctor</b><small>Check and fix SSH from the TV</small></a>
+          <a href="/fw-block/"><img src="/assets/img/fw-block-icon.webp" alt="" width="40" height="40" loading="lazy"><b>FW Block</b><small>Block LG firmware updates</small></a>
+          <a href="/usb-audio/"><img src="/assets/img/usb-audio-icon.webp" alt="" width="40" height="40" loading="lazy"><b>USB Audio</b><small>USB headsets and speakers</small></a>
+        </div>
+        <div class="mgrp"><span>reference and tools</span>
+          <a href="/luna-atlas/"><img src="/assets/img/luna-atlas-icon.webp" alt="" width="40" height="40" loading="lazy"><b>Luna Atlas</b><small>Every luna-send command</small></a>
+          <a href="/pipseek/"><img src="/assets/img/pipseek-icon.webp" alt="" width="40" height="40" loading="lazy"><b>pipseek</b><small>Search PyPI from your terminal</small></a>
+        </div>
+        <a class="mall" href="/install/">$ install guide: root, Homebrew Channel, repo</a>
+        </div>
+      </div>
+      <a href="/install/" class="hide-s">install</a>
+      <a href="/guides/" class="hide-s">guides</a>
+      <a href="/about/" class="hide-s">about</a>
+      <a href="/contact/" class="hide-s">contact</a>
+      <a href="https://github.com/ohmybahgosh" class="hide-s" target="_blank" rel="noopener">github ↗</a>
+      <button class="kbtn theme" type="button" data-theme-toggle aria-label="Toggle light and dark theme" title="Light / dark"><span class="moon">☾</span><span class="sun">☀</span></button>
+      <button class="kbtn" type="button" data-pal-open aria-label="search: open the command palette"><span class="ic-s" aria-hidden="true">⌕</span><span>search</span><kbd>⌘K</kbd></button>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+<div class="crumb"><a href="/">~</a><span>/</span><a href="/guides/">guides</a><span>/</span><span class="c-gr">switch-from-tivimate</span></div>
+<section class="doc-hero" style="--accent:#5b8cff">
+  <div class="eyebrow">$ cat guides/switch-from-tivimate.md</div>
+  <h1 class="h2" style="margin-top:12px">Switching from TiviMate.</h1>
+  <p class="lead">Same subscription, same layout, nothing to pay.  Here's how to move over, and where TiviMate's settings live in TiviBro.</p>
+</section><article class="doc" style="--accent:#5b8cff">
+
+<div class="callout" style="--accent:#5b8cff"><b>Short answer.</b>  Install <a href="/tivibro/">TiviBro</a>, scan the QR code on its first screen and paste the same Xtream login or M3U link you use in TiviMate.  The set-up tour rebuilds your groups from the playlist, and the web editor handles favorites and renames from a computer.</div>
+
+<h2>Step by step</h2>
+<div class="steps"><div class="step"><div><h3>Find your login in TiviMate</h3><p>Settings, Playlists, then your playlist.  Note the server, username and password, or the M3U and EPG links.</p></div></div><div class="step"><div><h3>Install TiviBro</h3><p>On a Fire TV, Android TV or Google TV box, type <code>tivibro.app/tv</code> into Downloader.  On an LG TV, use the Homebrew Channel or Developer Mode.  <a href="/guides/tivibro-android-tv-fire-tv/">Steps</a>.</p></div></div><div class="step"><div><h3>Scan and paste</h3><p>Scan the QR code on TiviBro's first screen and paste the login, or the provider's whole link, on your phone.</p></div></div><div class="step"><div><h3>Take the set-up tour</h3><p>It's built from your playlist: countries to keep, East or West feeds, your city for local channels, event channels and logos.</p></div></div><div class="step"><div><h3>Favorites and names</h3><p>Open the web editor from a computer to favorite, hide, sort and rename channels in bulk, then <b>Send to TV</b>.</p></div></div></div>
+
+<h2>Where TiviMate's settings are</h2>
+<div class="tblw"><table class="tbl"><thead><tr><th>in TiviMate</th><th>in TiviBro</th></tr></thead><tbody><tr><td>Channels screen</td><td><b>Channels</b> in the menu, or Green in the guide, in the same classic layout</td></tr><tr><td>Manage groups</td><td>Settings, <b>Manage groups</b>, or the web editor for hundreds</td></tr><tr><td>Several playlists</td><td>All playlists that are on are used at once, each in its own section</td></tr><tr><td>User-Agent</td><td>Per playlist, for providers that ask for one</td></tr><tr><td>OK to preview, OK for fullscreen</td><td>The default.  Or fullscreen right away, under How it looks</td></tr><tr><td>Recording, catch-up, Multiview</td><td>Free, no Premium</td></tr></tbody></table></div>
+
+<h2>What you get that's new</h2>
+<ul>
+<li><b class="c-wh">Sports that read right</b>, with live scores and <b class="c-wh">My teams</b>.</li>
+<li><b class="c-wh">Logos filled in</b> for channels that have none, and about 250 name clean-up rules.</li>
+<li><b class="c-wh">A dead channel switches itself</b> to another version.</li>
+<li><b class="c-wh">Plex, Jellyfin and My media</b> next to your channels.</li>
+<li><b class="c-wh">One locked backup</b>, free, to move to any TV or box later.</li>
+</ul>
+<p>TiviBro is in alpha, so keep TiviMate installed while you try it, and report anything odd from <b class="c-wh">Settings, System, Report a problem</b>.</p>
+<h2>Related</h2><div class="gcards"><a class="card gcard" href="/guides/tivimate-vs-tivibro/"><b>TiviMate vs TiviBro</b><span>A fair comparison</span></a><a class="card gcard" href="/guides/free-tivimate-alternative/"><b>A free TiviMate alternative</b><span>Free here, Premium there</span></a><a class="card gcard" href="/guides/m3u-playlist-lg-tv/"><b>M3U, Xtream and the guide</b><span>Logins and EPG</span></a></div>
+<h2 id="faq">FAQ</h2>
+<details class="faq"><summary>Can TiviBro import a TiviMate backup?</summary><div>No.  Add the same Xtream login or M3U link instead.  TiviBro's set-up tour then rebuilds countries, feeds, your city and event channels from the playlist, and the web editor makes the rest quick.</div></details>
+<details class="faq"><summary>Will my M3U playlist made for TiviMate work?</summary><div>Yes.  TiviBro reads the same M3U and XMLTV, including MPEG-DASH channels written for Kodi or TiviMate, and a User-Agent setting for providers that ask for one.</div></details>
+<details class="faq"><summary>Do I lose my favorites?</summary><div>TiviMate's favorites don't come over.  In TiviBro's web editor you can rebuild them from a computer in a few minutes instead of with the remote.</div></details>
+<details class="faq"><summary>Can I keep TiviMate installed?</summary><div>Yes.  Both can be installed on the same box while you try TiviBro.</div></details>
+</article>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div><span class="c-gr">root@ohmybahgosh</span>:<span class="c-cy">~</span># echo "made by OhMyBahGosh"</div>
+      <div style="margin-top:6px">© <span data-year>2026</span> OhMyBahGosh · open-source projects · not affiliated with LG Electronics</div>
+      <div style="margin-top:6px"><a data-mail="text" href="/contact/">hello at ohmybahgosh dot dev</a></div>
+    </div>
+    <nav aria-label="Footer">
+      <a href="/">~/</a>
+      <a href="/tivibro/">tivibro</a>
+      <a href="/lg-usb-2-eth0/">lg-usb-2-eth0</a>
+      <a href="/webos-entware-installer/">entware</a>
+      <a href="/ssh-doctor/">ssh-doctor</a>
+      <a href="/fw-block/">fw-block</a>
+      <a href="/usb-audio/">usb-audio</a>
+      <a href="/luna-atlas/">luna-atlas</a>
+      <a href="/pipseek/">pipseek</a>
+      <a href="/install/">install</a>
+      <a href="/guides/">guides</a>
+      <a href="/about/">about</a>
+      <a href="/contact/">contact</a>
+      <a href="https://github.com/ohmybahgosh" target="_blank" rel="noopener">github ↗</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/js/site.js?v=r2639a" defer></script>
+<script data-goatcounter="https://ohmybahgosh.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
