@@ -1,9 +1,9 @@
 {
   "paging": {
     "page": 1,
-    "count": 6,
+    "count": 5,
     "maxPage": 1,
-    "itemsTotal": 6
+    "itemsTotal": 5
   },
   "packages": [
     {
@@ -144,38 +144,6 @@
         "tag": "v1.0.4",
         "published": "2026-12-01T11:54:56Z",
         "url": "https://github.com/ohmybahgosh/WEBOS-USB-AUDIO/releases/tag/v1.0.4"
-      }
-    },
-    {
-      "id": "app.tivibro.tv",
-      "title": "TiviBro",
-      "iconUri": "https://ohmybahgosh.dev/homebrew/icons/app.tivibro.tv.png",
-      "manifestUrl": "https://github.com/ohmybahgosh/TiviBro/releases/download/v0.6.0-alpha.293/app.tivibro.tv.manifest.json",
-      "manifest": {
-        "id": "app.tivibro.tv",
-        "version": "0.5.10293",
-        "type": "web",
-        "title": "TiviBro",
-        "appDescription": "Test build 0.6.0-alpha.293.  Free, guide-first IPTV player for your own Xtream Codes, M3U or Stalker portal subscription: a free DVR, live pause, Multiview, Skip intro and live sports scores",
-        "iconUri": "https://ohmybahgosh.dev/homebrew/icons/app.tivibro.tv.png",
-        "sourceUrl": "https://github.com/ohmybahgosh/TiviBro",
-        "rootRequired": false,
-        "ipkUrl": "https://github.com/ohmybahgosh/TiviBro/releases/download/v0.6.0-alpha.293/app.tivibro.tv_0.5.10293_all.ipk",
-        "ipkSize": 13166518,
-        "ipkHash": {
-          "sha256": "62c77eaec8ba96567538cc6d9049fa5b5cc420db2267b0b74cb2a156d6229f8b"
-        },
-        "tivibroSig": "GbiY8TG6zD/nOEMn/PJbEiVOoORYvENwlUhLZ5cKDj31ZSJ3X6IYVR4L9imKE0o9Wi48NopkhXERsWLhV+BUodCezQbj8Zwbwhwlf7S3sYe4mCotH4KOTboa+s7iF6MQmGqkrpYNYTihGxJwPoaPxcs5IOr8OFvhhZMY6n07TfDM6KZFDc6kfCXdZJJzmWTFODCryM4Den3yUKc71qCk79IqsmYrXxkZp4I+wSuPsShtVZ6RzEZtuqOu3uxlJichnR5V7CsnlZiY8HMvbbQZsWbbfcX1Lbw2GZEjNi5JQxpE3oEzJ1ZtHEQkjtoyuNSsxzb001fj3/CoY0HfUTFAdNY2dMDkRyEFx3dqwLi792WPE980gu3XrGj0Vy03NIO3Uc21iWdytMoOHtIeeP69aMUENmjIyNNrk7nIglIQJa0/MzJuPssWntYr7FazI9aZjmimwSrp+UHJ5rbqZjEwTpk5prHE+0dAiWi8oLH6I38uHyNnhm7buqoo1AyBndMK"
-      },
-      "shortDescription": "Test build 0.6.0-alpha.293.  Free, guide-first IPTV player for your own Xtream Codes, M3U or Stalker portal subscription: a free DVR, live pause, Multiview, Skip intro and live sports scores",
-      "fullDescriptionUrl": "https://tivibro.app/hb/description.html",
-      "requirements": {
-        "webosRelease": ">=4.0"
-      },
-      "release": {
-        "tag": "v0.6.0-alpha.293",
-        "published": "2026-12-08T17:54:25Z",
-        "url": "https://github.com/ohmybahgosh/TiviBro/releases/tag/v0.6.0-alpha.293"
       }
     }
   ]
