@@ -122,28 +122,28 @@
       "id": "org.ohmybahgosh.usbaudio",
       "title": "USB Audio",
       "iconUri": "https://ohmybahgosh.dev/homebrew/icons/org.ohmybahgosh.usbaudio.png",
-      "manifestUrl": "https://github.com/ohmybahgosh/WEBOS-USB-AUDIO/releases/download/v1.1.0/org.ohmybahgosh.usbaudio.manifest.json",
+      "manifestUrl": "https://github.com/ohmybahgosh/WEBOS-USB-AUDIO/releases/download/v1.1.1/org.ohmybahgosh.usbaudio.manifest.json",
       "manifest": {
         "id": "org.ohmybahgosh.usbaudio",
-        "version": "1.1.0",
+        "version": "1.1.1",
         "type": "web",
         "title": "USB Audio",
         "appDescription": "Turn on LG's hidden USB sound output on a rooted LG TV",
         "iconUri": "https://ohmybahgosh.dev/homebrew/icons/org.ohmybahgosh.usbaudio.png",
         "sourceUrl": "https://github.com/ohmybahgosh/WEBOS-USB-AUDIO",
         "rootRequired": true,
-        "ipkUrl": "https://github.com/ohmybahgosh/WEBOS-USB-AUDIO/releases/download/v1.1.0/org.ohmybahgosh.usbaudio_1.1.0_all.ipk",
+        "ipkUrl": "https://github.com/ohmybahgosh/WEBOS-USB-AUDIO/releases/download/v1.1.1/org.ohmybahgosh.usbaudio_1.1.1_all.ipk",
         "ipkHash": {
-          "sha256": "b78481cdf5b0433f02dba83ebae106a4195aa7350bc01df6ab383db6aee9c94c"
+          "sha256": "d63bc46846812bd4009dd908ac16ce8f89595a9e6de7b6f5ec14ac918a14b362"
         },
-        "ipkSize": 432138
+        "ipkSize": 428560
       },
       "shortDescription": "LG's own USB sound output, switched on (not a copy of the sound): USB headsets, speakers and DACs in LG's Sound Out menu",
       "fullDescriptionUrl": "https://ohmybahgosh.dev/homebrew/usb-audio.html",
       "release": {
-        "tag": "v1.1.0",
-        "published": "2026-12-14T03:18:24Z",
-        "url": "https://github.com/ohmybahgosh/WEBOS-USB-AUDIO/releases/tag/v1.1.0"
+        "tag": "v1.1.1",
+        "published": "2026-12-14T11:28:55Z",
+        "url": "https://github.com/ohmybahgosh/WEBOS-USB-AUDIO/releases/tag/v1.1.1"
       }
     },
     {
