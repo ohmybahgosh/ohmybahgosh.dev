@@ -6,7 +6,7 @@
   const ROOT = document.documentElement.dataset.root || '/';
 
   const REPOS = [
-    { name: 'TiviBro', slug: 'tivibro', desc: 'The IPTV player LG TVs never got' },
+    { name: 'TiviBro', slug: 'tivibro', desc: 'The ultimate IPTV player for LG webOS and Android TV' },
     { name: 'LG-USB-2-ETH0', slug: 'lg-usb-2-eth0', desc: 'USB Ethernet becomes the TV\'s eth0' },
     { name: 'WEBOS-ENTWARE-INSTALLER', slug: 'webos-entware-installer', desc: 'Entware for rooted webOS: TV app, packages, add-ons' },
     { name: 'LG-WEBOS-SSH-DOCTOR', slug: 'ssh-doctor', desc: 'Check and fix SSH on a rooted LG TV, pair a key' },

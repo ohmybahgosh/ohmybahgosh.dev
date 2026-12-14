@@ -33,9 +33,9 @@ Six apps for LG webOS TVs.  Each one installs from the Homebrew Channel and runs
 
 ### <img src="assets/img/tivibro-icon.webp" width="28" align="top" alt=""> [TiviBro](https://ohmybahgosh.dev/tivibro/)
 
-<a href="https://ohmybahgosh.dev/tivibro/"><img src="docs/page-tivibro.webp" width="100%" alt="The TiviBro page: the TiviBro wordmark and the headline The IPTV player LG TVs never got, beside the guide on a TV"></a>
+<a href="https://ohmybahgosh.dev/tivibro/"><img src="docs/page-tivibro.webp" width="100%" alt="The TiviBro page: the TiviBro wordmark and the headline The ultimate IPTV player for LG webOS and Android TV, beside the guide on a TV"></a>
 
-The ultimate IPTV player for LG webOS.  A free, TiviMate-style player for webOS 4 to 26, for your own Xtream Codes, M3U or Stalker portal subscription: a guide-first layout, live sports scores and game pages, catch-up, movies and shows, sports and PPV events, a web editor for your phone or computer, and an Android remote.  Free here, paid elsewhere: dialogue boost and night mode, a DVR, pause and rewind on any live channel, Multiview, Skip intro and credits, multiple playlists, reminders and backups, and movie and show details with no token needed.  🇺🇸 🇩🇪 🇪🇸 🇫🇷 🇮🇹 🇳🇱 🇵🇱 🇧🇷 🇷🇺 🇹🇷 In ten languages.
+The ultimate IPTV player for LG webOS and Android TV.  A free, TiviMate-style player for webOS 4 to 26 and Android TV boxes, for your own Xtream Codes, M3U or Stalker portal subscription: a guide-first layout, live sports scores and game pages, catch-up, movies and shows, sports and PPV events, a web editor for your phone or computer, and an Android remote.  Free here, paid elsewhere: dialogue boost and night mode, a DVR, pause and rewind on any live channel, Multiview, Skip intro and credits, multiple playlists, reminders and backups, and movie and show details with no token needed.  🇺🇸 🇩🇪 🇪🇸 🇫🇷 🇮🇹 🇳🇱 🇵🇱 🇧🇷 🇷🇺 🇹🇷 In ten languages.
 
 [![Stars](https://img.shields.io/github/stars/ohmybahgosh/TiviBro?style=flat-square&color=33e1ff&labelColor=0a0e1a)](https://github.com/ohmybahgosh/TiviBro)
 [![Release](https://img.shields.io/github/v/release/ohmybahgosh/TiviBro?include_prereleases&style=flat-square&color=5b8cff&labelColor=0a0e1a&label=release)](https://github.com/ohmybahgosh/TiviBro/releases)
