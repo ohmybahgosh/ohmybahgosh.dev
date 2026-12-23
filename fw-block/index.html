@@ -46,18 +46,18 @@
    "@type": "SoftwareApplication",
    "@id": "https://ohmybahgosh.dev/fw-block/#app",
    "name": "FW Block",
-   "description": "Block LG firmware updates on a rooted LG webOS TV and keep root: webOS's update check off, all seven LG update servers and the fallback IP blocked, LG Remote Support and phone app updates blocked, and stray downloads stopped.  A Homebrew Channel TV app.",
+   "description": "Block LG firmware updates on a rooted LG webOS TV and keep root: webOS's update check off, all six LG update servers and the fallback IP blocked, LG Remote Support and phone app updates blocked, and stray downloads stopped.  A Homebrew Channel TV app.",
    "applicationCategory": "UtilitiesApplication",
    "operatingSystem": "LG webOS (rooted, Homebrew Channel)",
    "url": "https://ohmybahgosh.dev/fw-block/",
-   "softwareVersion": "1.3.0",
+   "softwareVersion": "1.4.0",
    "downloadUrl": "https://github.com/ohmybahgosh/WEBOS-FW-BLOCK/releases/latest",
    "installUrl": "https://ohmybahgosh.dev/install/",
    "screenshot": "https://ohmybahgosh.dev/assets/img/fw-block-blocked.webp",
    "image": "https://ohmybahgosh.dev/assets/og/fw-block.png",
    "featureList": [
     "webOS update check and automatic updates off",
-    "All seven LG update servers blocked",
+    "All six LG update servers blocked",
     "The updater's fallback IP dropped",
     "LG Remote Support blocked",
     "Phone app (ThinQ) updates blocked, casting keeps working",
@@ -98,7 +98,7 @@
     "@id": "https://ohmybahgosh.dev/#person"
    },
    "runtimePlatform": "LG webOS",
-   "softwareVersion": "1.3.0",
+   "softwareVersion": "1.4.0",
    "@id": "https://ohmybahgosh.dev/fw-block/#source"
   },
   {
@@ -166,14 +166,14 @@
       <div class="crumb"><a href="/">~</a><span>/</span><span class="c-gr">fw-block</span></div>
       <div style="display:flex;align-items:center;gap:18px;margin:22px 0 16px"><img class="appicon" src="/assets/img/fw-block-icon.webp" alt="" width="160" height="160" fetchpriority="high" style="width:76px;height:76px"><div><div class="grad" style="font:800 clamp(40px,5vw,56px)/1 var(--sans);letter-spacing:-.02em">FW Block</div><div class="muted" style="margin-top:6px;font-size:17px">for rooted LG webOS TVs</div></div></div>
       <h1 class="h2" style="margin-top:10px">Block LG firmware updates.<br><span class="grad">Keep your root.</span></h1>
-      <p class="lead">One firmware update can take root off your LG TV for good, along with everything you installed through the Homebrew Channel.  LG's current firmware patches the known ways in.  FW Block closes every route to an update we found by running LG's own updater in a sandbox and reading nine firmwares, from 2018 models to webOS 26: the update check, all seven update servers, the address with no name, LG Remote Support, phone apps, and a download that starts anyway.  It keeps them closed, backs itself up before every change, and shows exactly what's blocked and who blocks it.</p>
+      <p class="lead">One firmware update can take root off your LG TV for good, along with everything you installed through the Homebrew Channel.  LG's current firmware patches the known ways in.  FW Block closes every route to an update we found by running LG's own updater in a sandbox and reading nine firmwares, from 2018 models to webOS 26: the update check, all six update servers, the address with no name, LG Remote Support, phone apps, and a download that starts anyway.  It keeps them closed, backs itself up before every change, and shows exactly what's blocked and who blocks it.</p>
       <div class="btns">
         <a class="btn pri" href="#homebrew">$ get the TV app</a>
         <a class="btn" href="#blocks">what it blocks</a>
         <a class="btn" href="https://github.com/ohmybahgosh/WEBOS-FW-BLOCK" target="_blank" rel="noopener">source ↗</a>
       </div>
       <div class="badges">
-        <span class="badge">version <b data-gh="WEBOS-FW-BLOCK:release">v1.3.0</b></span>
+        <span class="badge">version <b data-gh="WEBOS-FW-BLOCK:release">v1.4.0</b></span>
         <span class="badge">TV app <b class="c-gr">Homebrew Channel</b></span>
         <span class="badge">webOS <b>4 to 26</b></span>
         <span class="badge">languages <b>en · ru · es</b></span>
@@ -190,12 +190,12 @@
 
   <section id="blocks" data-pal="what FW Block blocks" style="padding-top:40px">
     <div class="sec-head rv"><div><div class="eyebrow">$ fw-block status</div><h2 class="h2" style="margin-top:12px">Every way in, closed.</h2><p>The Homebrew Channel's <b class="c-wh">Block system updates</b> covers four servers (and since 0.8.0, webOS's update check).  FW Block keeps it, and closes the rest.</p></div></div>
-    <div class="tv rv" style="margin-bottom:26px"><img src="/assets/img/fw-block-layers.webp" alt="Every block, and who keeps it: the update check, found updates, the seven update servers, the address with no name, LG Remote Support, phone apps and downloads, each blocked" width="1280" height="720" loading="lazy"></div>
+    <div class="tv rv" style="margin-bottom:26px"><img src="/assets/img/fw-block-layers.webp" alt="Every block, and who keeps it: the update check, found updates, the six update servers, the address with no name, LG Remote Support, phone apps and downloads, each blocked" width="1280" height="720" loading="lazy"></div>
     <div class="bento">
       <div class="card s2 rv"><div class="ic">01</div><h3>The update check, off</h3><p>webOS's hidden <code>softwareUpdateEnable</code> and the visible <b class="c-wh">Automatic software update</b>.  With them off, a firmware the updater finds becomes a pop-up, not a download.  Its one check right after a restart can come before FW Block starts: block LG on your router for that, and FW Block warns you if it got through.</p></div>
       <div class="card s2 rv" style="--ca:#ffb547"><div class="ic">02</div><h3>Found updates, gone</h3><p>An update webOS already found or downloaded is deleted before it can install, and a waiting prompt goes away.</p></div>
-      <div class="card s2 rv" style="--ca:#33e1ff"><div class="ic">03</div><h3>Seven servers, nowhere</h3><p><code>snu</code>, <code>su</code>, <code>su-ssl</code>, <code>su-dev</code>, <code>snu-dev</code>, <code>nsu</code> and <code>ngfts.lge.com</code> in <code>/etc/hosts</code>, including the three the Homebrew Channel misses.</p></div>
-      <div class="card s2 rv" style="--ca:#ff3ea5"><div class="ic">04</div><h3>The address with no name</h3><p>With its "network" server, the updater goes straight to <code>156.147.69.32</code>.  A firewall rule in a chain of its own drops it.</p></div>
+      <div class="card s2 rv" style="--ca:#33e1ff"><div class="ic">03</div><h3>Six servers, nowhere</h3><p><code>snu</code>, <code>su</code>, <code>su-ssl</code>, <code>su-dev</code>, <code>snu-dev</code> and <code>nsu.lge.com</code> in <code>/etc/hosts</code>, including the two the Homebrew Channel misses. <code>ngfts.lge.com</code> is left alone: it's the LG Content Store's download server, and no updater uses it.</p></div>
+      <div class="card s2 rv" style="--ca:#ff3ea5"><div class="ic">04</div><h3>The address with no name</h3><p>With its "network" server, the updater goes straight to <code>156.147.69.32</code>.  A firewall rule in a chain of its own drops it, or a blackhole route on TVs whose kernel has no iptables.</p></div>
       <div class="card s2 rv" style="--ca:#8b5cff"><div class="ic">05</div><h3>LG Remote Support</h3><p>A support session can hand the updater a download directly.  Its servers and addresses are blocked, with a switch for when LG support needs in.</p></div>
       <div class="card s2 rv" style="--ca:#3ddc97"><div class="ic">06</div><h3>Phone apps</h3><p>A paired phone app can push an update straight from the phone.  FW Block takes away only the update calls: casting, the phone remote and ThinQ keep working.</p></div>
       <div class="card s6 rv" style="--ca:#ff2d55"><div class="ic">07</div><h3>A download that starts anyway, stopped</h3><p>From a support session or the antenna, cancelled within 30 seconds with a notice on the TV.  An install already running is never interrupted, and USB updates you start yourself are left alone.  All seven are checked every 10 minutes and at every start, and anything undone is put back.</p></div>

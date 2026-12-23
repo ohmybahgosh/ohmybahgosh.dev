@@ -114,7 +114,7 @@
      "name": "Which LG update servers should I block?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "snu.lge.com, su.lge.com, su-ssl.lge.com and su-dev.lge.com (what the Homebrew Channel blocks), plus nsu.lge.com, snu-dev.lge.com and ngfts.lge.com, which it misses."
+      "text": "snu.lge.com, su.lge.com, su-ssl.lge.com and su-dev.lge.com (what the Homebrew Channel blocks), plus nsu.lge.com and snu-dev.lge.com, which it misses. Leave ngfts.lge.com alone: it's the LG Content Store's download server, not an update server."
      }
     },
     {
@@ -205,8 +205,8 @@ su.lge.com
 su-ssl.lge.com
 su-dev.lge.com
 nsu.lge.com
-snu-dev.lge.com
-ngfts.lge.com</pre></div>
+snu-dev.lge.com</pre></div>
+<p>Leave <code>ngfts.lge.com</code> off: older lists include it, but no updater uses it, and it's the LG Content Store's download server, so blocking it breaks app installs.</p>
 <p>DNS can't block one thing: the updater also reaches a server by IP address, <code>156.147.69.32</code>.  Block that with a firewall rule on the router if it supports one.</p>
 
 <h2>3. On a rooted TV: the Homebrew Channel's block</h2>
@@ -233,7 +233,7 @@ ngfts.lge.com</pre></div>
 <h2>Related</h2><div class="gcards"><a class="card gcard" href="/fw-block/"><b>FW Block</b><span>Block LG firmware updates from one switch</span></a><a class="card gcard" href="/guides/root-lg-tv-2026/"><b>Rooting an LG TV in 2026</b><span>Which firmware is still rootable</span></a><a class="card gcard" href="/lg-usb-2-eth0/"><b>LG-USB-2-ETH0</b><span>Includes Block updates harder</span></a><a class="card gcard" href="/install/"><b>Install guide</b><span>Root, Homebrew Channel, the repo</span></a></div>
 <h2 id="faq">FAQ</h2>
 <details class="faq"><summary>Is turning off automatic updates in the TV's settings enough?</summary><div>Not on its own.  It stops automatic installs, but the TV still checks and can prompt, and people have found updates getting through.  On a rooted TV, block the servers as well.</div></details>
-<details class="faq"><summary>Which LG update servers should I block?</summary><div><code>snu.lge.com</code>, <code>su.lge.com</code>, <code>su-ssl.lge.com</code> and <code>su-dev.lge.com</code> (what the Homebrew Channel blocks), plus <code>nsu.lge.com</code>, <code>snu-dev.lge.com</code> and <code>ngfts.lge.com</code>, which it misses.</div></details>
+<details class="faq"><summary>Which LG update servers should I block?</summary><div><code>snu.lge.com</code>, <code>su.lge.com</code>, <code>su-ssl.lge.com</code> and <code>su-dev.lge.com</code> (what the Homebrew Channel blocks), plus <code>nsu.lge.com</code> and <code>snu-dev.lge.com</code>, which it misses.  Leave <code>ngfts.lge.com</code> alone: it's the LG Content Store's download server, not an update server.</div></details>
 <details class="faq"><summary>Can I block LG TV updates with Pi-hole or my router's DNS?</summary><div>Yes, add those hostnames to your blocklist.  It covers the TV before it has even started.  It can't block the update server the TV reaches by IP address, <code>156.147.69.32</code>: that needs a firewall rule, on the router or on the TV.</div></details>
 <details class="faq"><summary>Is there an app that blocks LG firmware updates?</summary><div>Yes, on a rooted TV: <a href="/fw-block/">FW Block</a> turns the update check off and blocks the servers, the IP address, LG Remote Support, phone app updates and stray downloads from one switch in a Homebrew Channel app.  LG-USB-2-ETH0's Block updates harder does the same.</div></details>
 <details class="faq"><summary>Will blocking updates break apps?</summary><div>It doesn't touch app updates from LG's store or the Homebrew Channel.  It blocks firmware updates only.</div></details>
