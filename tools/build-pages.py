@@ -356,7 +356,7 @@ IPTV_FAQ = [
     ("Is TiviMate available on LG TVs?",
      "No.  TiviMate is an Android app, for Android TV and Fire TV.  LG TVs run webOS, so it doesn't install there."),
     ("What is TiviBro?",
-     "A free, open-source IPTV player for LG webOS TVs, built in the style of TiviMate: the guide is the home screen.  It plays your own Xtream Codes, M3U or Stalker portal subscription.  It doesn't come with channels."),
+     "A free, open-source IPTV player for LG webOS TVs, built in the style of TiviMate: the guide is the home screen.  It plays your own Xtream Codes, M3U or Stalker portal subscription, or your Tvheadend server.  It doesn't come with channels."),
     ("Do I need a rooted TV for TiviBro?",
      "No.  It installs in LG's Developer Mode too.  On a rooted TV, the Homebrew Channel installs and updates it from the TV."),
     ("Is TiviBro free?",
@@ -719,7 +719,7 @@ guide("best-iptv-player-lg-tv",
 
 <h2>The list</h2>
 {table(["player", "where to get it", "logins", "price"], [
-    ["1. <b><a href=\"/tivibro/\">TiviBro</a></b>", "Homebrew Channel or Developer Mode, webOS 4 and newer", "Xtream, M3U, Stalker", "Free, every feature"],
+    ["1. <b><a href=\"/tivibro/\">TiviBro</a></b>", "Homebrew Channel or Developer Mode, webOS 4 and newer", "Xtream, M3U, Stalker, Tvheadend", "Free, every feature"],
     ["2. <b>IBO Player</b>", "LG's store", "Xtream, M3U", "Trial, then yearly or lifetime"],
     ["3. <b>Smart IPTV</b>", "LG's store", "M3U", "Trial, then one-time"],
     ["4. <b>IPTV Smarters</b>", "LG's store", "Xtream, M3U", "Check the listing"],
@@ -1475,7 +1475,7 @@ ATV_FAQ = [
     ("Is it in the Google Play Store?",
      "Not the TV app yet.  Install it with Downloader by typing <code>tivibro.app/tv</code>, or the <code>tivibro-tv</code> APK from a GitHub release.  It updates itself after that."),
     ("Does it come with channels?",
-     "No.  TiviBro plays the Xtream Codes, M3U or Stalker subscription you already have.  It doesn't provide any channels, streams or playlists."),
+     "No.  TiviBro plays the Xtream Codes, M3U or Stalker subscription (or Tvheadend server) you already have.  It doesn't provide any channels, streams or playlists."),
     ("Can I move my setup from an LG TV?",
      "Yes.  One backup from the LG TV restores on the box with your playlists, logins, groups, favorites, names, guide matches, settings and accounts."),
 ]
@@ -1837,7 +1837,7 @@ guide("tivimate-vs-tivibro",
     ["Price", "Free version, Premium paid", "Free, every feature"],
     ["Open source", "No", "Yes, MIT"],
     ["Maturity", "Years of releases, huge user base", "Alpha, getting ready for beta"],
-    ["Logins", "Xtream, M3U, Stalker", "Xtream, M3U, Stalker"],
+    ["Logins", "Xtream, M3U, Stalker", "Xtream, M3U, Stalker, Tvheadend"],
 ])}
 <p class="dim" style="font-size:14px">TiviMate details from its own site and public guides, November 2026.</p>
 
@@ -2307,7 +2307,7 @@ app_faq("tivibro", "TiviBro", "TiviBro FAQ: install, providers, backups and priv
         "Answers about TiviBro, the free IPTV player for LG webOS, Android TV and Fire TV: root or not, providers, the phone app, backups, updates and privacy.",
         "Quick answers.  The full user guide lives on <a href=\"https://tivibro.app\" target=\"_blank\" rel=\"noopener\">tivibro.app</a>.", IPTV_FAQ[1:] + [
     ("Does TiviBro run on Android TV, Google TV or Fire TV?", "Yes, since alpha 278, free with every feature, plus the box's own player for Dolby, DTS and HDR, and Multiview with up to four channels.  It needs Android 8 or newer, which on Fire TV means Fire OS 7 or 8.  Type <code>tivibro.app/tv</code> into Downloader: see <a href=\"/guides/tivibro-android-tv-fire-tv/\">TiviBro on Android TV and Fire TV</a>."),
-    ("Does TiviBro come with channels?", "No.  It plays the Xtream Codes, M3U or Stalker portal subscription you already have, with its XMLTV guide."),
+    ("Does TiviBro come with channels?", "No.  It plays the Xtream Codes, M3U or Stalker portal subscription you already have, with its XMLTV guide, or your own Tvheadend server."),
     ("How do I install it?", "On a rooted TV, add <code>https://tivibro.app/repo</code> or <code>https://ohmybahgosh.dev/repo</code> to the Homebrew Channel, or run <code>curl -fsSL https://tivibro.app/install | sh</code> over SSH.  Without root, use LG's Developer Mode."),
     ("Is there a phone app?", "Yes, for Android.  It's a remote, plays your channels and media on the TV, opens the web editor, and turns the TV on over the network and Bluetooth.  Download the APK from <a href=\"https://tivibro.app/apk/\" target=\"_blank\" rel=\"noopener\">tivibro.app/apk</a>."),
     ("Can I edit my channels from a computer?", "Yes.  Open <b>Edit on phone</b> on the TV for a QR code, an address and a password.  The web editor hides, sorts, renames and copies channels, and changes are drafts until you press <b>Send to TV</b>."),
