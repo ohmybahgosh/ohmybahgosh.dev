@@ -10,28 +10,28 @@
       "id": "org.ohmybahgosh.lgusb2eth0",
       "title": "LG-USB-2-ETH0",
       "iconUri": "https://ohmybahgosh.dev/homebrew/icons/org.ohmybahgosh.lgusb2eth0.png",
-      "manifestUrl": "https://github.com/ohmybahgosh/LG-USB-2-ETH0/releases/download/v2.13.4/org.ohmybahgosh.lgusb2eth0.manifest.json",
+      "manifestUrl": "https://github.com/ohmybahgosh/LG-USB-2-ETH0/releases/download/v2.13.5/org.ohmybahgosh.lgusb2eth0.manifest.json",
       "manifest": {
         "id": "org.ohmybahgosh.lgusb2eth0",
-        "version": "2.13.4",
+        "version": "2.13.5",
         "type": "web",
         "title": "LG-USB-2-ETH0",
         "appDescription": "Make a USB Ethernet adapter the TV's eth0",
         "iconUri": "https://ohmybahgosh.dev/homebrew/icons/org.ohmybahgosh.lgusb2eth0.png",
         "sourceUrl": "https://github.com/ohmybahgosh/LG-USB-2-ETH0",
         "rootRequired": true,
-        "ipkUrl": "https://github.com/ohmybahgosh/LG-USB-2-ETH0/releases/download/v2.13.4/org.ohmybahgosh.lgusb2eth0_2.13.4_all.ipk",
+        "ipkUrl": "https://github.com/ohmybahgosh/LG-USB-2-ETH0/releases/download/v2.13.5/org.ohmybahgosh.lgusb2eth0_2.13.5_all.ipk",
         "ipkHash": {
-          "sha256": "5702bbe93406a68a0fe75d290a15b279cb4f2fb05e2b7450fc00646896ffddfd"
+          "sha256": "e6e42a70ea470af865eb803c4a9c1e2c15c59974d7156d923632b4c0d8c7986e"
         },
-        "ipkSize": 230504
+        "ipkSize": 230716
       },
       "shortDescription": "Make a USB Ethernet adapter the TV's eth0, for the faster wired link",
       "fullDescriptionUrl": "https://ohmybahgosh.dev/homebrew/lg-usb-2-eth0.html",
       "release": {
-        "tag": "v2.13.4",
-        "published": "2026-12-31T02:54:13Z",
-        "url": "https://github.com/ohmybahgosh/LG-USB-2-ETH0/releases/tag/v2.13.4"
+        "tag": "v2.13.5",
+        "published": "2026-12-31T05:32:31Z",
+        "url": "https://github.com/ohmybahgosh/LG-USB-2-ETH0/releases/tag/v2.13.5"
       }
     },
     {
