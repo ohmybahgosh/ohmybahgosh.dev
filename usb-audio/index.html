@@ -188,7 +188,7 @@
     </div>
   </section>
 
-  <div class="card rv" style="padding:18px 22px;margin-top:8px;--ca:#ffb547"><b class="c-wh">Tested on one TV so far.</b> <span class="muted">It runs on a real LG C2 with webOS 25 and passes its tests against a fake TV.  LG's firmware says every TV from 2022 on should work, but it hasn't met them yet.  webOS 26 support is new in 1.0.4 and hasn't run on a webOS 26 TV yet.  Tried it on yours?  A <a class="c-cy" href="https://github.com/ohmybahgosh/WEBOS-USB-AUDIO/issues/new?template=tv-report.yml" target="_blank" rel="noopener">TV report</a> helps, whether it worked or not.</span></div>
+  <div class="card rv" style="padding:18px 22px;margin-top:8px;--ca:#ffb547"><b class="c-wh">Tested on a few TVs so far.</b> <span class="muted">It runs on a real LG C2 with webOS 25 and passes its tests against a fake TV, and people have reported it working on webOS 26 too (a 2026 B6).  LG's firmware says every TV from 2022 on should work, but it hasn't met them all yet.  Tried it on yours?  A <a class="c-cy" href="https://github.com/ohmybahgosh/WEBOS-USB-AUDIO/issues/new?template=tv-report.yml" target="_blank" rel="noopener">TV report</a> helps, whether it worked or not.</span></div>
 
   <section id="why" data-pal="why not one setConfigs call" style="padding-top:40px">
     <div class="sec-head rv"><div><div class="eyebrow">luna-send … config/setConfigs</div><h2 class="h2" style="margin-top:12px">Why not one <code>setConfigs</code> call?</h2><p>The quickest way to turn this on is one call that adds <code>usbSoundOutput</code> to <code>profile.list</code> with <code>com.webos.service.config/setConfigs</code>.  It works, and configd keeps it across restarts.  That's the problem.</p></div></div>
@@ -252,7 +252,7 @@
       <tbody>
         <tr><td class="c-gr">tested</td><td>webOS 25</td><td>2022 C2 (OLED65C2PUA), firmware 33.31.68: works</td></tr>
         <tr><td class="c-cy">should work</td><td>webOS 22, 23, 24 and 25</td><td>2022 and newer, OLED and LCD: every firmware read has the output, the switch and the driver</td></tr>
-        <tr><td class="c-cy">should work, new in 1.0.4</td><td>webOS 26</td><td>2022 and newer, OLED and LCD: the switch moved to systemprofile.  Checked against the C2's webOS 26 firmware, not yet tried on a webOS 26 TV</td></tr>
+        <tr><td class="c-cy">works, new in 1.0.4</td><td>webOS 26</td><td>2022 and newer, OLED and LCD: the switch moved to systemprofile.  Checked against the C2's webOS 26 firmware, and reported working on a 2026 B6</td></tr>
         <tr><td>won't work</td><td>webOS 4, 5 and 6</td><td>2018 to 2021: the output isn't in their firmware.  The app says so and changes nothing</td></tr>
         <tr><td>already on</td><td></td><td>42" OLED Flex (LX3Q), and StanbyME on webOS 26: LG turns it on itself</td></tr>
       </tbody>

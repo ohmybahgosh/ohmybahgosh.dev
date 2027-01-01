@@ -29,7 +29,7 @@
 <meta name="twitter:description" content="Block LG webOS firmware updates: the servers to block on Pi-hole or your router, what the Homebrew Channel misses, and a fuller block for rooted TVs.">
 <meta name="twitter:image" content="https://ohmybahgosh.dev/assets/og/home.png">
 <meta name="author" content="OhMyBahGosh">
-<meta property="article:modified_time" content="2026-11-20">
+<meta property="article:modified_time" content="2027-01-01">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <script type="application/ld+json">
 {
@@ -89,7 +89,7 @@
    },
    "inLanguage": "en-US",
    "datePublished": "2026-11-09",
-   "dateModified": "2026-11-20",
+   "dateModified": "2027-01-01",
    "keywords": [
     "lg tv block updates",
     "lg tv block updates dns",
@@ -216,7 +216,7 @@ snu-dev.lge.com</pre></div>
 <p><a href="/lg-usb-2-eth0/">LG-USB-2-ETH0</a>'s <b class="c-wh">Block updates harder</b> covers the gaps, at once and again at every boot:</p>
 <ul>
 <li>Turns off webOS's own update check (the hidden <code>softwareUpdateEnable</code> setting).  The updater still checks once right after a restart, before anything on the TV can block it, so a router or DNS block is still worth having.</li>
-<li>Adds <code>nsu.lge.com</code>, <code>snu-dev.lge.com</code> and <code>ngfts.lge.com</code> to the hosts file, without touching the Homebrew Channel's lines.</li>
+<li>Adds <code>nsu.lge.com</code> and <code>snu-dev.lge.com</code> to the hosts file, without touching the Homebrew Channel's lines.</li>
 <li>Blocks <code>156.147.69.32</code> with one firewall rule.</li>
 <li>Deletes update details already found or downloaded, so a waiting prompt goes away.</li>
 </ul>

@@ -91,7 +91,7 @@ add("/install/",
     ['<a href="/webos-entware-installer/">Entware</a>', "root + Homebrew Channel", "23 to 25 tested, 4 and up", "64-bit (aarch64) and 32-bit (armv7) kernels.  About 50 MB free."],
     ['<a href="/ssh-doctor/">SSH Doctor</a>', "root + Homebrew Channel", "every rooted webOS", "Runs through the Homebrew Channel, so it works when SSH doesn't."],
     ['<a href="/fw-block/">FW Block</a>', "root + Homebrew Channel", "4 to 26", "Run on a 2022 C2 with webOS 25.  The update path is the same in every firmware checked, 2018 to webOS 26."],
-    ['<a href="/usb-audio/">USB Audio</a>', "root + Homebrew Channel", "22 to 26", "Run on a 2022 C2 with webOS 25.  The output is in every firmware checked from webOS 22 on, and in none before.  webOS 26 moved the switch to systemprofile: supported since 1.0.4, not yet run on a webOS 26 TV."],
+    ['<a href="/usb-audio/">USB Audio</a>', "root + Homebrew Channel", "22 to 26", "Run on a 2022 C2 with webOS 25.  The output is in every firmware checked from webOS 22 on, and in none before.  webOS 26 moved the switch to systemprofile: supported since 1.0.4, and reported working on a 2026 B6."],
     ['<a href="/luna-atlas/">Luna Atlas</a>', "nothing to browse", "any", "The catalog is a web page.  Running commands needs root or Developer Mode."],
 ])}
 
@@ -467,7 +467,7 @@ UPD_FAQ = [
     ("Is turning off automatic updates in the TV's settings enough?",
      "Not on its own.  It stops automatic installs, but the TV still checks and can prompt, and people have found updates getting through.  On a rooted TV, block the servers as well."),
     ("Which LG update servers should I block?",
-     "<code>snu.lge.com</code>, <code>su.lge.com</code>, <code>su-ssl.lge.com</code> and <code>su-dev.lge.com</code> (what the Homebrew Channel blocks), plus <code>nsu.lge.com</code>, <code>snu-dev.lge.com</code> and <code>ngfts.lge.com</code>, which it misses."),
+     "<code>snu.lge.com</code>, <code>su.lge.com</code>, <code>su-ssl.lge.com</code> and <code>su-dev.lge.com</code> (what the Homebrew Channel blocks), plus <code>nsu.lge.com</code> and <code>snu-dev.lge.com</code>, which it misses.  Leave <code>ngfts.lge.com</code> alone: it's the LG Content Store's download server, not an update server."),
     ("Can I block LG TV updates with Pi-hole or my router's DNS?",
      "Yes, add those hostnames to your blocklist.  It covers the TV before it has even started.  It can't block the update server the TV reaches by IP address, <code>156.147.69.32</code>: that needs a firewall rule, on the router or on the TV."),
     ("Is there an app that blocks LG firmware updates?",
@@ -495,8 +495,8 @@ su.lge.com
 su-ssl.lge.com
 su-dev.lge.com
 nsu.lge.com
-snu-dev.lge.com
-ngfts.lge.com</pre></div>
+snu-dev.lge.com</pre></div>
+<p>Leave <code>ngfts.lge.com</code> off: older lists include it, but no updater uses it, and it's the LG Content Store's download server, so blocking it breaks app installs.</p>
 <p>DNS can't block one thing: the updater also reaches a server by IP address, <code>156.147.69.32</code>.  Block that with a firewall rule on the router if it supports one.</p>
 
 <h2>3. On a rooted TV: the Homebrew Channel's block</h2>
@@ -506,7 +506,7 @@ ngfts.lge.com</pre></div>
 <p><a href="/lg-usb-2-eth0/">LG-USB-2-ETH0</a>'s <b class="c-wh">Block updates harder</b> covers the gaps, at once and again at every boot:</p>
 <ul>
 <li>Turns off webOS's own update check (the hidden <code>softwareUpdateEnable</code> setting).  The updater still checks once right after a restart, before anything on the TV can block it, so a router or DNS block is still worth having.</li>
-<li>Adds <code>nsu.lge.com</code>, <code>snu-dev.lge.com</code> and <code>ngfts.lge.com</code> to the hosts file, without touching the Homebrew Channel's lines.</li>
+<li>Adds <code>nsu.lge.com</code> and <code>snu-dev.lge.com</code> to the hosts file, without touching the Homebrew Channel's lines.</li>
 <li>Blocks <code>156.147.69.32</code> with one firewall rule.</li>
 <li>Deletes update details already found or downloaded, so a waiting prompt goes away.</li>
 </ul>
@@ -935,7 +935,7 @@ guide("lg-tv-update-notification",
 </ul>
 
 <h2>On a rooted TV: FW Block</h2>
-<p><a href="/fw-block/">FW Block</a> is one switch in a Homebrew Channel app.  It blocks all seven update servers and the IP address, blocks Remote Support, takes the update calls away from phone apps while casting and the phone remote keep working, clears an update already found, and cancels a download within 30 seconds with a notice on the TV.  It checks everything every 10 minutes and at every start.</p>
+<p><a href="/fw-block/">FW Block</a> is one switch in a Homebrew Channel app.  It blocks all six update servers and the IP address, blocks Remote Support, takes the update calls away from phone apps while casting and the phone remote keep working, clears an update already found, and cancels a download within 30 seconds with a notice on the TV.  It checks everything every 10 minutes and at every start.</p>
 {related([("/fw-block/", "FW Block", "Block LG firmware updates from one switch"),
           ("/guides/block-lg-tv-updates/", "Block LG TV firmware updates", "Every layer, router to TV"),
           ("/guides/root-lg-tv-2026/", "Rooting an LG TV in 2026", "Which firmware is still rootable")])}
@@ -1178,7 +1178,7 @@ guide("lg-tv-update-remove-root",
 <h2>How updates slip through</h2>
 <ul>
 <li>Turning off automatic updates in settings doesn't stop every check.</li>
-<li>The Homebrew Channel's <b class="c-wh">Block system updates</b> covers four servers.  The updater knows seven, plus one IP address.</li>
+<li>The Homebrew Channel's <b class="c-wh">Block system updates</b> covers four servers.  The updater knows six, plus one IP address.</li>
 <li>LG Remote Support and paired phone apps can push an update past server blocks.</li>
 </ul>
 <p><a href="/fw-block/">FW Block</a> closes all of them and checks every 10 minutes.  If you already run LG-USB-2-ETH0, its <b class="c-wh">Block updates harder</b> does the same.  The details are in <a href="/guides/block-lg-tv-updates/">Block LG TV firmware updates</a>.</p>
@@ -2361,8 +2361,8 @@ app_faq("ssh-doctor", "SSH Doctor", "SSH Doctor FAQ: fix SSH on rooted LG webOS 
 app_faq("fw-block", "FW Block", "FW Block FAQ: block LG firmware updates on rooted webOS TVs",
         "Answers about FW Block: what it blocks, phone apps and casting, LG-USB-2-ETH0, the Homebrew Channel's switch, backups, updates and uninstalling.",
         "Blocking LG firmware updates on a rooted TV, answered.", [
-    ("What does FW Block block?", "webOS's update check and Automatic software update, an update webOS already found, all seven LG update servers, the address the updater reaches with no name (<code>156.147.69.32</code>), LG Remote Support, phone app updates, and a download that starts anyway.  It checks all of it every 10 minutes and at every start."),
-    ("Isn't the Homebrew Channel's Block system updates enough?", "It covers four servers.  The updater also knows <code>nsu.lge.com</code>, <code>snu-dev.lge.com</code> and <code>ngfts.lge.com</code>, reaches an address with no name, and checks on its own, and none of that touches Remote Support or phone apps.  FW Block keeps the Homebrew Channel's block and adds the rest."),
+    ("What does FW Block block?", "webOS's update check and Automatic software update, an update webOS already found, all six LG update servers, the address the updater reaches with no name (<code>156.147.69.32</code>), LG Remote Support, phone app updates, and a download that starts anyway.  It checks all of it every 10 minutes and at every start."),
+    ("Isn't the Homebrew Channel's Block system updates enough?", "It covers four servers.  The updater also knows <code>nsu.lge.com</code> and <code>snu-dev.lge.com</code>, reaches an address with no name, and checks on its own, and none of that touches Remote Support or phone apps.  FW Block keeps the Homebrew Channel's block and adds the rest."),
     ("Will casting and the phone remote still work?", "Yes.  Only the update service's update calls are taken away from paired phones.  Every other phone call is unchanged, checked with LG's own gateway code on webOS 25 and 26."),
     ("I use LG-USB-2-ETH0.  Do I need FW Block?", "No.  Newer LG-USB-2-ETH0 versions block everything FW Block does.  With both installed, FW Block shows that LG-USB-2-ETH0 keeps each block and takes over only if that one is turned off."),
     ("Does turning FW Block off turn the others off?", "No.  It removes only what it added.  LG-USB-2-ETH0's and the Homebrew Channel's blocks stay as they were."),

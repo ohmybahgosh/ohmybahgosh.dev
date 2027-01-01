@@ -26,7 +26,7 @@
       "repo": "ohmybahgosh/WEBOS-FW-BLOCK",
       "manifest": "org.ohmybahgosh.fwblock.manifest.json",
       "prerelease": false,
-      "shortDescription": "Block LG firmware updates and keep root: the update check, all seven update servers, Remote Support, phone app updates and stray downloads",
+      "shortDescription": "Block LG firmware updates and keep root: the update check, all six update servers, Remote Support, phone app updates and stray downloads",
       "fullDescriptionUrl": "https://ohmybahgosh.dev/homebrew/fw-block.html"
     },
     {

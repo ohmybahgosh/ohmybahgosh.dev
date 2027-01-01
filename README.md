@@ -93,7 +93,7 @@ Fixes SSH on a rooted TV from the TV itself, with the remote: a broken `authoriz
 
 <a href="https://ohmybahgosh.dev/fw-block/"><img src="docs/page-fw-block.webp" width="100%" alt="The FW Block page: its icon and the headline Block LG firmware updates.  Keep your root., beside the TV app's main screen"></a>
 
-Blocks LG firmware updates on a rooted TV, so root stays: webOS's update check, all seven update servers, the fallback IP, LG Remote Support, phone app updates and a download that starts anyway, checked every 10 minutes.  Works alongside LG-USB-2-ETH0 and the Homebrew Channel, with backups and signed updates.
+Blocks LG firmware updates on a rooted TV, so root stays: webOS's update check, all six update servers, the fallback IP, LG Remote Support, phone app updates and a download that starts anyway, checked every 10 minutes.  Works alongside LG-USB-2-ETH0 and the Homebrew Channel, with backups and signed updates.
 
 [![Stars](https://img.shields.io/github/stars/ohmybahgosh/WEBOS-FW-BLOCK?style=flat-square&color=ff2d55&labelColor=0a0e1a)](https://github.com/ohmybahgosh/WEBOS-FW-BLOCK)
 [![Release](https://img.shields.io/github/v/release/ohmybahgosh/WEBOS-FW-BLOCK?style=flat-square&color=ff2d55&labelColor=0a0e1a&label=release)](https://github.com/ohmybahgosh/WEBOS-FW-BLOCK/releases)

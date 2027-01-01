@@ -110,7 +110,7 @@
         },
         "ipkSize": 184850
       },
-      "shortDescription": "Block LG firmware updates and keep root: the update check, all seven update servers, Remote Support, phone app updates and stray downloads",
+      "shortDescription": "Block LG firmware updates and keep root: the update check, all six update servers, Remote Support, phone app updates and stray downloads",
       "fullDescriptionUrl": "https://ohmybahgosh.dev/homebrew/fw-block.html",
       "release": {
         "tag": "v1.4.0",
